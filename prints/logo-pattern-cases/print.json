@@ -1,10 +1,10 @@
 {
   "title": "Logo pattern phone cases: black TPU with lime plugs",
   "summary": "Four everyday phone cases in black TPU with the Try New Things logo in lime PLA: Halftone (one giant logo in dots) for a Xiaomi 12T Pro and an iPhone 13 mini, Echo (the smile rippling out) for an iPhone 13 mini and an iPhone 14 Pro Max.",
-  "status": "done",
-  "date": "2026-11-27",
-  "material": "Black TPU 95A cases (Gås), lime PLA plug plates (TNT)",
-  "notes": "How it works: the outer 1.8 mm of the TPU back is a lattice with the pattern cut through it; a lime PLA plate lies in a pocket inside the back and its plugs fill the openings, 0.1 mm below the face. The phone holds the plate in; to take it out, lift it at the fingernail notch at the bottom end. Case shell (fit, lip, button covers, ports, corner bumpers, camera hole) from the rig-kit cases. Plates: Gås 11 h 21 min, 101 g black TPU 95A (3 walls, Arachne, reduce crossing walls), all 4 cases, overnight, reboot first; TNT 3 h 17 min, 77 g lime PLA at 230 C / 12 mm3/s, 0.16 mm, 15 % infill, concentric top surface. No supports. Round 1 review by four independent reviewers: all PASS WITH CHANGES, no blockers; their quick fixes are in (removal notch, round ripple ends, filled halftone webs, straight halftone edges, smaller plug gaps, lead-ins). Fit coupons skipped by choice. Known: no reliable wireless charging or MagSafe through the 3-4.7 mm back; PLA plates soften in a hot car; 12T Pro data from photos (+-2.5 mm).",
+  "status": "preview",
+  "date": "2026-11-30",
+  "material": "Black TPU 95A cases (Gås), lime PLA plug plates + button keys (TNT)",
+  "notes": "Round 2 (2026-11-30). First print: the lime plates came out great and are reused; the TPU cases failed at the bottom end (the bridge over a long speaker slot ended in mid-air at an open cable notch) and the membrane button covers weren't liked. The new sides follow a 13 mini case the owner had printed before that worked well: 2.0 mm walls; every button gets a separate lime PLA key (a thin flange inside the wall, rounded pillows 0.9 mm proud through stadium slots; the Xiaomi power key has a groove so you find it blind); closed end walls with a 13 x 7 / 15 x 7 / 15 x 7.5 port window and holes centred on each phone's own speaker and mic holes; smaller corner bumpers so nothing runs into them. How the back works (unchanged): the outer 1.8 mm of the TPU back is a lattice with the pattern cut through it; a lime PLA plate lies in a pocket inside and its plugs fill the openings. Assembly: plate in (plugs down), keys into their pockets (pillows out), then the phone, button side first. Plates: Gås 12 h 14 min, 110 g black TPU 95A (3 walls, Arachne), the 4 cases, reboot first; TNT 6 min, 1.9 g lime PLA keys (0.12 mm, grouped per case). Four independent reviewers (function, durability, ergonomics, looks): all PASS after two rounds. To check on the first print: your own cable plugs fully in, each key clicks and springs back, the silent switch flips, Xiaomi buttons line up (from photos). No reliable wireless charging through the back.",
   "view": {
     "rotate": [
       180,
@@ -36,29 +36,29 @@
       "material": "PLA"
     },
     {
-      "name": "iPhone 13 mini, Echo: case (black TPU)",
+      "name": "Xiaomi 12T Pro, Halftone: key 1 (lime PLA)",
       "file": "part3.stl",
-      "color": "#2c2e33",
-      "explode": [
-        0,
-        0,
-        0
-      ],
-      "material": "TPU 95A"
-    },
-    {
-      "name": "iPhone 13 mini, Echo: plug plate (lime PLA)",
-      "file": "part4.stl",
       "color": "#a6dc12",
       "explode": [
+        8,
         0,
-        0,
-        14
+        0
       ],
       "material": "PLA"
     },
     {
-      "name": "iPhone 13 mini, Halftone: case (black TPU)",
+      "name": "Xiaomi 12T Pro, Halftone: key 2 (lime PLA)",
+      "file": "part4.stl",
+      "color": "#a6dc12",
+      "explode": [
+        8,
+        0,
+        0
+      ],
+      "material": "PLA"
+    },
+    {
+      "name": "iPhone 13 mini, Echo: case (black TPU)",
       "file": "part5.stl",
       "color": "#2c2e33",
       "explode": [
@@ -69,7 +69,7 @@
       "material": "TPU 95A"
     },
     {
-      "name": "iPhone 13 mini, Halftone: plug plate (lime PLA)",
+      "name": "iPhone 13 mini, Echo: plug plate (lime PLA)",
       "file": "part6.stl",
       "color": "#a6dc12",
       "explode": [
@@ -80,8 +80,74 @@
       "material": "PLA"
     },
     {
-      "name": "iPhone 14 Pro Max, Echo: case (black TPU)",
+      "name": "iPhone 13 mini, Echo: key 1 (lime PLA)",
       "file": "part7.stl",
+      "color": "#a6dc12",
+      "explode": [
+        8,
+        0,
+        0
+      ],
+      "material": "PLA"
+    },
+    {
+      "name": "iPhone 13 mini, Echo: key 2 (lime PLA)",
+      "file": "part8.stl",
+      "color": "#a6dc12",
+      "explode": [
+        -8,
+        0,
+        0
+      ],
+      "material": "PLA"
+    },
+    {
+      "name": "iPhone 13 mini, Halftone: case (black TPU)",
+      "file": "part9.stl",
+      "color": "#2c2e33",
+      "explode": [
+        0,
+        0,
+        0
+      ],
+      "material": "TPU 95A"
+    },
+    {
+      "name": "iPhone 13 mini, Halftone: plug plate (lime PLA)",
+      "file": "part10.stl",
+      "color": "#a6dc12",
+      "explode": [
+        0,
+        0,
+        14
+      ],
+      "material": "PLA"
+    },
+    {
+      "name": "iPhone 13 mini, Halftone: key 1 (lime PLA)",
+      "file": "part11.stl",
+      "color": "#a6dc12",
+      "explode": [
+        8,
+        0,
+        0
+      ],
+      "material": "PLA"
+    },
+    {
+      "name": "iPhone 13 mini, Halftone: key 2 (lime PLA)",
+      "file": "part12.stl",
+      "color": "#a6dc12",
+      "explode": [
+        -8,
+        0,
+        0
+      ],
+      "material": "PLA"
+    },
+    {
+      "name": "iPhone 14 Pro Max, Echo: case (black TPU)",
+      "file": "part13.stl",
       "color": "#2c2e33",
       "explode": [
         0,
@@ -92,7 +158,7 @@
     },
     {
       "name": "iPhone 14 Pro Max, Echo: plug plate (lime PLA)",
-      "file": "part8.stl",
+      "file": "part14.stl",
       "color": "#a6dc12",
       "explode": [
         0,
@@ -100,138 +166,167 @@
         14
       ],
       "material": "PLA"
+    },
+    {
+      "name": "iPhone 14 Pro Max, Echo: key 1 (lime PLA)",
+      "file": "part15.stl",
+      "color": "#a6dc12",
+      "explode": [
+        8,
+        0,
+        0
+      ],
+      "material": "PLA"
+    },
+    {
+      "name": "iPhone 14 Pro Max, Echo: key 2 (lime PLA)",
+      "file": "part16.stl",
+      "color": "#a6dc12",
+      "explode": [
+        -8,
+        0,
+        0
+      ],
+      "material": "PLA"
     }
   ],
   "plates": [
     {
-      "name": "Gås: the 4 cases (black TPU 95A)",
+      "name": "Gås: the 4 cases (black TPU 95A), round 2",
       "contents": "12T Pro Halftone, 13 mini Echo, 13 mini Halftone, 14 Pro Max Echo",
-      "minutes": 681.5,
-      "grams": 101.18,
+      "minutes": 733.8,
+      "grams": 110.05,
       "toolpath": 0
     },
     {
-      "name": "TNT: the 4 plug plates (lime PLA)",
-      "contents": "one plate per case",
+      "name": "TNT: the 8 button keys (lime PLA), round 2",
+      "contents": "grouped per case: Xiaomi, 13 mini Echo, 13 mini Halftone, 14 Pro Max",
+      "minutes": 6.2,
+      "grams": 1.88,
+      "toolpath": 1
+    },
+    {
+      "name": "TNT: the 4 plug plates (lime PLA), printed in round 1",
+      "contents": "one plate per case (reused)",
       "minutes": 196.9,
       "grams": 77.18,
-      "toolpath": 1
+      "toolpath": 2
     }
   ],
   "toolpaths": [
     {
-      "name": "Gås: the 4 cases (black TPU 95A)",
+      "name": "Gås: the 4 cases (black TPU 95A), round 2",
       "file": "toolpath1.bin.gz",
       "layers": 83,
-      "points": 897993,
-      "minutes": 681.5,
-      "grams": 101.18,
-      "filament_m": 34.61,
+      "points": 912901,
+      "minutes": 733.8,
+      "grams": 110.05,
+      "filament_m": 37.66,
       "layer_minutes": [
         0.0,
-        54.0,
-        94.0,
-        133.0,
-        173.0,
-        214.0,
-        255.0,
-        295.0,
-        335.0,
-        375.0,
-        407.0,
-        451.0,
+        55.0,
+        95.0,
+        136.0,
+        177.0,
+        218.0,
+        259.0,
+        300.0,
+        340.0,
+        380.0,
+        413.0,
         456.0,
         462.0,
         468.0,
-        474.0,
+        475.0,
         481.0,
-        487.0,
-        494.0,
+        488.0,
+        495.0,
         501.0,
-        507.0,
-        512.0,
-        518.0,
-        522.0,
-        526.0,
-        531.0,
-        535.0,
-        539.0,
-        543.0,
-        548.0,
-        551.0,
-        554.0,
-        557.0,
-        560.0,
-        563.0,
+        509.0,
+        515.0,
+        521.0,
+        527.0,
+        532.0,
+        537.0,
+        542.0,
+        547.0,
+        552.0,
+        556.0,
+        561.0,
         565.0,
-        568.0,
-        570.0,
+        569.0,
         573.0,
-        576.0,
-        578.0,
-        581.0,
-        583.0,
-        586.0,
-        588.0,
+        577.0,
+        580.0,
+        584.0,
+        587.0,
         591.0,
-        593.0,
-        596.0,
-        598.0,
+        594.0,
+        597.0,
         601.0,
-        603.0,
-        606.0,
-        608.0,
+        604.0,
+        607.0,
         611.0,
-        613.0,
-        616.0,
-        618.0,
+        614.0,
+        617.0,
         621.0,
-        623.0,
-        626.0,
-        629.0,
-        631.0,
+        624.0,
+        627.0,
+        630.0,
         634.0,
-        636.0,
-        639.0,
-        642.0,
-        645.0,
-        648.0,
-        651.0,
-        655.0,
-        658.0,
-        662.0,
-        663.0,
-        665.0,
-        666.0,
-        668.0,
-        669.0,
+        637.0,
+        640.0,
+        644.0,
+        647.0,
+        650.0,
+        654.0,
+        657.0,
+        660.0,
+        664.0,
+        667.0,
         671.0,
-        673.0,
-        675.0,
+        674.0,
         678.0,
-        679.0,
-        680.0
+        681.0,
+        685.0,
+        689.0,
+        693.0,
+        697.0,
+        701.0,
+        705.0,
+        709.0,
+        711.0,
+        713.0,
+        715.0,
+        717.0,
+        719.0,
+        722.0,
+        724.0,
+        727.0,
+        729.0,
+        731.0,
+        732.0
       ],
       "features": [
         {
           "name": "Custom",
           "grams": 0.12,
-          "share": 0.0012
+          "share": 0.0011
         },
         {
           "name": "Inner wall",
-          "grams": 39.23,
-          "share": 0.3895
+          "grams": 44.32,
+          "share": 0.4044
         },
         {
           "name": "Outer wall",
-          "grams": 28.75,
-          "share": 0.2854
+          "grams": 29.3,
+          "share": 0.2673
         },
         {
           "name": "Bottom surface",
-          "grams": 2.31,
-          "share": 0.0229
+          "grams": 2.46,
+          "share": 0.0224
         },
         {
           "name": "Gap infill",
@@ -240,28 +335,33 @@
         },
         {
           "name": "Internal solid infill",
-          "grams": 24.32,
-          "share": 0.2414
+          "grams": 26.81,
+          "share": 0.2447
         },
         {
           "name": "Sparse infill",
-          "grams": 1.68,
-          "share": 0.0167
+          "grams": 2.06,
+          "share": 0.0188
         },
         {
           "name": "Top surface",
-          "grams": 3.53,
-          "share": 0.0351
+          "grams": 3.67,
+          "share": 0.0335
         },
         {
           "name": "Internal Bridge",
-          "grams": 0.47,
-          "share": 0.0046
+          "grams": 0.52,
+          "share": 0.0048
         },
         {
           "name": "Overhang wall",
-          "grams": 0.25,
-          "share": 0.0025
+          "grams": 0.24,
+          "share": 0.0022
+        },
+        {
+          "name": "Bridge",
+          "grams": 0.02,
+          "share": 0.0002
         }
       ],
       "settings": {
@@ -281,8 +381,92 @@
       }
     },
     {
-      "name": "TNT: the 4 plug plates (lime PLA)",
+      "name": "TNT: the 8 button keys (lime PLA), round 2",
       "file": "toolpath2.bin.gz",
+      "layers": 21,
+      "points": 15924,
+      "minutes": 6.2,
+      "grams": 1.88,
+      "filament_m": 0.47,
+      "layer_minutes": [
+        0.0,
+        1.0,
+        2.0,
+        2.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        5.0,
+        5.0,
+        5.0,
+        5.0,
+        6.0,
+        6.0,
+        6.0,
+        6.0,
+        6.0
+      ],
+      "features": [
+        {
+          "name": "Custom",
+          "grams": 0.13,
+          "share": 0.0905
+        },
+        {
+          "name": "Inner wall",
+          "grams": 0.7,
+          "share": 0.4971
+        },
+        {
+          "name": "Outer wall",
+          "grams": 0.4,
+          "share": 0.2807
+        },
+        {
+          "name": "Gap infill",
+          "grams": 0.07,
+          "share": 0.0484
+        },
+        {
+          "name": "Bottom surface",
+          "grams": 0.01,
+          "share": 0.0073
+        },
+        {
+          "name": "Internal solid infill",
+          "grams": 0.04,
+          "share": 0.0256
+        },
+        {
+          "name": "Top surface",
+          "grams": 0.07,
+          "share": 0.0504
+        }
+      ],
+      "settings": {
+        "Filament": "PLA",
+        "Layer height": "0.12 mm",
+        "First layer": "0.16 mm",
+        "Walls": "4",
+        "Top layers": "6",
+        "Bottom layers": "6",
+        "Infill": "15%",
+        "Infill pattern": "rectilinear",
+        "Supports": "no",
+        "Brim": "none",
+        "Nozzle": "230 °C",
+        "Bed": "60 °C",
+        "Outer wall speed": "160 mm/s"
+      }
+    },
+    {
+      "name": "TNT: the 4 plug plates (lime PLA), printed in round 1",
+      "file": "toolpath3.bin.gz",
       "layers": 28,
       "points": 445954,
       "minutes": 196.9,
