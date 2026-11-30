@@ -1,0 +1,2596 @@
+{
+ "version": 1,
+ "slug": "rig-kit-magic-arm",
+ "note": "Hand calculations with stated assumptions (beams, cantilevers, friction and contact models, mesh overlap tests on the real geometry), written by the designer and challenged by four independent reviewers. Not FEA and not lab tests: the physical tests below are what settles them.",
+ "assumptions": [
+  "PLA E 3500 MPa; 50 MPa along layers, 20 across; sustained (creep) <= 5 MPa; TPU 95A E 26 MPa (x0.5 / x2)",
+  "Friction bands: knob 0.20-0.35, greased wedges 0.08-0.20, PLA ball contacts 0.22-0.35",
+  "Load: 500 g payload, CoG 40 mm past the payload ball, straight horizontal arm (worst case for every joint)",
+  "Use rule: N index ticks past first resistance (N = ceil(1.5 x the ticks that just hold)), never more than N + 2",
+  "Ball holding: friction rings on the lip cone (65 deg) and cup cone (35 deg); wedge statics with the pitch moment",
+  "Relaxation: 150 um per rod chain after the first re-tighten (ball rings + wedge roof); Kt 2.5 at thread roots"
+ ],
+ "reviewers": [
+  "functionality",
+  "durability",
+  "ergonomics",
+  "aesthetics"
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "label": "Round 1",
+   "date": "2026-11-27",
+   "note": "first design: M14 screw, stiff rod chain, M5 inside the ball",
+   "verdicts": {
+    "functionality": "PASS WITH CHANGES",
+    "durability": "FAIL",
+    "ergonomics": "PASS WITH CHANGES",
+    "aesthetics": "PASS WITH CHANGES"
+   },
+   "checks": [
+    {
+     "id": "T1 parts (long)",
+     "group": "Geometry and assembly",
+     "status": "PASS",
+     "message": "15 parts OK"
+    },
+    {
+     "id": "T1 parts (short)",
+     "group": "Geometry and assembly",
+     "status": "PASS",
+     "message": "15 parts OK"
+    },
+    {
+     "id": "T13 weight",
+     "group": "Geometry and assembly",
+     "status": "PASS",
+     "message": "226 g printed (PLA, 75 % fill est.) + ~12 g screws/nuts; limit 300 g"
+    },
+    {
+     "id": "T3 base ball, firm knob, nominal, PLA cup",
+     "group": "Holding, knob and release",
+     "status": "PASS",
+     "message": "3.16 N m vs 1.5 x static 2.37"
+    },
+    {
+     "id": "T3 base ball, firm knob, nominal, TPU cup",
+     "group": "Holding, knob and release",
+     "status": "PASS",
+     "message": "3.68 N m vs 2.37"
+    },
+    {
+     "id": "T3 base ball, firm knob, pessimistic, PLA cup",
+     "group": "Holding, knob and release",
+     "status": "PASS",
+     "message": "1.64 N m vs 1.0 x static 1.58"
+    },
+    {
+     "id": "T3 base ball, firm knob, pessimistic, TPU cup",
+     "group": "Holding, knob and release",
+     "status": "PASS",
+     "message": "1.97 N m vs 1.0 x static 1.58"
+    },
+    {
+     "id": "T3 base ball, firm knob, wedges NOT greased, PLA cup",
+     "group": "Holding, knob and release",
+     "status": "PASS",
+     "message": "1.70 N m vs 1.0 x static 1.58 (grease is part of the design)"
+    },
+    {
+     "id": "T4 elbow, firm, nominal",
+     "group": "Holding, knob and release",
+     "status": "PASS",
+     "message": "1.93 N m vs 1.24"
+    },
+    {
+     "id": "T4 elbow, firm, pessimistic",
+     "group": "Holding, knob and release",
+     "status": "PASS",
+     "message": "1.22 N m vs 1.0 x 0.82"
+    },
+    {
+     "id": "T4 payload ball, firm, pessimistic",
+     "group": "Holding, knob and release",
+     "status": "PASS",
+     "message": "1.64 N m vs 0.29"
+    },
+    {
+     "id": "T10 knob torque for the T3 hold (nominal, PLA cup)",
+     "group": "Geometry and assembly",
+     "status": "PASS",
+     "message": "1.13 N m (limit 2.0); with TPU cup 0.97 N m",
+     "value": 1.13,
+     "limit": 2.0,
+     "unit": "N",
+     "kind": "max"
+    },
+    {
+     "id": "T8 release at mu 0.15",
+     "group": "Holding, knob and release",
+     "status": "PASS",
+     "message": "back-drive margin +0.251 (> 0 = wedges back out when the knob is loosened)"
+    },
+    {
+     "id": "T8 release at mu 0.20",
+     "group": "Holding, knob and release",
+     "status": "PASS",
+     "message": "back-drive margin +0.174 (> 0 = wedges back out when the knob is loosened)"
+    },
+    {
+     "id": "T8 release at mu 0.30",
+     "group": "Holding, knob and release",
+     "status": "NEAR",
+     "message": "back-drive margin +0.025 (> 0 = wedges back out when the knob is loosened)"
+    },
+    {
+     "id": "T5/T6 screw tension (standing print: across layers)",
+     "group": "Stresses and creep",
+     "status": "PASS",
+     "message": "firm 2.4 MPa (creep <= 5), hard 5.8 (<= 7), abuse 8.1 (strength 20)"
+    },
+    {
+     "id": "T5/T6 knob thread shear (12 mm engaged)",
+     "group": "Holding, knob and release",
+     "status": "PASS",
+     "message": "firm 1.0 MPa (creep <= 5), hard 2.5 (<= 7), abuse 3.5 (strength 20)"
+    },
+    {
+     "id": "T5/T6 ramp face pressure (wedge/pusher)",
+     "group": "Stresses and creep",
+     "status": "PASS",
+     "message": "firm 2.0 MPa (creep <= 5), hard 5.7 (<= 20), abuse 8.0 (strength 60)"
+    },
+    {
+     "id": "T5/T6 rod compression",
+     "group": "Stresses and creep",
+     "status": "PASS",
+     "message": "firm 3.0 MPa (creep <= 5), hard 9.6 (<= 20), abuse 13.4 (strength 60)"
+    },
+    {
+     "id": "T5/T6 rod on cup back (bearing)",
+     "group": "Stresses and creep",
+     "status": "PASS",
+     "message": "firm 2.4 MPa (creep <= 5), hard 7.8 (<= 20), abuse 11.0 (strength 60)"
+    },
+    {
+     "id": "T5/T6 lip ring hoop (printed flat: along layers)",
+     "group": "Stresses and creep",
+     "status": "PASS",
+     "message": "firm 4.1 MPa (creep <= 5), hard 13.3 (<= 17), abuse 18.6 (strength 50)"
+    },
+    {
+     "id": "T5/T6 housing wall tension at the thread root (across layers)",
+     "group": "Stresses and creep",
+     "status": "PASS",
+     "message": "firm 0.9 MPa (creep <= 5), hard 2.8 (<= 7), abuse 3.9 (strength 20)"
+    },
+    {
+     "id": "T5/T6 collar/housing thread shear",
+     "group": "Stresses and creep",
+     "status": "PASS",
+     "message": "firm 0.3 MPa (creep <= 5), hard 1.0 (<= 7), abuse 1.4 (strength 20)"
+    },
+    {
+     "id": "T5/T6 knuckle interface pressure",
+     "group": "Stresses and creep",
+     "status": "PASS",
+     "message": "firm 0.2 MPa (creep <= 5), hard 0.5 (<= 20), abuse 0.8 (strength 60)"
+    },
+    {
+     "id": "T9 rod travel",
+     "group": "Stresses and creep",
+     "status": "PASS",
+     "message": "after contact 1.04 mm, elastic squeeze at hard/optimistic 0.42 mm (k_chain ~1772 N/mm) -> 0.62 mm left for a too-short chain (need 0.5); slack when loose 0.69 mm covers a too-long chain of 0.69 mm"
+    },
+    {
+     "id": "T5 arm A section, static (across layers)",
+     "group": "Bending, neck and base",
+     "status": "PASS",
+     "message": "max 1.8 MPa at z 37 (Z 1260 mm3, A 332 mm2)"
+    },
+    {
+     "id": "T6 arm A section at base-ball slip (hard, optimistic, PLA cup)",
+     "group": "Bending, neck and base",
+     "status": "NEAR",
+     "message": "slip torque 11.9 N m -> max 10.5 MPa at z 37 vs 1/2 of 20"
+    },
+    {
+     "id": "T5 neck bending, static (lying print, along layers)",
+     "group": "Bending, neck and base",
+     "status": "PASS",
+     "message": "4.6 MPa (Z 368 mm3)"
+    },
+    {
+     "id": "T6 neck at base-ball slip (hard, optimistic)",
+     "group": "Bending, neck and base",
+     "status": "FAIL",
+     "message": "34.3 MPa vs 1/2 of 50"
+    },
+    {
+     "id": "T6 neck at base-ball slip (firm, optimistic)",
+     "group": "Bending, neck and base",
+     "status": "PASS",
+     "message": "20.6 MPa vs 1/2 of 50"
+    },
+    {
+     "id": "GoPro 2-prong root, twist about the neck axis (static)",
+     "group": "Bending, neck and base",
+     "status": "NEAR",
+     "message": "9.9 MPa (only when gravity twists the base about its neck; along layers)"
+    },
+    {
+     "id": "GoPro 2-prong root, twist about the neck axis (slip)",
+     "group": "Bending, neck and base",
+     "status": "FAIL",
+     "message": "74.2 MPa (only when gravity twists the base about its neck; along layers)"
+    },
+    {
+     "id": "T14 tip deflection",
+     "group": "Geometry and assembly",
+     "status": "PASS",
+     "message": "0.60 mm at 500 g (tube I 15436 mm4; ends stiffer)"
+    },
+    {
+     "id": "T7 ball tilt 0-28 deg, 12 directions, both necks",
+     "group": "Bending, neck and base",
+     "status": "PASS",
+     "message": "no contact with lip ring / collar / arm"
+    },
+    {
+     "id": "wedge/screw and pusher in arm A at e = 0.0",
+     "group": "Motion and clearances",
+     "status": "PASS",
+     "message": "overlap 0.00 / 0.00 mm3"
+    },
+    {
+     "id": "wedge/screw and pusher in arm A at e = 3.0",
+     "group": "Motion and clearances",
+     "status": "PASS",
+     "message": "overlap 0.00 / 0.00 mm3"
+    },
+    {
+     "id": "wedge B (with hub) in arm B at e = 0.0",
+     "group": "Motion and clearances",
+     "status": "PASS",
+     "message": "overlap 0.00 mm3"
+    },
+    {
+     "id": "wedge B (with hub) in arm B at e = 3.0",
+     "group": "Motion and clearances",
+     "status": "PASS",
+     "message": "overlap 0.00 mm3"
+    },
+    {
+     "id": "knob skirt / washer to knuckle B at e = 0.0",
+     "group": "Holding, knob and release",
+     "status": "PASS",
+     "message": "gap 3.80 / 4.00 mm (must never touch: it would short-circuit the wedge force)"
+    },
+    {
+     "id": "knob skirt / washer to knuckle B at e = 1.2",
+     "group": "Holding, knob and release",
+     "status": "PASS",
+     "message": "gap 2.60 / 2.80 mm (must never touch: it would short-circuit the wedge force)"
+    },
+    {
+     "id": "knob skirt / washer to knuckle B at e = 3.0",
+     "group": "Holding, knob and release",
+     "status": "PASS",
+     "message": "gap 0.80 / 1.00 mm (must never touch: it would short-circuit the wedge force)"
+    },
+    {
+     "id": "T7 elbow sweep (25-335 deg)",
+     "group": "Motion and clearances",
+     "status": "PASS",
+     "message": "clear from 25 deg; clashes at [(10, 5166.3), (15, 1545.4), (20, 0.9), (340, 0.9)]"
+    },
+    {
+     "id": "static overlaps (straight, contact position)",
+     "group": "Stresses and creep",
+     "status": "PASS",
+     "message": "none unexpected; contacts [('arm_a', 'collar_a', 8.8), ('arm_b', 'collar_b', 8.8)]"
+    }
+   ],
+   "summary": {
+    "checks": 43,
+    "pass": 38,
+    "near": 3,
+    "fail": 2
+   },
+   "source": "review_pack/round1/verify_output.txt"
+  },
+  {
+   "round": 2,
+   "label": "Round 2",
+   "date": "2026-11-27",
+   "note": "TPU pucks, tick rule, M16, cone-root neck, covers",
+   "verdicts": {
+    "functionality": "FAIL",
+    "durability": "PASS WITH CHANGES",
+    "ergonomics": "PASS WITH CHANGES",
+    "aesthetics": "PASS"
+   },
+   "checks": [
+    {
+     "id": "T1 parts (long)",
+     "group": "Geometry and assembly",
+     "status": "PASS",
+     "message": "22 parts OK"
+    },
+    {
+     "id": "T1 parts (short)",
+     "group": "Geometry and assembly",
+     "status": "PASS",
+     "message": "22 parts OK"
+    },
+    {
+     "id": "T13 weight",
+     "group": "Geometry and assembly",
+     "status": "PASS",
+     "message": "254 g printed (75 % fill est., spares excluded) + 2 x M3 x 8; limit 300 g"
+    },
+    {
+     "id": "T8 release, mu 0.20",
+     "group": "Holding, knob and release",
+     "status": "PASS",
+     "message": "wedge pushes itself out with +0.183 x F_r (worst of 0.5-2.5 mm past contact; > 0 = releases); backup: press the knob end to pop wedge A"
+    },
+    {
+     "id": "T8 release, mu 0.30",
+     "group": "Holding, knob and release",
+     "status": "FAIL",
+     "message": "wedge pushes itself out with -0.014 x F_r (worst of 0.5-2.5 mm past contact; > 0 = releases); backup: press the knob end to pop wedge A"
+    },
+    {
+     "id": "T8 release, mu 0.35",
+     "group": "Holding, knob and release",
+     "status": "FAIL",
+     "message": "wedge pushes itself out with -0.110 x F_r (worst of 0.5-2.5 mm past contact; > 0 = releases); backup: press the knob end to pop wedge A"
+    },
+    {
+     "id": "T3 base ball at N ticks, nominal",
+     "group": "Holding, knob and release",
+     "status": "PASS",
+     "message": "2.90 N m vs 1.5 x static 2.42"
+    },
+    {
+     "id": "T3 base ball at N ticks, pessimistic friction",
+     "group": "Holding, knob and release",
+     "status": "PASS",
+     "message": "2.12 N m vs 1.0 x 1.61"
+    },
+    {
+     "id": "T3 after 75 um bedding, pessimistic, soft puck (E x0.5) at 13 ticks (calibrated)",
+     "group": "Holding, knob and release",
+     "status": "PASS",
+     "message": "F_r 189 -> 176 N (7 % lost), hold 1.76 N m vs 1.61"
+    },
+    {
+     "id": "T3 after 75 um bedding, pessimistic, nominal puck at 8 ticks (calibrated)",
+     "group": "Holding, knob and release",
+     "status": "PASS",
+     "message": "F_r 211 -> 187 N (11 % lost), hold 1.88 N m vs 1.61"
+    },
+    {
+     "id": "T3 after 75 um bedding, pessimistic, stiff puck (E x2) at 5 ticks (calibrated)",
+     "group": "Holding, knob and release",
+     "status": "PASS",
+     "message": "F_r 224 -> 183 N (18 % lost), hold 1.83 N m vs 1.61"
+    },
+    {
+     "id": "T4 elbow at N ticks, nominal",
+     "group": "Holding, knob and release",
+     "status": "PASS",
+     "message": "2.02 N m vs 1.24"
+    },
+    {
+     "id": "T4 elbow at N ticks, pessimistic",
+     "group": "Holding, knob and release",
+     "status": "PASS",
+     "message": "1.84 N m vs 0.83"
+    },
+    {
+     "id": "T10 knob torque at N ticks",
+     "group": "Geometry and assembly",
+     "status": "NEAR",
+     "message": "nominal friction 1.57 N m, pessimistic 2.25 N m (any puck once N is calibrated: the force, not the angle, sets the torque)"
+    },
+    {
+     "id": "knob reaction torque",
+     "group": "Holding, knob and release",
+     "status": "PASS",
+     "message": "1.57 N m goes into arm A; held at arm B the elbow (2.02 N m) carries it: guide says hold knuckle A (the cover) while turning"
+    },
+    {
+     "id": "T5/T6 screw tension x Kt 2.5 (standing: across layers)",
+     "group": "Stresses and creep",
+     "status": "PASS",
+     "message": "N ticks 4.7 MPa (creep <= 5), M ticks worst 4.4 (<= 7)"
+    },
+    {
+     "id": "T5/T6 knob thread shear (full-thread length only)",
+     "group": "Holding, knob and release",
+     "status": "PASS",
+     "message": "N ticks 1.2 MPa (creep <= 5), M ticks worst 1.1 (<= 7)"
+    },
+    {
+     "id": "T5/T6 ramp face pressure (wedge/pusher)",
+     "group": "Stresses and creep",
+     "status": "PASS",
+     "message": "N ticks 2.0 MPa (creep <= 5), M ticks worst 2.2 (<= 20)"
+    },
+    {
+     "id": "T5/T6 rod compression",
+     "group": "Stresses and creep",
+     "status": "PASS",
+     "message": "N ticks 2.7 MPa (creep <= 5), M ticks worst 3.4 (<= 20)"
+    },
+    {
+     "id": "T5/T6 lip ring hoop (printed flat: along layers)",
+     "group": "Stresses and creep",
+     "status": "PASS",
+     "message": "N ticks 3.8 MPa (creep <= 5), M ticks worst 4.7 (<= 17)"
+    },
+    {
+     "id": "T5/T6 housing wall at the thread root (across layers)",
+     "group": "Stresses and creep",
+     "status": "PASS",
+     "message": "N ticks 0.8 MPa (creep <= 5), M ticks worst 1.1 (<= 7)"
+    },
+    {
+     "id": "T5/T6 collar thread shear",
+     "group": "Stresses and creep",
+     "status": "PASS",
+     "message": "N ticks 0.3 MPa (creep <= 5), M ticks worst 0.4 (<= 7)"
+    },
+    {
+     "id": "T5/T6 washer on hub end (bearing)",
+     "group": "Stresses and creep",
+     "status": "PASS",
+     "message": "N ticks 2.8 MPa (creep <= 5), M ticks worst 2.6 (<= 20)"
+    },
+    {
+     "id": "TPU puck",
+     "group": "Stresses and creep",
+     "status": "PASS",
+     "message": "2.2 MPa, strain ~7 % at N ticks (nominal E): compression set at < 15 % strain is modest; the puck is the spring that keeps the preload"
+    },
+    {
+     "id": "T9 rod travel",
+     "group": "Stresses and creep",
+     "status": "PASS",
+     "message": "2.36 mm after contact; largest squeeze at M ticks 0.84 mm -> 1.52 mm left for a too-short chain (need 0.5); slack when loose 0.67 mm covers a too-long chain (spare rods -0.5 / +0.5)"
+    },
+    {
+     "id": "T5 arm section, static (across layers)",
+     "group": "Bending, neck and base",
+     "status": "PASS",
+     "message": "max 2.3 MPa at z 97 (Z 702 mm3)"
+    },
+    {
+     "id": "T6 arm section at slip (M ticks, optimistic)",
+     "group": "Bending, neck and base",
+     "status": "PASS",
+     "message": "4.9 MPa vs 1/2 of 20"
+    },
+    {
+     "id": "T5 neck, static (lying print, along layers)",
+     "group": "Bending, neck and base",
+     "status": "PASS",
+     "message": "4.8 MPa (Z 354 mm3, worst direction; no hole or slot in the neck)"
+    },
+    {
+     "id": "T6 neck at base-ball slip (N ticks nominal)",
+     "group": "Bending, neck and base",
+     "status": "PASS",
+     "message": "8.7 MPa vs 1/2 of 50"
+    },
+    {
+     "id": "T6 neck at base-ball slip (M ticks, optimistic)",
+     "group": "Bending, neck and base",
+     "status": "PASS",
+     "message": "12.7 MPa vs 1/2 of 50"
+    },
+    {
+     "id": "neck-to-dome joint (static)",
+     "group": "Bending, neck and base",
+     "status": "PASS",
+     "message": "couple arm 12.4 mm -> 130 N on the dome mouth = 2.6 MPa over 3 mm x Ø16.5; the root cone is pressed into its seat by the rod force (212 N at N ticks)"
+    },
+    {
+     "id": "GoPro 2-prong root, twist about the neck axis (static)",
+     "group": "Bending, neck and base",
+     "status": "NEAR",
+     "message": "10.1 MPa vs 5: GoPro standard limit; for heavy loads at reach use neck_flange, or orient the base so gravity does not twist it about the neck"
+    },
+    {
+     "id": "GoPro 2-prong root, twist about the neck axis (slip, N ticks nominal)",
+     "group": "Bending, neck and base",
+     "status": "PASS",
+     "message": "18.1 MPa vs 25: GoPro standard limit; for heavy loads at reach use neck_flange, or orient the base so gravity does not twist it about the neck"
+    },
+    {
+     "id": "neck_flange (base option)",
+     "group": "Bending, neck and base",
+     "status": "PASS",
+     "message": "twist 1.61 N m -> 54 N per M5 (steel shear); hole bearing in the 5 mm plate 2.2 MPa"
+    },
+    {
+     "id": "GoPro base hinge about its own axis (estimate)",
+     "group": "Bending, neck and base",
+     "status": "PASS",
+     "message": "4 faces x mu 0.3 x ~600 N (kit knob, M5) x r 5.5 = 4.0 N m vs 1.5 x 1.61; measured in the test plan"
+    },
+    {
+     "id": "T14 tip deflection",
+     "group": "Geometry and assembly",
+     "status": "PASS",
+     "message": "0.60 mm at 500 g (tube I 15440 mm4)"
+    },
+    {
+     "id": "T7 ball tilt stop (measured, 12 directions)",
+     "group": "Motion and clearances",
+     "status": "NEAR",
+     "message": "p2 29.8-34.7 deg, p3 29.8-34.7 deg, flange 29.8-34.7 deg (target 30; the stop is the neck on the mouth)",
+     "value": 34.7,
+     "limit": 30.0,
+     "unit": "deg",
+     "kind": "max"
+    },
+    {
+     "id": "screw / pusher / cover at e = 0.0",
+     "group": "Motion and clearances",
+     "status": "PASS",
+     "message": "overlap 0.00 / 0.00 / 0.00 mm3"
+    },
+    {
+     "id": "screw / pusher / cover at e = 1.0",
+     "group": "Motion and clearances",
+     "status": "PASS",
+     "message": "overlap 0.00 / 0.00 / 0.00 mm3"
+    },
+    {
+     "id": "screw / pusher / cover at e = 4.5",
+     "group": "Motion and clearances",
+     "status": "PASS",
+     "message": "overlap 0.00 / 0.00 / 0.00 mm3"
+    },
+    {
+     "id": "wedge B in arm B at e = 0.0",
+     "group": "Motion and clearances",
+     "status": "PASS",
+     "message": "overlap 0.00 mm3"
+    },
+    {
+     "id": "wedge B in arm B at e = 4.5",
+     "group": "Motion and clearances",
+     "status": "PASS",
+     "message": "overlap 0.00 mm3"
+    },
+    {
+     "id": "knob skirt / washer to knuckle B at e = 0.0",
+     "group": "Holding, knob and release",
+     "status": "PASS",
+     "message": "gap 5.30 / 5.50 mm"
+    },
+    {
+     "id": "knob skirt / washer to knuckle B at e = 1.0",
+     "group": "Holding, knob and release",
+     "status": "PASS",
+     "message": "gap 4.30 / 4.50 mm"
+    },
+    {
+     "id": "knob skirt / washer to knuckle B at e = 4.5",
+     "group": "Holding, knob and release",
+     "status": "PASS",
+     "message": "gap 0.80 / 1.00 mm"
+    },
+    {
+     "id": "T7 elbow sweep",
+     "group": "Motion and clearances",
+     "status": "PASS",
+     "message": "clear from 20 deg to 335; clashes []"
+    },
+    {
+     "id": "static overlaps (straight, contact position)",
+     "group": "Stresses and creep",
+     "status": "PASS",
+     "message": "none unexpected; [('arm_a', 'collar_a', 8.7), ('arm_b', 'collar_b', 8.7)]"
+    }
+   ],
+   "summary": {
+    "checks": 47,
+    "pass": 42,
+    "near": 3,
+    "fail": 2
+   },
+   "source": "review_pack/round2/verify_output.txt"
+  },
+  {
+   "round": 3,
+   "label": "Round 3",
+   "date": "2026-11-27",
+   "note": "threaded cap on the neck, pusher A/B, longer wedges, ring cover B",
+   "verdicts": {
+    "functionality": "PASS WITH CHANGES",
+    "durability": "PASS WITH CHANGES",
+    "ergonomics": "PASS WITH CHANGES",
+    "aesthetics": "PASS"
+   },
+   "checks": [
+    {
+     "id": "T1 parts (long)",
+     "group": "Geometry and assembly",
+     "status": "PASS",
+     "message": "24 parts OK"
+    },
+    {
+     "id": "T1 parts (short)",
+     "group": "Geometry and assembly",
+     "status": "PASS",
+     "message": "24 parts OK"
+    },
+    {
+     "id": "T13 weight",
+     "group": "Geometry and assembly",
+     "status": "PASS",
+     "message": "262 g printed (75 % fill est., spares excluded) + 2 x M3 x 8; limit 300 g"
+    },
+    {
+     "id": "T8 release, mu 0.20",
+     "group": "Holding, knob and release",
+     "status": "PASS",
+     "message": "wedge pushes itself out with +0.153 x F_r (worst of 0.5-2.5 mm past contact; > 0 = releases); backup: press the knob end to pop wedge A"
+    },
+    {
+     "id": "T8 release, mu 0.30",
+     "group": "Holding, knob and release",
+     "status": "FAIL",
+     "message": "wedge pushes itself out with -0.065 x F_r (worst of 0.5-2.5 mm past contact; > 0 = releases); backup: press the knob end to pop wedge A"
+    },
+    {
+     "id": "T8 release, mu 0.35",
+     "group": "Holding, knob and release",
+     "status": "FAIL",
+     "message": "wedge pushes itself out with -0.179 x F_r (worst of 0.5-2.5 mm past contact; > 0 = releases); backup: press the knob end to pop wedge A"
+    },
+    {
+     "id": "T3 base ball at N ticks, nominal",
+     "group": "Holding, knob and release",
+     "status": "PASS",
+     "message": "2.90 N m vs 1.5 x static 2.43"
+    },
+    {
+     "id": "T3 base ball, pessimistic friction (calibrated N = 11)",
+     "group": "Holding, knob and release",
+     "status": "PASS",
+     "message": "2.91 N m vs 1.5 x 2.43"
+    },
+    {
+     "id": "T3 after 150 um bedding, pessimistic, soft puck (E x0.5), N = 16",
+     "group": "Holding, knob and release",
+     "status": "PASS",
+     "message": "F_r 232 -> 206 N (11 % lost), hold 2.06 N m vs 1.0 x 1.62"
+    },
+    {
+     "id": "T3 after 150 um bedding, nominal, soft puck (E x0.5), N = 14",
+     "group": "Holding, knob and release",
+     "status": "PASS",
+     "message": "F_r 204 -> 177 N (13 % lost), hold 2.42 N m vs 1.0 x 1.62"
+    },
+    {
+     "id": "T3 after 150 um bedding, pessimistic, nominal puck, N = 11",
+     "group": "Holding, knob and release",
+     "status": "PASS",
+     "message": "F_r 291 -> 243 N (16 % lost), hold 2.43 N m vs 1.0 x 1.62"
+    },
+    {
+     "id": "T3 after 150 um bedding, nominal, nominal puck, N = 8",
+     "group": "Holding, knob and release",
+     "status": "PASS",
+     "message": "F_r 212 -> 164 N (23 % lost), hold 2.24 N m vs 1.0 x 1.62"
+    },
+    {
+     "id": "T3 after 150 um bedding, pessimistic, stiff puck (E x2), N = 6",
+     "group": "Holding, knob and release",
+     "status": "PASS",
+     "message": "F_r 269 -> 186 N (31 % lost), hold 1.87 N m vs 1.0 x 1.62"
+    },
+    {
+     "id": "T3 after 150 um bedding, nominal, stiff puck (E x2), N = 5",
+     "group": "Holding, knob and release",
+     "status": "PASS",
+     "message": "F_r 225 -> 143 N (37 % lost), hold 1.95 N m vs 1.0 x 1.62"
+    },
+    {
+     "id": "T4 elbow at N ticks, nominal",
+     "group": "Holding, knob and release",
+     "status": "PASS",
+     "message": "2.06 N m vs 1.24"
+    },
+    {
+     "id": "T4 elbow at N ticks, pessimistic",
+     "group": "Holding, knob and release",
+     "status": "PASS",
+     "message": "2.56 N m vs 0.83"
+    },
+    {
+     "id": "T10 knob torque for the T3 hold",
+     "group": "Geometry and assembly",
+     "status": "PASS",
+     "message": "nominal friction at N: 1.58 N m; pessimistic friction at 1.0 x hold: 1.97 N m (limit 2.0)",
+     "value": 1.97,
+     "limit": 2.0,
+     "unit": "N",
+     "kind": "max"
+    },
+    {
+     "id": "knob reaction torque (nominal)",
+     "group": "Holding, knob and release",
+     "status": "PASS",
+     "message": "1.58 N m goes into arm A; held at arm B the elbow (2.06 N m) would have to carry it: guide says hold arm A's tube next to the cover while turning"
+    },
+    {
+     "id": "T5/T6 screw tension x Kt 2.5 (standing: across layers)",
+     "group": "Stresses and creep",
+     "status": "PASS",
+     "message": "N ticks 4.7 MPa (creep <= 5), M ticks worst 4.4 (<= 7)"
+    },
+    {
+     "id": "T5/T6 knob thread shear (full-thread length only)",
+     "group": "Holding, knob and release",
+     "status": "PASS",
+     "message": "N ticks 1.2 MPa (creep <= 5), M ticks worst 1.2 (<= 7)"
+    },
+    {
+     "id": "T5/T6 ramp face pressure (wedge/pusher)",
+     "group": "Stresses and creep",
+     "status": "PASS",
+     "message": "N ticks 1.9 MPa (creep <= 5), M ticks worst 2.1 (<= 20)"
+    },
+    {
+     "id": "T5/T6 rod compression",
+     "group": "Stresses and creep",
+     "status": "PASS",
+     "message": "N ticks 2.7 MPa (creep <= 5), M ticks worst 3.4 (<= 20)"
+    },
+    {
+     "id": "T5/T6 lip ring hoop (printed flat: along layers)",
+     "group": "Stresses and creep",
+     "status": "PASS",
+     "message": "N ticks 3.8 MPa (creep <= 5), M ticks worst 4.7 (<= 17)"
+    },
+    {
+     "id": "T5/T6 housing wall at the thread root (across layers)",
+     "group": "Stresses and creep",
+     "status": "PASS",
+     "message": "N ticks 0.8 MPa (creep <= 5), M ticks worst 1.1 (<= 7)"
+    },
+    {
+     "id": "T5/T6 collar thread shear",
+     "group": "Stresses and creep",
+     "status": "PASS",
+     "message": "N ticks 0.3 MPa (creep <= 5), M ticks worst 0.4 (<= 7)"
+    },
+    {
+     "id": "T5/T6 washer on hub end (bearing)",
+     "group": "Stresses and creep",
+     "status": "PASS",
+     "message": "N ticks 2.8 MPa (creep <= 5), M ticks worst 2.6 (<= 20)"
+    },
+    {
+     "id": "TPU puck",
+     "group": "Stresses and creep",
+     "status": "PASS",
+     "message": "2.2 MPa, strain ~7 % at N ticks (nominal E): compression set at < 15 % strain is modest; the puck is the spring that keeps the preload"
+    },
+    {
+     "id": "wedge roof bearing (N ticks nominal)",
+     "group": "Stresses and creep",
+     "status": "PASS",
+     "message": "roof force 246 N, resultant 1.4 mm inside the wedge end -> patch ~4.1 x 22 mm (flat + 45-deg faces), mean 2.8 MPa, peak ~5.6 (limit 10)",
+     "value": 2.8,
+     "limit": 10.0,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "wedge roof bearing (M ticks optimistic)",
+     "group": "Stresses and creep",
+     "status": "PASS",
+     "message": "roof force 284 N, resultant 1.8 mm inside the wedge end -> patch ~5.5 x 22 mm (flat + 45-deg faces), mean 2.4 MPa, peak ~4.8 (limit 10)",
+     "value": 2.4,
+     "limit": 10.0,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "T9 rod travel",
+     "group": "Stresses and creep",
+     "status": "PASS",
+     "message": "2.36 mm after contact; largest squeeze at M ticks 0.84 mm -> 1.52 mm left for a too-short chain (need 0.5); slack when loose 0.67 mm covers a too-long chain (spare rods -0.5 / +0.5)"
+    },
+    {
+     "id": "T5 arm section, static (across layers)",
+     "group": "Bending, neck and base",
+     "status": "PASS",
+     "message": "max 1.7 MPa at z 41 (Z 1287 mm3)"
+    },
+    {
+     "id": "T6 arm section at slip (M ticks, optimistic)",
+     "group": "Bending, neck and base",
+     "status": "PASS",
+     "message": "3.6 MPa vs 1/2 of 20"
+    },
+    {
+     "id": "T5 neck, static (lying print, along layers)",
+     "group": "Bending, neck and base",
+     "status": "PASS",
+     "message": "4.9 MPa (Z 354 mm3, worst direction; no hole or slot in the neck)"
+    },
+    {
+     "id": "T6 neck at base-ball slip (N ticks nominal)",
+     "group": "Bending, neck and base",
+     "status": "PASS",
+     "message": "8.7 MPa vs 1/2 of 50"
+    },
+    {
+     "id": "T6 neck at base-ball slip (M ticks, optimistic)",
+     "group": "Bending, neck and base",
+     "status": "PASS",
+     "message": "12.7 MPa vs 1/2 of 50"
+    },
+    {
+     "id": "neck in the dome bore (static)",
+     "group": "Bending, neck and base",
+     "status": "PASS",
+     "message": "couple arm 12.9 mm (mouth to split face) -> 125 N at each end = 2.5 MPa over 3 mm x Ø16.5 (bore clearance 0.06 mm; the stub floats on 0.3 mm thread clearance so it takes no moment)"
+    },
+    {
+     "id": "neck in the dome bore (slip, N ticks nominal)",
+     "group": "Bending, neck and base",
+     "status": "PASS",
+     "message": "couple arm 12.9 mm (mouth to split face) -> 224 N at each end = 4.5 MPa over 3 mm x Ø16.5 (bore clearance 0.06 mm; the stub floats on 0.3 mm thread clearance so it takes no moment)"
+    },
+    {
+     "id": "GoPro 2-prong root, twist about the neck axis (static)",
+     "group": "Bending, neck and base",
+     "status": "NEAR",
+     "message": "10.1 MPa vs 5: GoPro standard limit; for heavy loads at reach use neck_flange, or orient the base so gravity does not twist it about the neck"
+    },
+    {
+     "id": "GoPro 2-prong root, twist about the neck axis (slip, N ticks nominal)",
+     "group": "Bending, neck and base",
+     "status": "PASS",
+     "message": "18.1 MPa vs 25: GoPro standard limit; for heavy loads at reach use neck_flange, or orient the base so gravity does not twist it about the neck"
+    },
+    {
+     "id": "neck_flange (base option)",
+     "group": "Bending, neck and base",
+     "status": "PASS",
+     "message": "twist 1.62 N m -> 54 N per M5 (steel shear); hole bearing in the 5 mm plate 2.2 MPa"
+    },
+    {
+     "id": "GoPro base hinge about its own axis (estimate)",
+     "group": "Bending, neck and base",
+     "status": "PASS",
+     "message": "4 faces x mu 0.3 x ~600 N (kit knob, M5) x r 5.5 = 4.0 N m vs 1.5 x 1.62; measured in the test plan"
+    },
+    {
+     "id": "T14 tip deflection",
+     "group": "Geometry and assembly",
+     "status": "PASS",
+     "message": "0.60 mm at 500 g (tube I 15440 mm4)"
+    },
+    {
+     "id": "T7 ball tilt stop (measured, 12 directions)",
+     "group": "Motion and clearances",
+     "status": "NEAR",
+     "message": "p2 29.8-34.7 deg, p3 29.8-34.7 deg, flange 29.8-34.7 deg (target 30; the stop is the neck on the mouth)",
+     "value": 34.7,
+     "limit": 30.0,
+     "unit": "deg",
+     "kind": "max"
+    },
+    {
+     "id": "pusher keying",
+     "group": "Motion and clearances",
+     "status": "PASS",
+     "message": "footprint symmetries 1 (1 = only one way in); pusher_a in A 0.00, pusher_b in B 0.00 mm3; pusher_a turned for B clashes 4.1 mm3"
+    },
+    {
+     "id": "T1b ball assembly path",
+     "group": "Geometry and assembly",
+     "status": "PASS",
+     "message": "neck shaft pushed through the dome bore from outside (30 mm): overlap 0.00 mm3; neck below the fitting reaches r 8.2 < lip-ring mouth 13.9 / collar 16.4 (they slide on from the stub end, flange neck too); cap threads on (meshes at 270 deg, 0 overlap)"
+    },
+    {
+     "id": "screw / pusher / cover at e = 0.0",
+     "group": "Motion and clearances",
+     "status": "PASS",
+     "message": "overlap 0.00 / 0.00 / 0.00 mm3"
+    },
+    {
+     "id": "screw / pusher / cover at e = 1.0",
+     "group": "Motion and clearances",
+     "status": "PASS",
+     "message": "overlap 0.00 / 0.00 / 0.00 mm3"
+    },
+    {
+     "id": "screw / pusher / cover at e = 4.5",
+     "group": "Motion and clearances",
+     "status": "PASS",
+     "message": "overlap 0.00 / 0.00 / 0.00 mm3"
+    },
+    {
+     "id": "wedge B in arm B at e = 0.0",
+     "group": "Motion and clearances",
+     "status": "PASS",
+     "message": "overlap 0.00 mm3"
+    },
+    {
+     "id": "wedge B in arm B at e = 4.5",
+     "group": "Motion and clearances",
+     "status": "PASS",
+     "message": "overlap 0.00 mm3"
+    },
+    {
+     "id": "knob skirt / washer to knuckle B at e = 0.0",
+     "group": "Holding, knob and release",
+     "status": "PASS",
+     "message": "gap 5.30 / 5.50 mm"
+    },
+    {
+     "id": "knob skirt / washer to knuckle B at e = 1.0",
+     "group": "Holding, knob and release",
+     "status": "PASS",
+     "message": "gap 4.30 / 4.50 mm"
+    },
+    {
+     "id": "knob skirt / washer to knuckle B at e = 4.5",
+     "group": "Holding, knob and release",
+     "status": "PASS",
+     "message": "gap 0.80 / 1.00 mm"
+    },
+    {
+     "id": "T7 elbow sweep",
+     "group": "Motion and clearances",
+     "status": "PASS",
+     "message": "clear from 20 deg to 335; clashes []"
+    },
+    {
+     "id": "static overlaps (straight, contact position)",
+     "group": "Stresses and creep",
+     "status": "PASS",
+     "message": "none unexpected; [('arm_a', 'collar_a', 8.7), ('arm_b', 'collar_b', 8.7)]"
+    }
+   ],
+   "summary": {
+    "checks": 55,
+    "pass": 51,
+    "near": 2,
+    "fail": 2
+   },
+   "source": "review_pack/round3/verify_output.txt"
+  },
+  {
+   "round": 4,
+   "label": "Round 4",
+   "date": "2026-11-27",
+   "note": "M2 cap lock, rib/groove pusher key, worst-case creep table",
+   "verdicts": {
+    "functionality": "PASS",
+    "durability": "PASS",
+    "ergonomics": "PASS",
+    "aesthetics": "PASS"
+   },
+   "checks": [
+    {
+     "id": "T1 parts (long)",
+     "group": "Geometry and assembly",
+     "status": "PASS",
+     "message": "24 parts OK"
+    },
+    {
+     "id": "T1 parts (short)",
+     "group": "Geometry and assembly",
+     "status": "PASS",
+     "message": "24 parts OK"
+    },
+    {
+     "id": "T13 weight",
+     "group": "Geometry and assembly",
+     "status": "PASS",
+     "message": "262 g printed (75 % fill est., spares excluded) + 2 x M3 x 8; limit 300 g"
+    },
+    {
+     "id": "T8 release, mu 0.20",
+     "group": "Holding, knob and release",
+     "status": "PASS",
+     "message": "wedge pushes itself out with +0.153 x F_r (worst of 0.5-2.5 mm past contact; > 0 = releases); backup: press the knob end to pop wedge A"
+    },
+    {
+     "id": "T8 release, mu 0.30",
+     "group": "Holding, knob and release",
+     "status": "FAIL",
+     "message": "wedge pushes itself out with -0.065 x F_r (worst of 0.5-2.5 mm past contact; > 0 = releases); backup: press the knob end to pop wedge A"
+    },
+    {
+     "id": "T8 release, mu 0.35",
+     "group": "Holding, knob and release",
+     "status": "FAIL",
+     "message": "wedge pushes itself out with -0.179 x F_r (worst of 0.5-2.5 mm past contact; > 0 = releases); backup: press the knob end to pop wedge A"
+    },
+    {
+     "id": "T3 base ball at N ticks, nominal",
+     "group": "Holding, knob and release",
+     "status": "PASS",
+     "message": "2.90 N m vs 1.5 x static 2.43"
+    },
+    {
+     "id": "T3 base ball, pessimistic friction (calibrated N = 11)",
+     "group": "Holding, knob and release",
+     "status": "PASS",
+     "message": "2.91 N m vs 1.5 x 2.43"
+    },
+    {
+     "id": "T3 after 150 um bedding, pessimistic, soft puck (E x0.5), N = 16",
+     "group": "Holding, knob and release",
+     "status": "PASS",
+     "message": "F_r 232 -> 206 N (11 % lost), hold 2.06 N m vs 1.0 x 1.62"
+    },
+    {
+     "id": "T3 after 150 um bedding, nominal, soft puck (E x0.5), N = 14",
+     "group": "Holding, knob and release",
+     "status": "PASS",
+     "message": "F_r 204 -> 177 N (13 % lost), hold 2.42 N m vs 1.0 x 1.62"
+    },
+    {
+     "id": "T3 after 150 um bedding, pessimistic, nominal puck, N = 11",
+     "group": "Holding, knob and release",
+     "status": "PASS",
+     "message": "F_r 291 -> 243 N (16 % lost), hold 2.43 N m vs 1.0 x 1.62"
+    },
+    {
+     "id": "T3 after 150 um bedding, nominal, nominal puck, N = 8",
+     "group": "Holding, knob and release",
+     "status": "PASS",
+     "message": "F_r 212 -> 164 N (23 % lost), hold 2.24 N m vs 1.0 x 1.62"
+    },
+    {
+     "id": "T3 after 150 um bedding, pessimistic, stiff puck (E x2), N = 6",
+     "group": "Holding, knob and release",
+     "status": "PASS",
+     "message": "F_r 269 -> 186 N (31 % lost), hold 1.87 N m vs 1.0 x 1.62"
+    },
+    {
+     "id": "T3 after 150 um bedding, nominal, stiff puck (E x2), N = 5",
+     "group": "Holding, knob and release",
+     "status": "PASS",
+     "message": "F_r 225 -> 143 N (37 % lost), hold 1.95 N m vs 1.0 x 1.62"
+    },
+    {
+     "id": "T4 elbow at N ticks, nominal",
+     "group": "Holding, knob and release",
+     "status": "PASS",
+     "message": "2.06 N m vs 1.24"
+    },
+    {
+     "id": "T4 elbow at N ticks, pessimistic",
+     "group": "Holding, knob and release",
+     "status": "PASS",
+     "message": "2.56 N m vs 0.83"
+    },
+    {
+     "id": "T10 knob torque for the T3 hold",
+     "group": "Geometry and assembly",
+     "status": "PASS",
+     "message": "nominal friction at N: 1.50 N m; pessimistic friction at 1.0 x hold: 1.86 N m (limit 2.0)",
+     "value": 1.86,
+     "limit": 2.0,
+     "unit": "N",
+     "kind": "max"
+    },
+    {
+     "id": "knob reaction torque (nominal)",
+     "group": "Holding, knob and release",
+     "status": "PASS",
+     "message": "1.50 N m goes into arm A; held at arm B the elbow (2.06 N m) would have to carry it: guide says hold arm A's tube next to the cover while turning"
+    },
+    {
+     "id": "T5/T6 screw tension, nominal (standing: across layers)",
+     "group": "Stresses and creep",
+     "status": "PASS",
+     "message": "N ticks 3.2 MPa (creep <= 5), M ticks worst 3.8 (<= 7)"
+    },
+    {
+     "id": "T5/T6 knob thread shear (full-thread length only)",
+     "group": "Holding, knob and release",
+     "status": "PASS",
+     "message": "N ticks 2.1 MPa (creep <= 5), M ticks worst 2.5 (<= 7)"
+    },
+    {
+     "id": "T5/T6 ramp face pressure (wedge/pusher)",
+     "group": "Stresses and creep",
+     "status": "PASS",
+     "message": "N ticks 3.1 MPa (creep <= 5), M ticks worst 3.6 (<= 20)"
+    },
+    {
+     "id": "T5/T6 rod compression",
+     "group": "Stresses and creep",
+     "status": "PASS",
+     "message": "N ticks 3.7 MPa (creep <= 5), M ticks worst 4.4 (<= 20)"
+    },
+    {
+     "id": "T5/T6 lip ring hoop (printed flat: along layers)",
+     "group": "Stresses and creep",
+     "status": "NEAR",
+     "message": "N ticks 5.2 MPa (creep <= 5), M ticks worst 6.1 (<= 17)"
+    },
+    {
+     "id": "T5/T6 housing wall at the thread root (across layers)",
+     "group": "Stresses and creep",
+     "status": "PASS",
+     "message": "N ticks 1.2 MPa (creep <= 5), M ticks worst 1.4 (<= 7)"
+    },
+    {
+     "id": "T5/T6 collar thread shear",
+     "group": "Stresses and creep",
+     "status": "PASS",
+     "message": "N ticks 0.4 MPa (creep <= 5), M ticks worst 0.5 (<= 7)"
+    },
+    {
+     "id": "T5/T6 washer on hub end (bearing)",
+     "group": "Stresses and creep",
+     "status": "PASS",
+     "message": "N ticks 4.7 MPa (creep <= 5), M ticks worst 5.6 (<= 20)"
+    },
+    {
+     "id": "screw peak at the head fillet (Kt 2.5)",
+     "group": "Stresses and creep",
+     "status": "PASS",
+     "message": "8.0 MPa at the worst calibrated N (9.4 at M): local peak at the 2 mm cone fillet / first thread, nominal section 3.2 MPa; the break test (>= 5 N m) checks it"
+    },
+    {
+     "id": "TPU puck",
+     "group": "Stresses and creep",
+     "status": "PASS",
+     "message": "2.2 MPa, strain ~7 % at N ticks (nominal E): compression set at < 15 % strain is modest; the puck is the spring that keeps the preload"
+    },
+    {
+     "id": "wedge roof bearing (N ticks nominal)",
+     "group": "Stresses and creep",
+     "status": "PASS",
+     "message": "roof force 246 N, resultant 1.4 mm inside the wedge end -> patch ~4.1 x 22 mm (flat + 45-deg faces), mean 2.8 MPa, peak ~5.6 (limit 10)",
+     "value": 2.8,
+     "limit": 10.0,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "wedge roof bearing (M ticks optimistic)",
+     "group": "Stresses and creep",
+     "status": "PASS",
+     "message": "roof force 284 N, resultant 1.8 mm inside the wedge end -> patch ~5.5 x 22 mm (flat + 45-deg faces), mean 2.4 MPa, peak ~4.8 (limit 10)",
+     "value": 2.4,
+     "limit": 10.0,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "T9 rod travel",
+     "group": "Stresses and creep",
+     "status": "PASS",
+     "message": "2.36 mm after contact; largest squeeze at M ticks 0.84 mm -> 1.52 mm left for a too-short chain (need 0.5); slack when loose 0.67 mm covers a too-long chain (spare rods -0.5 / +0.5)"
+    },
+    {
+     "id": "T5 arm section, static (across layers)",
+     "group": "Bending, neck and base",
+     "status": "PASS",
+     "message": "max 1.7 MPa at z 41 (Z 1287 mm3)"
+    },
+    {
+     "id": "T6 arm section at slip (M ticks, optimistic)",
+     "group": "Bending, neck and base",
+     "status": "PASS",
+     "message": "3.6 MPa vs 1/2 of 20"
+    },
+    {
+     "id": "T5 neck, static (lying print, along layers)",
+     "group": "Bending, neck and base",
+     "status": "PASS",
+     "message": "4.9 MPa (Z 354 mm3, worst direction; no hole or slot in the neck)"
+    },
+    {
+     "id": "T6 neck at base-ball slip (N ticks nominal)",
+     "group": "Bending, neck and base",
+     "status": "PASS",
+     "message": "8.7 MPa vs 1/2 of 50"
+    },
+    {
+     "id": "T6 neck at base-ball slip (M ticks, optimistic)",
+     "group": "Bending, neck and base",
+     "status": "PASS",
+     "message": "12.7 MPa vs 1/2 of 50"
+    },
+    {
+     "id": "neck in the dome bore (static)",
+     "group": "Bending, neck and base",
+     "status": "PASS",
+     "message": "couple arm 12.9 mm (mouth to split face) -> 125 N at each end = 2.5 MPa over 3 mm x Ø16.5 (bore clearance 0.06 mm; the stub floats on 0.3 mm thread clearance so it takes no moment)"
+    },
+    {
+     "id": "neck in the dome bore (slip, N ticks nominal)",
+     "group": "Bending, neck and base",
+     "status": "PASS",
+     "message": "couple arm 12.9 mm (mouth to split face) -> 224 N at each end = 4.5 MPa over 3 mm x Ø16.5 (bore clearance 0.06 mm; the stub floats on 0.3 mm thread clearance so it takes no moment)"
+    },
+    {
+     "id": "cap lock",
+     "group": "Bending, neck and base",
+     "status": "PASS",
+     "message": "M2 x 10 countersunk through the cap pole into a pilot hole in the stub: the cap would have to advance 2 mm per turn on the stub but the M2 only 0.4 mm, so it cannot turn at any angle (spin torque on the cap from the cup ~0.71 N m at N ticks is carried by the cap/dome face friction; the M2 locks axially (pull-out from ~4.5 mm of PLA) as the second line; tool: 1.3 mm hex key)"
+    },
+    {
+     "id": "GoPro 2-prong root, twist about the neck axis (static)",
+     "group": "Bending, neck and base",
+     "status": "NEAR",
+     "message": "10.1 MPa vs 5: GoPro standard limit; for heavy loads at reach use neck_flange, or orient the base so gravity does not twist it about the neck"
+    },
+    {
+     "id": "GoPro 2-prong root, twist about the neck axis (slip, N ticks nominal)",
+     "group": "Bending, neck and base",
+     "status": "PASS",
+     "message": "18.1 MPa vs 25: GoPro standard limit; for heavy loads at reach use neck_flange, or orient the base so gravity does not twist it about the neck"
+    },
+    {
+     "id": "neck_flange (base option)",
+     "group": "Bending, neck and base",
+     "status": "PASS",
+     "message": "twist 1.62 N m -> 54 N per M5 (steel shear); hole bearing in the 5 mm plate 2.2 MPa"
+    },
+    {
+     "id": "GoPro base hinge about its own axis (estimate)",
+     "group": "Bending, neck and base",
+     "status": "PASS",
+     "message": "4 faces x mu 0.3 x ~600 N (kit knob, M5) x r 5.5 = 4.0 N m vs 1.5 x 1.62; measured in the test plan"
+    },
+    {
+     "id": "T14 tip deflection",
+     "group": "Geometry and assembly",
+     "status": "PASS",
+     "message": "0.60 mm at 500 g (tube I 15440 mm4)"
+    },
+    {
+     "id": "T7 ball tilt stop (measured, 12 directions)",
+     "group": "Motion and clearances",
+     "status": "NEAR",
+     "message": "p2 29.8-34.7 deg, p3 29.8-34.7 deg, flange 29.8-34.7 deg (target 30; the stop is the neck on the mouth)",
+     "value": 34.7,
+     "limit": 30.0,
+     "unit": "deg",
+     "kind": "max"
+    },
+    {
+     "id": "pusher key interference",
+     "group": "Motion and clearances",
+     "status": "PASS",
+     "message": "right way 0 mm; the 7 wrong orientations and the other arm's pusher collide by at least 1.25 mm (best case over +-0.4 mm of shift; limit 1.0)",
+     "value": 1.25,
+     "limit": 1.0,
+     "unit": "mm",
+     "kind": "max"
+    },
+    {
+     "id": "pusher keying",
+     "group": "Motion and clearances",
+     "status": "PASS",
+     "message": "footprint symmetries 1 (1 = only one way in); pusher_a in A 0.00, pusher_b in B 0.00 mm3; pusher_a turned for B clashes 23.8 mm3"
+    },
+    {
+     "id": "T1b ball assembly path",
+     "group": "Geometry and assembly",
+     "status": "PASS",
+     "message": "neck shaft pushed through the dome bore from outside (30 mm): overlap 0.00 mm3; neck below the fitting reaches r 8.2 < lip-ring mouth 13.9 / collar 16.4 (they slide on from the stub end, flange neck too); cap threads on (meshes at 270 deg, 0 overlap)"
+    },
+    {
+     "id": "screw / pusher / cover at e = 0.0",
+     "group": "Motion and clearances",
+     "status": "PASS",
+     "message": "overlap 0.00 / 0.00 / 0.00 mm3"
+    },
+    {
+     "id": "screw / pusher / cover at e = 1.0",
+     "group": "Motion and clearances",
+     "status": "PASS",
+     "message": "overlap 0.00 / 0.00 / 0.00 mm3"
+    },
+    {
+     "id": "screw / pusher / cover at e = 4.5",
+     "group": "Motion and clearances",
+     "status": "PASS",
+     "message": "overlap 0.00 / 0.00 / 0.00 mm3"
+    },
+    {
+     "id": "wedge B in arm B at e = 0.0",
+     "group": "Motion and clearances",
+     "status": "PASS",
+     "message": "overlap 0.00 mm3"
+    },
+    {
+     "id": "wedge B in arm B at e = 4.5",
+     "group": "Motion and clearances",
+     "status": "PASS",
+     "message": "overlap 0.00 mm3"
+    },
+    {
+     "id": "knob skirt / washer to knuckle B at e = 0.0",
+     "group": "Holding, knob and release",
+     "status": "PASS",
+     "message": "gap 5.30 / 5.50 mm"
+    },
+    {
+     "id": "knob skirt / washer to knuckle B at e = 1.0",
+     "group": "Holding, knob and release",
+     "status": "PASS",
+     "message": "gap 4.30 / 4.50 mm"
+    },
+    {
+     "id": "knob skirt / washer to knuckle B at e = 4.5",
+     "group": "Holding, knob and release",
+     "status": "PASS",
+     "message": "gap 0.80 / 1.00 mm"
+    },
+    {
+     "id": "T7 elbow sweep",
+     "group": "Motion and clearances",
+     "status": "PASS",
+     "message": "clear from 20 deg to 335; clashes []"
+    },
+    {
+     "id": "static overlaps (straight, contact position)",
+     "group": "Stresses and creep",
+     "status": "PASS",
+     "message": "none unexpected; [('arm_a', 'collar_a', 8.7), ('arm_b', 'collar_b', 8.7)]"
+    }
+   ],
+   "summary": {
+    "checks": 58,
+    "pass": 53,
+    "near": 3,
+    "fail": 2
+   },
+   "source": "review_pack/verify_output.txt"
+  }
+ ],
+ "findings": [
+  {
+   "reviewer": "durability",
+   "severity": "blocker",
+   "summary": "Neck nut slot in the high-moment zone -> no screw in the ball any more",
+   "fix": "B1 neck nut slot in the high-moment zone -> **no screw in the ball any more.** The neck now ends in a 45-deg root cone (Ø26 -> Ø16.5) that sits in a matching conical seat in the dome, keyed by the D flat; a hex boss on its end face keys the cap. In use the rod force presses cap -> neck cone -> dome, so the cone cannot gap. Neck shaft is solid (no hole or slot): static 4.8 MPa in the worst direction (Z 354 mm3 checked over all directions). D clearance 0.10 mm. Necks swap tool-free (collar off, ball out, three parts).",
+   "status": "fixed",
+   "code": "B1",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-D1"
+  },
+  {
+   "reviewer": "durability",
+   "severity": "major",
+   "summary": "Stiff chain, 38 % preload loss per 50 um -> TPU 95A spring puck",
+   "fix": "M1 stiff chain, 38 % preload loss per 50 um -> **TPU 95A spring puck** (Ø11 x 8, in a seat on the cup back) in each rod chain: rod-side stiffness ~600 N/mm nominal (310-920 for E x0.5..x2). 75 um of bedding now costs 7-18 % (was ~57 % for 75 um). Wedge travel 3 -> 4.5 mm to give the puck room (2.36 mm of rod travel after contact).",
+   "status": "fixed",
+   "code": "M1",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-D2"
+  },
+  {
+   "reviewer": "durability",
+   "severity": "major",
+   "summary": "Screw head without fillet -> M16 x 2, 1",
+   "fix": "M2 screw head without fillet -> **M16 x 2**, 1.2 mm cone fillet + 3 mm plain neck at the head; verify applies Kt 2.5: 4.7 MPa at the use preload.",
+   "status": "fixed",
+   "code": "M2",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-D3"
+  },
+  {
+   "reviewer": "durability",
+   "severity": "major",
+   "summary": "Pitch moment missing -> wedge statics now balance forces and the moment",
+   "fix": "M3 pitch moment missing -> wedge statics now balance forces **and** the moment (roof contact position, shoulder contact when needed). The wedges grew 2 mm toward the outer face (knuckles 2 mm thicker) so the roof contact sits inside the wedge; the pocket's 45-deg roof faces stand off 0.5 mm so only the flat top bears.",
+   "status": "fixed",
+   "code": "M3",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-D4"
+  },
+  {
+   "reviewer": "durability",
+   "severity": "major",
+   "summary": "GoPro base hinge unchecked -> estimate 4",
+   "fix": "M4 GoPro base hinge unchecked -> estimate 4.0 N m (kit knob) vs 2.4 needed, plus a measurement in the test plan. New base option **neck_flange** (2 x M5 at 30 mm) for heavy loads at reach where the GoPro prongs see twist.",
+   "status": "fixed",
+   "code": "M4",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-D5"
+  },
+  {
+   "reviewer": "durability",
+   "severity": "minor",
+   "summary": "Washer face overstated -> washer bears on the Ø19",
+   "fix": "m1 washer face overstated -> washer bears on the Ø19.2 hub end only: r_m 9.2 mm, 98 mm2 (used in verify).",
+   "status": "fixed",
+   "code": "m1",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-D6"
+  },
+  {
+   "reviewer": "durability",
+   "severity": "minor",
+   "summary": "TPU cup unused -> removed",
+   "fix": "m2 TPU cup unused -> removed; the TPU is now the puck (modelled, with geometry and spares 9.5 / 12.5 mm).",
+   "status": "fixed",
+   "code": "m2",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-D7"
+  },
+  {
+   "reviewer": "durability",
+   "severity": "minor",
+   "summary": "Lugs 4 -> 6 mm wide",
+   "fix": "m3 lugs 4 -> 6 mm wide. m5 lip-ring hoop 3.8 MPa at the use preload. m8 contact pressures stated (Hertz 13-15 MPa peak, bedding absorbed by the puck).",
+   "status": "fixed",
+   "code": "m3",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-D8"
+  },
+  {
+   "reviewer": "functionality",
+   "severity": "major",
+   "summary": "Release self-locks above mu ~0",
+   "fix": "M1 release self-locks above mu ~0.3 -> ramp 30 -> 34 deg, flat-roof bearing, moment modelled. Releases on its own up to mu ~0.27 (greased 0.08-0.20: +0.18 x F_r margin). Dry (0.30-0.35) it can stick: **disagree with \"must release at 0.35\"** - a steeper ramp to release dry PLA needs ~40 deg, which cuts F_r/F_s by a third and puts the knob at ~2.5 N m nominal. Grease is part of the design; backups: press the knob end (pops wedge A); wedge B is pushed out by the puck's stored force; a dry-release test is in the test plan.",
+   "status": "fixed",
+   "code": "M1",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-F9"
+  },
+  {
+   "reviewer": "functionality",
+   "severity": "major",
+   "summary": "Preload loss -> TPU puck",
+   "fix": "M2 preload loss -> TPU puck (above).",
+   "status": "fixed",
+   "code": "M2",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-F10"
+  },
+  {
+   "reviewer": "functionality",
+   "severity": "major",
+   "summary": "GoPro twist -> neck_flange option + use rule",
+   "fix": "M3 GoPro twist -> neck_flange option + use rule.",
+   "status": "fixed",
+   "code": "M3",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-F11"
+  },
+  {
+   "reviewer": "functionality",
+   "severity": "major",
+   "summary": "Fit plate skips the elbow -> plate0_elbow",
+   "fix": "tops of both knuckles with a floor, two rod stubs, the real screw, wedge B, pushers, washer, cover, knob and pucks: insertion, travel, ticks vs force, release dry/greased.",
+   "status": "fixed",
+   "code": "M4",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-F12"
+  },
+  {
+   "reviewer": "functionality",
+   "severity": "minor",
+   "summary": "Assembly order fixed",
+   "fix": "m5 assembly order fixed (pusher B before arm B goes onto the screw). m6 washer radius fixed. m7 flats only where the washer travels (knob engages 9.6 mm of full thread at the loosest). m8 per-side ROD_ADJ + spare rods -0.5 / +0.5.",
+   "status": "fixed",
+   "code": "m5",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-F13"
+  },
+  {
+   "reviewer": "functionality",
+   "severity": "minor",
+   "summary": "Tilt stop reported as measured",
+   "fix": "m9 tilt stop reported as measured (see results). m10 elbow spigot not added: the interface end wall is 3.5 mm over the wedge pocket; a 1.5 mm recess would leave 2 mm over a 20 mm span. Play when loose is the shank clearance.",
+   "status": "fixed",
+   "code": "m9",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-F14"
+  },
+  {
+   "reviewer": "functionality",
+   "severity": "minor",
+   "summary": "No loose nuts any more",
+   "fix": "m11 no loose nuts any more (no M3/M5 in the balls).",
+   "status": "fixed",
+   "code": "m11",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-F15"
+  },
+  {
+   "reviewer": "ergonomics",
+   "severity": "major",
+   "summary": "\"tighten until it holds\" -> index ticks",
+   "fix": "8 notches on the knob top (double notch = 0), a reference notch on the knuckle rim, a clockwise tighten arrow. Rule: turn until the joints stop moving freely, then **N ticks**; never more than **M ticks**. The hold test sets N/M on the real arm (verify gives the design values and the spread).",
+   "status": "fixed",
+   "code": "M1",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-E16"
+  },
+  {
+   "reviewer": "ergonomics",
+   "severity": "major",
+   "summary": "Collars looked like locks -> collars grey, shallow knob-family lobes",
+   "fix": "M2 collars looked like locks -> collars **grey**, shallow knob-family lobes (20 x 0.6 mm), chamfers; the knob is the only orange part. Guide: collars are not locks.",
+   "status": "fixed",
+   "code": "M2",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-E17"
+  },
+  {
+   "reviewer": "ergonomics",
+   "severity": "major",
+   "summary": "Knob reaction into arm A -> guide",
+   "fix": "hold knuckle A (the cover side) while turning; verify checks it.",
+   "status": "fixed",
+   "code": "M3",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-E18"
+  },
+  {
+   "reviewer": "ergonomics",
+   "severity": "major",
+   "summary": "Grease mistakes -> GREASE / KEEP DRY lists below",
+   "fix": "M4 grease mistakes -> GREASE / KEEP DRY lists below; verify shows a greased knob gives 2.3 x the screw force.",
+   "status": "fixed",
+   "code": "M4",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-E19"
+  },
+  {
+   "reviewer": "ergonomics",
+   "severity": "major",
+   "summary": "Pusher fits 24 ways -> 2",
+   "fix": "M5 pusher fits 24 ways -> 2.5 mm key chamfer on one vertical edge, matching channel: one way in.",
+   "status": "fixed",
+   "code": "M5",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-E20"
+  },
+  {
+   "reviewer": "ergonomics",
+   "severity": "major",
+   "summary": "Loosening drops everything -> guide",
+   "fix": "hold the payload before loosening; the cover stops wedge A at e = 0.",
+   "status": "fixed",
+   "code": "M6",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-E21"
+  },
+  {
+   "reviewer": "ergonomics",
+   "severity": "unrated",
+   "summary": "Minors",
+   "fix": "neck M5 gone; arrow + ticks; elbow pinch warning in the guide.",
+   "status": "fixed",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-E22"
+  },
+  {
+   "reviewer": "aesthetics",
+   "severity": "major",
+   "summary": "Open pocket -> grey cover over knuckle A",
+   "fix": "M1 open pocket -> grey **cover** over knuckle A (2 x M3 x 8 countersunk, self-tapping), knuckle-profile shape, 0.8 chamfer.",
+   "status": "fixed",
+   "code": "M1",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-A23"
+  },
+  {
+   "reviewer": "aesthetics",
+   "severity": "major",
+   "summary": "Colours -> set per part",
+   "fix": "M2 colours -> set per part (`make_arm.COLOR`): orange knob, everything else dark grey; renders use them.",
+   "status": "fixed",
+   "code": "M2",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-A24"
+  },
+  {
+   "reviewer": "aesthetics",
+   "severity": "minor",
+   "summary": "Collar lobes in the knob family",
+   "fix": "m1 collar lobes in the knob family (20 lobes, ~7.3 mm pitch). m2 knob top closed (blind thread, tip 0.6 mm short at full travel). m3 screw and wedge B grey. m4 chamfers on knob, collar, drums, cover. m5 arms sliced at 0.12 mm.",
+   "status": "fixed",
+   "code": "m1",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-A25"
+  },
+  {
+   "reviewer": "functionality",
+   "severity": "blocker",
+   "summary": "The ball could not be assembled",
+   "fix": "B1 the ball could not be assembled (root cone wider than the dome bore, fitting can't pass from inside) -> **the cap is the nut**: the neck's inner end is an M14 x 2 thread stub; the neck slides through the dome's D bore from outside (fitting stays outside), the cap screws onto the stub by hand until its face meets the neck shoulder (split plane). Neck + cap are one rigid unit; in use the rod force clamps the dome between lip ring and cap face. The **moment goes through the D shaft in the bore** (clearance 0.06 mm, couple 12.9 mm: 2.5 MPa static); the stub floats on 0.3 mm thread clearance so it takes no moment. No root cone, no hex key. Lip ring and collar slide onto the neck from the stub end, so the **flange neck assembles too**. verify adds an assembly-path check (neck through the bore 0 mm3; everything below the fitting r 8.25 < mouth 13.9; cap meshes 0 mm3).",
+   "status": "fixed",
+   "code": "B1",
+   "round": 2,
+   "fixed_in": "iteration 3",
+   "closed_round": 3,
+   "id": "R2-F26"
+  },
+  {
+   "reviewer": "functionality",
+   "severity": "blocker",
+   "summary": "Pusher chiral -> asymmetric key",
+   "fix": "B2 pusher chiral -> asymmetric key (3.2 x 1.6 mm), two printed parts **pusher_a / pusher_b** (mirror images); verify: the footprint has exactly one symmetry (identity), each pusher fits its own arm, pusher_a turned for B clashes.",
+   "status": "fixed",
+   "code": "B2",
+   "round": 2,
+   "fixed_in": "iteration 3",
+   "closed_round": 3,
+   "id": "R2-F27"
+  },
+  {
+   "reviewer": "functionality",
+   "severity": "major",
+   "summary": "Neck not preloaded -> solved by the threaded cap",
+   "fix": "M1 neck not preloaded -> solved by the threaded cap. Minor 1: wedge-B fallback is now \"knob and washer off, pull the hub\"; the puck claim is gone; written pass criterion for the coupon release test. Minor 2: N = ceil(1.5 x hold ticks), M = N + 2. Minor 3: assembly order = elbow first, then sockets held socket-up. Flange neck kept as a bolt-on base for a board / shelf (2 x M5 at 30 mm); a matching plate on the super clamp is proposed in the shared notes, not designed here.",
+   "status": "fixed",
+   "code": "M1",
+   "round": 2,
+   "fixed_in": "iteration 3",
+   "closed_round": 3,
+   "id": "R2-F28"
+  },
+  {
+   "reviewer": "durability",
+   "severity": "major",
+   "summary": "Cone not clamped -> threaded cap",
+   "fix": "M1 cone not clamped -> threaded cap (above). M2 roof end-bearing -> wedges 2 mm longer again (EXT_A 5, knuckle outer face 4 mm past the tube) and the 45-deg roof faces bear again (V_RELIEF 0; roof friction x1.26 in the statics). Roof resultant now 1.4-1.8 mm inside the wedge end, no shoulder contact, roof pressure peak ~5-6 MPa (limit 10); roof bedding (75 um) added to the T3 budget (150 um per chain in total).",
+   "status": "fixed",
+   "code": "M1",
+   "round": 2,
+   "fixed_in": "iteration 3",
+   "closed_round": 3,
+   "id": "R2-D29"
+  },
+  {
+   "reviewer": "durability",
+   "severity": "minor",
+   "summary": "TPU stress relaxation is not modelled",
+   "fix": "stated; the 72 h hold test settles it before N/M are released. m2 abuse line added (3.5 N m crank: F_r 753 N, capped by the wedge travel; slip 12 N m; neck 34 MPa on a knock). m3 screw break test added (plate0_thread bolt + nut, lever and weight, pass >= 5 N m). m4 the shank, not a shoulder contact, carries the residual head-tilt moment (~2 MPa x Kt). m5 stiffness numbers aligned (rod-side 174 / 319 / 548 N/mm). m6 wedge B still prints ramp-down (flipping it puts the T body over the hub): grease it.",
+   "status": "fixed",
+   "code": "m1",
+   "round": 2,
+   "fixed_in": "iteration 3",
+   "closed_round": 3,
+   "id": "R2-D30"
+  },
+  {
+   "reviewer": "ergonomics",
+   "severity": "major",
+   "summary": "Loosening",
+   "fix": "hold the payload, loosen **N + 1 ticks** (back past first resistance); about 2 ticks above first resistance gives drag posing. Test 6 records the tick at which each joint starts to move.",
+   "status": "fixed",
+   "code": "M1",
+   "round": 2,
+   "fixed_in": "iteration 3",
+   "closed_round": 3,
+   "id": "R2-E31"
+  },
+  {
+   "reviewer": "ergonomics",
+   "severity": "major",
+   "summary": "Pusher key",
+   "fix": "asymmetric (above). Minors: counter-hold wording \"hold arm A's tube next to the cover\"; verify adds the pessimistic knob-reaction line; \"one full turn = double notch back to the knuckle notch\"; silicone or PTFE grease (no Vaseline near the TPU pucks). Knob Ø44 is the documented fallback if the hold test needs > 2 N m at N.",
+   "status": "fixed",
+   "code": "M2",
+   "round": 2,
+   "fixed_in": "iteration 3",
+   "closed_round": 3,
+   "id": "R2-E32"
+  },
+  {
+   "reviewer": "aesthetics",
+   "severity": "minor",
+   "summary": "Open slot beside the knob -> grey ring cover_b on knuckle B",
+   "fix": "m1 open slot beside the knob -> grey ring **cover_b** on knuckle B (1.5 mm, the hub passes through, 2 x M3 x 8); hub and knob moved out 1.5 mm. m2 facets -> the tube flares into the knuckle at ~45 deg (hull of the tube and the knuckle bottom). m3 seam: slicer default \"back\" puts it on the knuckles' +y side on both arms; cosmetic, left to the slicer.",
+   "status": "fixed",
+   "code": "m1",
+   "round": 2,
+   "fixed_in": "iteration 3",
+   "closed_round": 3,
+   "id": "R2-A33"
+  },
+  {
+   "reviewer": "functionality",
+   "also": [
+    "durability"
+   ],
+   "severity": "major",
+   "summary": "Cap could walk off the neck stub",
+   "fix": "**M2 x 10 countersunk lock screw** through the cap's south pole into a 1.6 mm pilot hole on the stub's axis (head 0.3 mm below the sphere, inside 7 deg of the pole, clear of the cup band). The cap would have to advance 2 mm per turn on the stub, the M2 only 0.4 mm: it cannot turn at any angle. Tool for a neck swap: 1.3 mm hex key. Hardware now 4 x M3 x 8 + 1 M2 x 10 per ball.",
+   "code": "functionality M1 durability M1",
+   "status": "fixed",
+   "round": 3,
+   "fixed_in": "iteration 4",
+   "closed_round": 4,
+   "id": "R3-F34"
+  },
+  {
+   "reviewer": "ergonomics",
+   "severity": "major",
+   "summary": "Pusher key too shallow",
+   "fix": "replaced by an off-centre **rib in the channel / groove in the pusher** (3.0 x 2.0 mm at x -3). verify now measures interference with +-0.4 mm of shift: the 7 wrong orientations and the other arm's pusher collide by >= 1 mm (see results). A wrong pusher sits ~3 mm high on the rib: you see it.",
+   "code": "ergonomics M1",
+   "status": "fixed",
+   "round": 3,
+   "fixed_in": "iteration 4",
+   "closed_round": 4,
+   "id": "R3-E35"
+  },
+  {
+   "reviewer": "ergonomics",
+   "severity": "major",
+   "summary": "Knob torque at the pessimistic corner",
+   "fix": "knob bearing ring r 11 -> 9 mm. Test step 3 now has a written pass (<= 2.0 N m at N) and an ordered fallback list: (1) bearing ring already reduced; (2) thin PTFE film on the knob thread and the knob-side washer face only (then M is the only limit before the travel cap - say so in the guide); (3) knob Ø44 (`KNOB_D`). The KEEP DRY list notes the exception for (2).",
+   "code": "ergonomics M2",
+   "status": "fixed",
+   "round": 3,
+   "fixed_in": "iteration 4",
+   "closed_round": 4,
+   "id": "R3-E36"
+  },
+  {
+   "reviewer": "durability",
+   "severity": "minor",
+   "summary": "Creep table at the worst calibrated preload",
+   "fix": "verify now uses the heavier of nominal N and the pessimistic calibrated N (and M of either). Screw head fillet 1.2 -> 2 mm cone; the Kt peak is reported separately (8 MPa local at that case, nominal 3.2; the >= 5 N m break test checks it). **Accepted NEAR:** lip-ring hoop 5.2 MPa at the pessimistic calibrated N (4.0 at nominal): stress runs along the layers (ring printed flat), only reached if the real arm has pessimistic friction everywhere; the lip ring OD is fixed by the collar thread and its height by the tilt range, so a fix would mean a bigger socket. The 72 h hold test covers its creep.",
+   "code": "durability m1",
+   "status": "fixed",
+   "round": 3,
+   "fixed_in": "iteration 4",
+   "closed_round": 4,
+   "id": "R3-D37"
+  },
+  {
+   "reviewer": "functionality",
+   "severity": "minor",
+   "summary": "Fit-test steps for the new fits",
+   "fix": "plate0_socket checks D_CLR (neck slides through the dome by hand without wobble) and STUB_CLR (cap runs on by hand to the shoulder). The pole hole (functionality minor 2) is now the M2 hole on purpose. Reference notch also cut into both covers' rims (ergonomics minor a).",
+   "code": "functionality m1",
+   "status": "fixed",
+   "round": 3,
+   "fixed_in": "iteration 4",
+   "closed_round": 4,
+   "id": "R3-F38"
+  },
+  {
+   "reviewer": "other",
+   "severity": "unrated",
+   "summary": "Covers now print knuckle-face down",
+   "fix": "Covers now print knuckle-face down (own check, not a reviewer finding) (countersinks and chamfer up; the round-4 slice showed them upside down).",
+   "status": "fixed",
+   "round": 3,
+   "fixed_in": "iteration 4",
+   "closed_round": 4,
+   "id": "R3-O39"
+  }
+ ],
+ "tests": [
+  {
+   "id": "T1",
+   "what": "Screw break (thread coupon bolt + nut, lever and weight)",
+   "predicted": null,
+   "limit": 5,
+   "kind": "min",
+   "unit": "N m",
+   "method": "vise + lever + weight",
+   "measured": null
+  },
+  {
+   "id": "T2",
+   "what": "Knob torque at N ticks",
+   "check": "T10 knob torque for the T3 hold",
+   "predicted": 1.5,
+   "limit": 2.0,
+   "kind": "max",
+   "unit": "N m",
+   "method": "string round the 38 mm knob + luggage scale",
+   "measured": null
+  },
+  {
+   "id": "T3",
+   "what": "Ticks that just hold 500 g at 270 mm (sets N)",
+   "predicted": 5,
+   "unit": "ticks",
+   "method": "weight on the straight horizontal arm",
+   "measured": null
+  },
+  {
+   "id": "T4",
+   "what": "Tip droop over 72 h at N ticks (re-tighten only after 1 h)",
+   "predicted": 0.6,
+   "limit": 2,
+   "kind": "max",
+   "unit": "mm",
+   "method": "mark the tip, 1 h / 16 h / 72 h",
+   "measured": null
+  },
+  {
+   "id": "T5",
+   "what": "GoPro base hinge hold, kit knob, hinge axis horizontal",
+   "predicted": 4.0,
+   "limit": 2.4,
+   "kind": "min",
+   "unit": "N m",
+   "method": "500 g at reach overnight",
+   "measured": null
+  },
+  {
+   "id": "T6",
+   "what": "Release, greased: both wedges back out from M ticks",
+   "predicted": "10 of 10",
+   "method": "elbow coupon, 10 cycles",
+   "measured": null
+  },
+  {
+   "id": "T7",
+   "what": "Cap lock: witness line after 50 spins each way + a forced slip",
+   "predicted": "no movement",
+   "method": "pencil line across cap and dome",
+   "measured": null
+  },
+  {
+   "id": "T8",
+   "what": "Ball tilt stop",
+   "check": "T7 ball tilt stop (measured, 12 directions)",
+   "predicted": 29.8,
+   "limit": 30,
+   "kind": "min",
+   "unit": "deg",
+   "method": "protractor",
+   "measured": null
+  }
+ ],
+ "built": "2026-11-30",
+ "mass": {
+  "axes": "x along the part, y front-back, z up (mm, assembled position)",
+  "parts": [
+   {
+    "name": "Arm A",
+    "kind": "printed",
+    "material": "PLA",
+    "grams": 61.32,
+    "com": [
+     -15.0,
+     -0.0,
+     -47.8
+    ],
+    "bounds": [
+     [
+      -34.9,
+      -22.5,
+      -118.0
+     ],
+     [
+      4.9,
+      22.5,
+      22.5
+     ]
+    ],
+    "source": "62.66 cm3 x 1.24 g/cm3 x fill 0.79"
+   },
+   {
+    "name": "Collar A",
+    "kind": "printed",
+    "material": "PLA",
+    "grams": 9.77,
+    "com": [
+     -15.0,
+     0.0,
+     -116.0
+    ],
+    "bounds": [
+     [
+      -38.3,
+      -23.3,
+      -126.0
+     ],
+     [
+      8.3,
+      23.3,
+      -106.0
+     ]
+    ],
+    "source": "9.99 cm3 x 1.24 g/cm3 x fill 0.79"
+   },
+   {
+    "name": "Lip ring A",
+    "kind": "printed",
+    "material": "PLA",
+    "grams": 2.07,
+    "com": [
+     -15.0,
+     0.0,
+     -120.6
+    ],
+    "bounds": [
+     [
+      -33.9,
+      -18.9,
+      -123.0
+     ],
+     [
+      3.9,
+      18.9,
+      -115.5
+     ]
+    ],
+    "source": "2.12 cm3 x 1.24 g/cm3 x fill 0.79"
+   },
+   {
+    "name": "Ball dome A",
+    "kind": "printed",
+    "material": "PLA",
+    "grams": 6.71,
+    "com": [
+     -15.0,
+     0.2,
+     -119.0
+    ],
+    "bounds": [
+     [
+      -31.0,
+      -16.0,
+      -128.5
+     ],
+     [
+      1.0,
+      16.0,
+      -112.8
+     ]
+    ],
+    "source": "6.86 cm3 x 1.24 g/cm3 x fill 0.79"
+   },
+   {
+    "name": "Ball cap A",
+    "kind": "printed",
+    "material": "PLA",
+    "grams": 5.18,
+    "com": [
+     -15.0,
+     -0.0,
+     -107.8
+    ],
+    "bounds": [
+     [
+      -30.8,
+      -15.8,
+      -112.8
+     ],
+     [
+      0.8,
+      15.8,
+      -99.2
+     ]
+    ],
+    "source": "5.29 cm3 x 1.24 g/cm3 x fill 0.79"
+   },
+   {
+    "name": "2-prong neck (base) A",
+    "kind": "printed",
+    "material": "PLA",
+    "grams": 7.36,
+    "com": [
+     -15.0,
+     -0.5,
+     -127.4
+    ],
+    "bounds": [
+     [
+      -23.2,
+      -8.2,
+      -156.4
+     ],
+     [
+      -6.8,
+      6.2,
+      -105.0
+     ]
+    ],
+    "source": "7.53 cm3 x 1.24 g/cm3 x fill 0.79"
+   },
+   {
+    "name": "Cup A",
+    "kind": "printed",
+    "material": "PLA",
+    "grams": 8.91,
+    "com": [
+     -15.0,
+     0.0,
+     -97.1
+    ],
+    "bounds": [
+     [
+      -31.0,
+      -16.0,
+      -104.6
+     ],
+     [
+      1.0,
+      16.0,
+      -91.0
+     ]
+    ],
+    "source": "9.11 cm3 x 1.24 g/cm3 x fill 0.79"
+   },
+   {
+    "name": "Spring puck A (TPU)",
+    "kind": "printed",
+    "material": "TPU 95A",
+    "grams": 0.91,
+    "com": [
+     -15.0,
+     -0.0,
+     -88.5
+    ],
+    "bounds": [
+     [
+      -20.5,
+      -5.5,
+      -92.5
+     ],
+     [
+      -9.5,
+      5.5,
+      -84.5
+     ]
+    ],
+    "source": "0.75 cm3 x 1.21 g/cm3 x fill 1.00"
+   },
+   {
+    "name": "Push rod A",
+    "kind": "printed",
+    "material": "PLA",
+    "grams": 4.46,
+    "com": [
+     -15.0,
+     0.0,
+     -55.2
+    ],
+    "bounds": [
+     [
+      -20.5,
+      -3.9,
+      -84.5
+     ],
+     [
+      -9.5,
+      3.9,
+      -25.9
+     ]
+    ],
+    "source": "4.56 cm3 x 1.24 g/cm3 x fill 0.79"
+   },
+   {
+    "name": "Pusher A",
+    "kind": "printed",
+    "material": "PLA",
+    "grams": 1.36,
+    "com": [
+     -14.1,
+     0.2,
+     -20.6
+    ],
+    "bounds": [
+     [
+      -21.0,
+      -6.0,
+      -25.9
+     ],
+     [
+      -9.0,
+      6.0,
+      -11.8
+     ]
+    ],
+    "source": "1.39 cm3 x 1.24 g/cm3 x fill 0.79"
+   },
+   {
+    "name": "Arm B",
+    "kind": "printed",
+    "material": "PLA",
+    "grams": 61.32,
+    "com": [
+     15.0,
+     -26.7,
+     44.6
+    ],
+    "bounds": [
+     [
+      -4.9,
+      -75.9,
+      -22.5
+     ],
+     [
+      34.9,
+      22.5,
+      111.6
+     ]
+    ],
+    "source": "62.66 cm3 x 1.24 g/cm3 x fill 0.79"
+   },
+   {
+    "name": "Collar B",
+    "kind": "printed",
+    "material": "PLA",
+    "grams": 9.77,
+    "com": [
+     15.0,
+     -58.0,
+     100.6
+    ],
+    "bounds": [
+     [
+      -8.3,
+      -82.9,
+      80.6
+     ],
+     [
+      38.3,
+      -33.3,
+      120.5
+     ]
+    ],
+    "source": "9.99 cm3 x 1.24 g/cm3 x fill 0.79"
+   },
+   {
+    "name": "Lip ring B",
+    "kind": "printed",
+    "material": "PLA",
+    "grams": 2.07,
+    "com": [
+     15.0,
+     -60.3,
+     104.4
+    ],
+    "bounds": [
+     [
+      -3.9,
+      -77.7,
+      90.7
+     ],
+     [
+      33.9,
+      -42.8,
+      115.8
+     ]
+    ],
+    "source": "2.12 cm3 x 1.24 g/cm3 x fill 0.79"
+   },
+   {
+    "name": "Ball dome B",
+    "kind": "printed",
+    "material": "PLA",
+    "grams": 6.71,
+    "com": [
+     15.0,
+     -59.7,
+     102.9
+    ],
+    "bounds": [
+     [
+      -1.0,
+      -73.5,
+      89.7
+     ],
+     [
+      31.0,
+      -42.7,
+      115.6
+     ]
+    ],
+    "source": "6.86 cm3 x 1.24 g/cm3 x fill 0.79"
+   },
+   {
+    "name": "Ball cap B",
+    "kind": "printed",
+    "material": "PLA",
+    "grams": 5.18,
+    "com": [
+     15.0,
+     -53.9,
+     93.4
+    ],
+    "bounds": [
+     [
+      -0.8,
+      -70.1,
+      83.6
+     ],
+     [
+      30.8,
+      -41.5,
+      105.6
+     ]
+    ],
+    "source": "5.29 cm3 x 1.24 g/cm3 x fill 0.79"
+   },
+   {
+    "name": "3-prong neck (payload) B",
+    "kind": "printed",
+    "material": "PLA",
+    "grams": 8.67,
+    "com": [
+     15.6,
+     -64.7,
+     113.0
+    ],
+    "bounds": [
+     [
+      6.0,
+      -82.0,
+      87.8
+     ],
+     [
+      27.0,
+      -47.1,
+      136.5
+     ]
+    ],
+    "source": "8.86 cm3 x 1.24 g/cm3 x fill 0.79"
+   },
+   {
+    "name": "Cup B",
+    "kind": "printed",
+    "material": "PLA",
+    "grams": 8.91,
+    "com": [
+     15.0,
+     -48.5,
+     84.1
+    ],
+    "bounds": [
+     [
+      -1.0,
+      -65.9,
+      71.0
+     ],
+     [
+      31.0,
+      -31.8,
+      98.3
+     ]
+    ],
+    "source": "9.11 cm3 x 1.24 g/cm3 x fill 0.79"
+   },
+   {
+    "name": "Spring puck B (TPU)",
+    "kind": "printed",
+    "material": "TPU 95A",
+    "grams": 0.91,
+    "com": [
+     15.0,
+     -44.2,
+     76.6
+    ],
+    "bounds": [
+     [
+      9.5,
+      -50.7,
+      70.7
+     ],
+     [
+      20.5,
+      -37.7,
+      82.6
+     ]
+    ],
+    "source": "0.75 cm3 x 1.21 g/cm3 x fill 1.00"
+   },
+   {
+    "name": "Push rod B",
+    "kind": "printed",
+    "material": "PLA",
+    "grams": 4.46,
+    "com": [
+     15.0,
+     -27.6,
+     47.8
+    ],
+    "bounds": [
+     [
+      9.5,
+      -45.6,
+      20.5
+     ],
+     [
+      20.5,
+      -9.6,
+      75.1
+     ]
+    ],
+    "source": "4.56 cm3 x 1.24 g/cm3 x fill 0.79"
+   },
+   {
+    "name": "Pusher B",
+    "kind": "printed",
+    "material": "PLA",
+    "grams": 1.36,
+    "com": [
+     14.1,
+     -10.4,
+     17.7
+    ],
+    "bounds": [
+     [
+      9.0,
+      -18.1,
+      7.5
+     ],
+     [
+      21.0,
+      -1.0,
+      25.4
+     ]
+    ],
+    "source": "1.39 cm3 x 1.24 g/cm3 x fill 0.79"
+   },
+   {
+    "name": "Screw M16 x 2 with wedge A head",
+    "kind": "printed",
+    "material": "PLA",
+    "grams": 23.65,
+    "com": [
+     11.1,
+     0.0,
+     -2.5
+    ],
+    "bounds": [
+     [
+      -30.0,
+      -10.8,
+      -22.6
+     ],
+     [
+      52.2,
+      10.8,
+      17.6
+     ]
+    ],
+    "source": "24.17 cm3 x 1.24 g/cm3 x fill 0.79"
+   },
+   {
+    "name": "Cover A",
+    "kind": "printed",
+    "material": "PLA",
+    "grams": 2.8,
+    "com": [
+     -32.0,
+     0.0,
+     -0.1
+    ],
+    "bounds": [
+     [
+      -33.0,
+      -21.7,
+      -21.7
+     ],
+     [
+      -31.0,
+      21.7,
+      21.7
+     ]
+    ],
+    "source": "2.86 cm3 x 1.24 g/cm3 x fill 0.79"
+   },
+   {
+    "name": "Wedge B with hub",
+    "kind": "printed",
+    "material": "PLA",
+    "grams": 10.57,
+    "com": [
+     20.7,
+     0.0,
+     -0.1
+    ],
+    "bounds": [
+     [
+      7.5,
+      -16.5,
+      -17.2
+     ],
+     [
+      37.0,
+      14.8,
+      22.6
+     ]
+    ],
+    "source": "10.80 cm3 x 1.24 g/cm3 x fill 0.79"
+   },
+   {
+    "name": "Cover B (ring)",
+    "kind": "printed",
+    "material": "PLA",
+    "grams": 1.53,
+    "com": [
+     31.7,
+     -0.1,
+     0.1
+    ],
+    "bounds": [
+     [
+      31.0,
+      -21.7,
+      -21.7
+     ],
+     [
+      32.5,
+      21.7,
+      22.6
+     ]
+    ],
+    "source": "1.56 cm3 x 1.24 g/cm3 x fill 0.79"
+   },
+   {
+    "name": "Washer (DD)",
+    "kind": "printed",
+    "material": "PLA",
+    "grams": 1.46,
+    "com": [
+     38.5,
+     0.0,
+     0.0
+    ],
+    "bounds": [
+     [
+      37.0,
+      -15.0,
+      -15.0
+     ],
+     [
+      40.0,
+      15.0,
+      15.0
+     ]
+    ],
+    "source": "1.49 cm3 x 1.24 g/cm3 x fill 0.79"
+   },
+   {
+    "name": "Knob (orange)",
+    "kind": "printed",
+    "material": "PLA",
+    "grams": 18.71,
+    "com": [
+     50.0,
+     0.0,
+     0.0
+    ],
+    "bounds": [
+     [
+      36.8,
+      -18.9,
+      -18.9
+     ],
+     [
+      60.8,
+      18.9,
+      18.9
+     ]
+    ],
+    "source": "19.12 cm3 x 1.24 g/cm3 x fill 0.79"
+   }
+  ],
+  "total_g": 276.1,
+  "printed_g": 276.1,
+  "com": [
+   5.3,
+   -15.1,
+   -2.7
+  ],
+  "mounts": [
+   {
+    "name": "GoPro base pivot",
+    "point": [
+     -15.0,
+     0.0,
+     -149.0
+    ],
+    "axis": "x",
+    "carried_g": 276.1,
+    "carried_com": [
+     5.3,
+     -15.1,
+     -2.7
+    ],
+    "offset": [
+     20.3,
+     -15.1,
+     146.3
+    ],
+    "lever_mm": 15.1,
+    "moment_Nmm": 41.0,
+    "moment_10g_side_Nmm": 3963.1
+   }
+  ],
+  "calibration": {
+   "PLA": {
+    "plate": "plate2_parts.gcode",
+    "slicer_grams": 67.04,
+    "solid_cm3": 68.51,
+    "fill": 0.789
+   }
+  },
+  "views": [
+   [
+    "y",
+    "z",
+    "Side (elbow axis toward you)"
+   ],
+   [
+    "x",
+    "z",
+    "Front"
+   ]
+  ]
+ }
+}

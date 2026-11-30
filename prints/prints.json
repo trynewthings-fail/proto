@@ -144,6 +144,17 @@
       "plates": 8
     },
     {
+      "slug": "rig-kit-magic-arm",
+      "title": "Magic arm: one knob locks both ball joints and the elbow",
+      "summary": "A printed articulating friction arm for the rig kit, 230 mm ball to ball (150 mm short build): GoPro 2-prong base, 3-prong payload end, optional bolt-on flange base. One knob drives keyed wedges, push rods and TPU spring pucks that lock both balls and the elbow. Sized for a phone, mic or small light up to 500 g at full reach.",
+      "status": "preview",
+      "date": "2026-11-27",
+      "material": "Grey PLA for everything except the orange PLA knob (TNT, 230 C, 12 mm3/s); TPU 95A spring pucks (Gås). Hardware from the kit: 4 x M3 x 8 countersunk (covers), 2 x M2 x 10 countersunk (ball cap locks); M5 x 20 + nut + kit knob per GoPro joint used.",
+      "timelapse": false,
+      "engineering": true,
+      "plates": 7
+    },
+    {
       "slug": "smile-scale-lampshade",
       "title": "Smile-scale pendant shade (test tile first)",
       "summary": "A pendant shade for an E27 lampholder whose whole surface is the studio's logo continued as a pattern. Unlit it is a white body of overlapping scales; lit, every scale turns into a small tilted face, because the eyes and the smile are thicker wall on the inside only.",
