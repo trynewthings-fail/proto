@@ -24,14 +24,14 @@
     },
     {
       "slug": "go-ultra-cold-shoe",
-      "title": "Insta360 GO Ultra mount: latch base, hinged cage, GoPro prongs and cold shoe",
-      "summary": "An all-purpose mount for the GO Ultra in its Action Pod: two printed hooks click into the pod's own latch slots, a rigid cage with a hinged top bar holds it in every direction and keeps the flip screen and every control free, GoPro-standard prongs underneath take helmet, chest and bike mounts, and a cold-shoe adapter puts it on a camera or a rig.",
+      "title": "Insta360 GO Ultra mount: full cage with a hinged lid frame, GoPro prongs and cold shoe",
+      "summary": "An all-purpose mount for the GO Ultra in its Action Pod (screen folded down): a rigid cage holds it in every direction, a lid frame on two hinges with a snap and three TPU pads clamps it down and covers both top edges, every control and the display stay free, GoPro-standard prongs underneath take helmet, chest and bike mounts, and a cold-shoe foot puts it on a camera or a rig.",
       "status": "preview",
       "date": "2026-11-26",
-      "material": "PLA test print on TNT (PETG later for action use); TPU 95A fin pads on Gås. Bought: M5 x 25-30 hex bolt + M5 nut; 1.75 mm filament for pins.",
+      "material": "PLA test print on TNT (PETG later for action use); TPU 95A fin pads on Gås. Owned: M2 x 16 + M2 x 12 (hinges), 2 x M2 x 6 (prong block) countersunk + nuts; 1.75 mm filament for the foot pins; M5 x 25-30 bolt or GoPro thumbscrew.",
       "timelapse": false,
       "engineering": true,
-      "plates": 3
+      "plates": 2
     },
     {
       "slug": "halloween-skeleton",
