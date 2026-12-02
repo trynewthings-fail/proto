@@ -158,12 +158,12 @@
       "slug": "rig-kit-superclamp",
       "title": "Super clamp: tube and edge clamp with a clicking torque-limiting handle",
       "summary": "A printed super clamp for the rig kit: grips tubes Ø15-50 and flat edges up to 45 mm and holds a phone, mic, small light or small camera (500 g at 150 mm) without slipping or creeping. A six-lobe handle clicks at the design clamp force, so it is never over- or under-tightened. Outputs: GoPro 3-prong on the spine, plus cold-shoe and knuckle modules.",
-      "status": "preview",
+      "status": "printing",
       "date": "2026-12-02",
       "material": "PLA (TNT, 230 C, 12 mm3/s, 0.16 mm): body, screw, pad parts, handle set and modules; TPU 95A (Gås): jaw strip, pad cup, flat filler. Hardware, all owned: 2 x M5 x 20 + 2 M5 nuts (GoPro joint, handle), 1 more set per knuckle; 2 x M3 x 8 countersunk + 2 M3 nuts (pad).",
       "timelapse": false,
       "engineering": true,
-      "plates": 3
+      "plates": 4
     },
     {
       "slug": "smile-scale-lampshade",
