@@ -1,0 +1,3940 @@
+{
+ "version": 1,
+ "slug": "rig-kit-superclamp",
+ "note": "Hand calculations with stated assumptions (beams, cantilevers, friction and contact models, mesh overlap tests on the real geometry), written by the designer and challenged by four independent reviewers. Not FEA and not lab tests: the physical tests below are what settles them.",
+ "assumptions": [
+  "Payload 500 g at 150 mm (M0 0.74 N m); design moment 3 x M0",
+  "Dry PLA thread and clutch-ramp friction 0.2-0.4: the clutch keeps the clamp force within -0 / +10 %",
+  "Sustained (creep) limits: PLA 5 MPa, PETG 4 MPa; preload may relax 30 % over weeks",
+  "PLA: E 3500 MPa, strength 50 MPa along layers, interlayer shear 20 MPa; sustained (creep) limit 5 MPa. PETG: E 2000, strength 45, sustained limit 4 MPa (assumed: creep similar to PLA at room temperature).",
+  "Payload: 500 g at 150 mm = M0 0.74 N m; design moment 3 x M0 = 2.2 N m (handling bumps).",
+  "Friction: TPU on tube/table mu 0.4 (dry steel/alu 0.5-0.9; 0.4 covers oily chrome). PLA on PLA 0.2-0.4 dry (0.3 nominal); PETG on PETG 0.35-0.5. The thread must NOT be greased (grease ~0.1 raises the force ~1.8x).",
+  "Screw torque T = F r_eff, r_eff = r_m (tan(lead) + mu/cos 10)/(1 - mu tan(lead)/cos 10) + mu r_c, r_m pitch radius, r_c = 4 mm effective friction radius of the dome in its conforming seat.",
+  "Torque-limiting handle: 6 straight flexure fingers, nose rides 0.6 mm up a 35 deg ramp; stiffness, click force and stresses from fe_handle.py (2D FE of the real outline, ring free, held at the bar ends). The ramp friction is the same PLA/PLA pair as the thread, so the clamp force at the click F = T_slip / r_eff(mu) barely moves with mu.",
+  "Tube in a 120 deg V + flat pad: flank forces F / (2 sin 60) each, total normal 2.155 F; torque about the tube = mu 2.155 F r. Rocking about the tube-normal axes: linear pressure along contact lines of length B until one end unloads (no friction credit).",
+  "Relaxation: preload may drop 30 % over weeks (PLA stress relaxation, dome bedding-in, TPU set): second case.",
+  "FE (fe_body.py): plane stress, perimeters solid within 10 x 0.45 mm of every edge, skins + 60 % gyroid inside (E x 0.35), thread hole as reduced thickness; contact spread as body forces; peaks exclude 2 mm round the loads.",
+  "Ignored: contact stress under the TPU (spread by 2.5 mm TPU), print residual stress, temperature > 30 C (PLA creeps fast above ~45 C: never leave it clamped in a hot car or a sunny window)."
+ ],
+ "reviewers": [
+  "functionality",
+  "durability",
+  "ergonomics",
+  "aesthetics"
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "label": "Round 1",
+   "date": "2026-11-27",
+   "note": "first design: C-body, printed buttress screw, fixed T-handle",
+   "verdicts": {
+    "functionality": "FAIL",
+    "durability": "PASS WITH CHANGES",
+    "ergonomics": "FAIL",
+    "aesthetics": "PASS WITH CHANGES"
+   },
+   "checks": [
+    {
+     "id": "KIT kit_lib standard drift vs the clamp snapshot",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "none  (target none)"
+    },
+    {
+     "id": "T1 PLA body",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 232.9 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PLA screw",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 33.8 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PLA puck",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 6.7 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PLA retainer",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 1.7 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PLA pad_cup",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 3.7 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PLA jaw_insert",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 3.5 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PLA shoe_tilt",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 4.0 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PLA shoe_pan",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 3.6 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PETG body",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 307.3 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PETG screw",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 33.8 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PETG puck",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 6.7 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PETG retainer",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 1.7 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PETG pad_cup",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 3.7 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PETG jaw_insert",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 4.2 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PETG shoe_tilt",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 4.0 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PETG shoe_pan",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 3.6 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 coupon nut c_int 0.15",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1  (target 1)"
+    },
+    {
+     "id": "T1 coupon nut c_int 0.25",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1  (target 1)"
+    },
+    {
+     "id": "T1 coupon nut c_int 0.35",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1  (target 1)"
+    },
+    {
+     "id": "T1 body with c_int 0.15",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1  (target 1)"
+    },
+    {
+     "id": "T1 body with c_int 0.25",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1  (target 1)"
+    },
+    {
+     "id": "T1 body with c_int 0.35",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1  (target 1)"
+    },
+    {
+     "id": "FIT pad face at s =  0.0",
+     "group": "Fits, thread and swivel pad",
+     "status": "PASS",
+     "message": "screw/body 0.00 mm3, pad/body 0.00, pad/insert 0.00, screw/pad 0.00  (target 0 (< 0.5 mm3 tessellation))",
+     "value": 0.0,
+     "limit": 0.0,
+     "unit": "mm3",
+     "kind": "max"
+    },
+    {
+     "id": "FIT pad face at s = 12.0",
+     "group": "Fits, thread and swivel pad",
+     "status": "PASS",
+     "message": "screw/body 0.00 mm3, pad/body 0.00, pad/insert 0.00, screw/pad 0.00  (target 0 (< 0.5 mm3 tessellation))",
+     "value": 0.0,
+     "limit": 0.0,
+     "unit": "mm3",
+     "kind": "max"
+    },
+    {
+     "id": "FIT pad face at s = 24.0",
+     "group": "Fits, thread and swivel pad",
+     "status": "PASS",
+     "message": "screw/body 0.00 mm3, pad/body 0.00, pad/insert 0.00, screw/pad 0.00  (target 0 (< 0.5 mm3 tessellation))",
+     "value": 0.0,
+     "limit": 0.0,
+     "unit": "mm3",
+     "kind": "max"
+    },
+    {
+     "id": "FIT pad face at s = 36.0",
+     "group": "Fits, thread and swivel pad",
+     "status": "PASS",
+     "message": "screw/body 0.00 mm3, pad/body 0.00, pad/insert 0.00, screw/pad 0.00  (target 0 (< 0.5 mm3 tessellation))",
+     "value": 0.0,
+     "limit": 0.0,
+     "unit": "mm3",
+     "kind": "max"
+    },
+    {
+     "id": "FIT pad face at s = 48.0",
+     "group": "Fits, thread and swivel pad",
+     "status": "PASS",
+     "message": "screw/body 0.00 mm3, pad/body 0.00, pad/insert 0.00, screw/pad 0.00  (target 0 (< 0.5 mm3 tessellation))",
+     "value": 0.0,
+     "limit": 0.0,
+     "unit": "mm3",
+     "kind": "max"
+    },
+    {
+     "id": "FIT thread phase sanity",
+     "group": "Fits, thread and swivel pad",
+     "status": "PASS",
+     "message": "screw turned 90 deg off-phase overlaps the body by 146 mm3  (target > 50 (in phase it is 0))"
+    },
+    {
+     "id": "FIT screw head r 7.0 vs internal minor r 7.45",
+     "group": "Fits, thread and swivel pad",
+     "status": "PASS",
+     "message": "clearance 0.45  (target >= 0.3)"
+    },
+    {
+     "id": "T2",
+     "group": "Grip range",
+     "status": "PASS",
+     "message": "pad travel 0 .. 48.0 mm above the land (12 turns = 12.0)  (target >= 47)",
+     "value": 48.0,
+     "limit": 47.0,
+     "unit": "mm",
+     "kind": "min"
+    },
+    {
+     "id": "T2 #2",
+     "group": "Grip range",
+     "status": "PASS",
+     "message": "at full open the retainer top is 2.00 mm under the upper arm  (target >= 1)",
+     "value": 2.0,
+     "limit": 1.0,
+     "unit": "mm",
+     "kind": "min"
+    },
+    {
+     "id": "T8",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "thread engagement open 24.0 / closed 24.0 mm of 24.0  (target = full)"
+    },
+    {
+     "id": "T13",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "T-bar clears the arm top by 10.0 mm with the jaw closed  (target >= 8 (fingers))",
+     "value": 10.0,
+     "limit": 8.0,
+     "unit": "mm",
+     "kind": "min"
+    },
+    {
+     "id": "T2 Ø15 tube",
+     "group": "Grip range",
+     "status": "PASS",
+     "message": "contact 4.3 mm up the 16.0 flank, pad at s 8.2, tube/PLA overlap 0.00 mm3, tube/pad PLA 0.00  (target on the flank, 0 overlap)"
+    },
+    {
+     "id": "T2 Ø20 tube",
+     "group": "Grip range",
+     "status": "PASS",
+     "message": "contact 5.8 mm up the 16.0 flank, pad at s 13.5, tube/PLA overlap 0.00 mm3, tube/pad PLA 0.00  (target on the flank, 0 overlap)"
+    },
+    {
+     "id": "T2 Ø25 tube",
+     "group": "Grip range",
+     "status": "PASS",
+     "message": "contact 7.2 mm up the 16.0 flank, pad at s 18.9, tube/PLA overlap 0.00 mm3, tube/pad PLA 0.00  (target on the flank, 0 overlap)"
+    },
+    {
+     "id": "T2 Ø32 tube",
+     "group": "Grip range",
+     "status": "PASS",
+     "message": "contact 9.2 mm up the 16.0 flank, pad at s 26.5, tube/PLA overlap 0.00 mm3, tube/pad PLA 0.00  (target on the flank, 0 overlap)"
+    },
+    {
+     "id": "T2 Ø40 tube",
+     "group": "Grip range",
+     "status": "PASS",
+     "message": "contact 11.5 mm up the 16.0 flank, pad at s 35.1, tube/PLA overlap 0.00 mm3, tube/pad PLA 0.00  (target on the flank, 0 overlap)"
+    },
+    {
+     "id": "T2 Ø50 tube",
+     "group": "Grip range",
+     "status": "PASS",
+     "message": "contact 14.4 mm up the 16.0 flank, pad at s 45.9, tube/PLA overlap 0.00 mm3, tube/pad PLA 0.00  (target on the flank, 0 overlap)"
+    },
+    {
+     "id": "T3 flat edge reaches x -29.0; pad edge at x -18.6",
+     "group": "Grip range",
+     "status": "PASS",
+     "message": "margin 10.4 mm  (target >= 3)",
+     "value": 10.4,
+     "limit": 3.0,
+     "unit": "mm",
+     "kind": "min"
+    },
+    {
+     "id": "T3 Ø50 tube to spine face",
+     "group": "Grip range",
+     "status": "PASS",
+     "message": "11.0 mm  (target >= 3)",
+     "value": 11.0,
+     "limit": 3.0,
+     "unit": "mm",
+     "kind": "min"
+    },
+    {
+     "id": "T9 retainer hole vs neck at +-8.0 deg tilt",
+     "group": "Fits, thread and swivel pad",
+     "status": "PASS",
+     "message": "clearance 0.20 mm  (target >= 0.1)",
+     "value": 0.2,
+     "limit": 0.1,
+     "unit": "mm",
+     "kind": "min"
+    },
+    {
+     "id": "T9 head in recess at +-8.0 deg",
+     "group": "Fits, thread and swivel pad",
+     "status": "PASS",
+     "message": "clearance 0.31 mm  (target >= 0.1)",
+     "value": 0.31,
+     "limit": 0.1,
+     "unit": "mm",
+     "kind": "min"
+    },
+    {
+     "id": "T9 retained when loose",
+     "group": "Fits, thread and swivel pad",
+     "status": "PASS",
+     "message": "retainer hole Ø11.8 < head Ø14.0: overlap 1.10 per side  (target >= 0.8)"
+    },
+    {
+     "id": "T9 pad turning with the screw",
+     "group": "Fits, thread and swivel pad",
+     "status": "PASS",
+     "message": "pad friction / swivel friction = flat 4.1, tube line 2.7  (target >= 2)"
+    },
+    {
+     "id": "T10 shoe_tilt on the 3-prong",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "free at 10 of 24 angles (-45 .. 90 deg)  (target a usable range >= 90 deg)"
+    },
+    {
+     "id": "T10 shoe_pan on the 3-prong",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "free at 8 of 24 angles (-45 .. 60 deg)  (target a usable range >= 90 deg)"
+    },
+    {
+     "id": "T10",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "GoPro M5 x 20 reaches 4.20 mm into the nut  (target >= 4)",
+     "value": 4.2,
+     "limit": 4.0,
+     "unit": "mm",
+     "kind": "min"
+    },
+    {
+     "id": "T4",
+     "group": "Clamp force and holding",
+     "status": "PASS",
+     "message": "F_work 342 N vs F_need 341 N  (target F_work >= F_need)"
+    },
+    {
+     "id": "T5 tube Ø15 twist at F_need",
+     "group": "Clamp force and holding",
+     "status": "PASS",
+     "message": "2.21 N m = 3.0 x M0, after 30 % relaxation 2.1 x  (target >= 3 x (2 x relaxed))",
+     "value": 30.0,
+     "limit": 3.0,
+     "unit": "%",
+     "kind": "min"
+    },
+    {
+     "id": "T5 tube Ø25 twist at F_need",
+     "group": "Clamp force and holding",
+     "status": "PASS",
+     "message": "3.68 N m = 5.0 x M0, after 30 % relaxation 3.5 x  (target >= 3 x (2 x relaxed))",
+     "value": 30.0,
+     "limit": 3.0,
+     "unit": "%",
+     "kind": "min"
+    },
+    {
+     "id": "T5 tube Ø50 twist at F_need",
+     "group": "Clamp force and holding",
+     "status": "PASS",
+     "message": "7.36 N m = 10.0 x M0, after 30 % relaxation 7.0 x  (target >= 3 x (2 x relaxed))",
+     "value": 30.0,
+     "limit": 3.0,
+     "unit": "%",
+     "kind": "min"
+    },
+    {
+     "id": "T5 axial slip on a vertical tube",
+     "group": "Clamp force and holding",
+     "status": "PASS",
+     "message": "friction 294 N vs 3 g x 0.5 kg = 20 x  (target >= 2.5)",
+     "value": 294.0,
+     "limit": 2.5,
+     "unit": "N",
+     "kind": "min"
+    },
+    {
+     "id": "T5 rocking about the screw-normal axis (lift-off of one end)",
+     "group": "Clamp force and holding",
+     "status": "PASS",
+     "message": "3.64 N m = 5.0 x M0; relaxed 3.5  (target >= 2.5 (2 relaxed))"
+    },
+    {
+     "id": "T5 rocking about the screw axis (flank lift-off + end friction)",
+     "group": "Clamp force and holding",
+     "status": "PASS",
+     "message": "3.41 N m = 4.6 x M0; relaxed 3.2  (target >= 2.5 (2 relaxed))"
+    },
+    {
+     "id": "T5 flat edge, twist about the screw",
+     "group": "Clamp force and holding",
+     "status": "PASS",
+     "message": "4.14 N m = 5.6 x M0  (target >= 2.5)",
+     "value": 4.14,
+     "limit": 2.5,
+     "unit": "N",
+     "kind": "min"
+    },
+    {
+     "id": "T8 self-locking",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "tan(lead) 0.079 < mu' 0.152 at mu 0.15  (target yes)"
+    },
+    {
+     "id": "T8 strip",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "shear 2.81 MPa at F_abuse on 570 mm2 (270 deg engaged, 70 % tooth) -> safety 7.1 vs interlayer 20 MPa  (target >= 5)",
+     "value": 20.0,
+     "limit": 5.0,
+     "unit": "MPa",
+     "kind": "min"
+    },
+    {
+     "id": "T8 buckling (K = 2, L 58, core Ø14.2)",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "4867 N vs F_abuse 1603 N = 3.0 x  (target >= 2)",
+     "value": 1603.0,
+     "limit": 2.0,
+     "unit": "N",
+     "kind": "min"
+    },
+    {
+     "id": "T6 screw core compression at F_need",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "2.27 MPa  (target <= 5)",
+     "value": 2.27,
+     "limit": 5.0,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "T7 screw torsion at 3.0 N m",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "5.6 MPa (core Ø14.2, flat -5 %)  (target <= 6.7 (1/3 interlayer shear))",
+     "value": 5.6,
+     "limit": 6.7,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "T7 screw torsion at 5.0 N m",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "9.4 MPa (core Ø14.2, flat -5 %)  (target <= 20.0 (1/1 interlayer shear))",
+     "value": 9.4,
+     "limit": 20.0,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "T7 T-bar root bending at 5 N m",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "3.7 MPa (along layers)  (target < 33)"
+    },
+    {
+     "id": "T6 dome/seat pressure at F_need",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "3.2 MPa (70 % of the head area bears)  (target <= 5)",
+     "value": 3.2,
+     "limit": 5.0,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "T10 GoPro joint friction with the knob at 0.5 N m",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "3.29 N m = 4.5 x M0  (target >= 2.5)",
+     "value": 3.29,
+     "limit": 2.5,
+     "unit": "N",
+     "kind": "min"
+    },
+    {
+     "id": "T6 GoPro blade compression from the M5 preload",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "3.3 MPa  (target <= 5)",
+     "value": 3.3,
+     "limit": 5.0,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "T10 cold-shoe lips, mic/light 200 g at 80 mm",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "1.8 MPa sustained  (target <= 5)",
+     "value": 1.8,
+     "limit": 5.0,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "T6 PLA body sustained at F_need 341 N",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "tension 4.94 MPa (tube50 at (-35.3, 10.7)), compression 3.65  (target <= 5.0)",
+     "value": 4.94,
+     "limit": 5.0,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "T6 PLA at F_work 342 N (firm 1.5 N m)",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "4.95 MPa  (target <= 5.0 (info))",
+     "value": 4.95,
+     "limit": 5.0,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "T7 PLA at F_hard 962 N",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "13.9 MPa  (target <= 16.7)",
+     "value": 13.9,
+     "limit": 16.7,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "T7 PLA at F_abuse 1603 N",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "23.2 MPa  (target < 33.3)"
+    },
+    {
+     "id": "T6 PETG body sustained at F_need 341 N",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "tension 3.91 MPa (tube50 at (-34.1, 7.2)), compression 3.06  (target <= 4.0)",
+     "value": 3.91,
+     "limit": 4.0,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "T6 PETG at F_work 342 N (firm 1.5 N m)",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "3.92 MPa  (target <= 4.0 (info))",
+     "value": 3.92,
+     "limit": 4.0,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "T7 PETG at F_hard 962 N",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "11.0 MPa  (target <= 15.0)",
+     "value": 11.0,
+     "limit": 15.0,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "T7 PETG at F_abuse 1603 N",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "18.4 MPa  (target < 30.0)"
+    }
+   ],
+   "summary": {
+    "checks": 76,
+    "pass": 76,
+    "near": 0,
+    "fail": 0
+   },
+   "source": "review_pack/round1/checks_site.json"
+  },
+  {
+   "round": 2,
+   "label": "Round 2",
+   "date": "2026-11-30",
+   "note": "torque-limiting handle (curved fingers), RIM_DROP, filler grip, knuckle stem +5",
+   "verdicts": {
+    "functionality": "PASS WITH CHANGES",
+    "durability": "FAIL",
+    "ergonomics": "PASS WITH CHANGES",
+    "aesthetics": "PASS"
+   },
+   "verdict_notes": {
+    "durability": "clutch fatigue: curved fingers at 3.4 x the beam stress"
+   },
+   "checks": [
+    {
+     "id": "KIT kit_lib standard drift vs the clamp snapshot",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "none  (target none)"
+    },
+    {
+     "id": "T1 PLA body",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 249.9 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PLA screw",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 21.9 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PLA handle",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 22.5 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PLA core",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 11.3 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PLA cap",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 5.3 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PLA puck",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 7.4 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PLA retainer",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 1.3 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PLA pad_cup",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 4.2 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PLA jaw_insert",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 3.4 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PLA flat_filler",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 3.9 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PLA shoe_tilt",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 4.7 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PLA shoe_pan",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 4.4 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PLA knuckle",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 11.1 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PETG body",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 332.1 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PETG screw",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 22.6 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PETG handle",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 23.6 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PETG core",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 11.3 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PETG cap",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 5.3 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PETG puck",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 7.4 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PETG retainer",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 1.3 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PETG pad_cup",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 4.2 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PETG jaw_insert",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 4.0 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PETG flat_filler",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 4.4 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PETG shoe_tilt",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 4.7 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PETG shoe_pan",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 4.4 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PETG knuckle",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 11.1 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 coupon nut c_int 0.15",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1  (target 1)"
+    },
+    {
+     "id": "T1 coupon nut c_int 0.25",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1  (target 1)"
+    },
+    {
+     "id": "T1 coupon nut c_int 0.35",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1  (target 1)"
+    },
+    {
+     "id": "T1 coupon_screw",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, z0 0.000  (target 1)"
+    },
+    {
+     "id": "T1 coupon_jaw",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, z0 0.000  (target 1)"
+    },
+    {
+     "id": "T1 coupon_prongs",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, z0 0.000  (target 1)"
+    },
+    {
+     "id": "T1 body with c_int 0.15",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1  (target 1)"
+    },
+    {
+     "id": "T1 body with c_int 0.25",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1  (target 1)"
+    },
+    {
+     "id": "T1 body with c_int 0.35",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1  (target 1)"
+    },
+    {
+     "id": "FIT pad at s =  0.0",
+     "group": "Fits, thread and swivel pad",
+     "status": "PASS",
+     "message": "screw/body 0.00 mm3, pad/body 0.00, pad/insert 0.00, screw/pad 0.00, handle parts/body 0.00, handle/core/screw 0.06  (target 0 (< 0.5 mm3 tessellation))",
+     "value": 0.0,
+     "limit": 0.0,
+     "unit": "mm3",
+     "kind": "max"
+    },
+    {
+     "id": "FIT pad at s = 12.0",
+     "group": "Fits, thread and swivel pad",
+     "status": "PASS",
+     "message": "screw/body 0.00 mm3, pad/body 0.00, pad/insert 0.00, screw/pad 0.00, handle parts/body 0.00, handle/core/screw 0.06  (target 0 (< 0.5 mm3 tessellation))",
+     "value": 0.0,
+     "limit": 0.0,
+     "unit": "mm3",
+     "kind": "max"
+    },
+    {
+     "id": "FIT pad at s = 24.0",
+     "group": "Fits, thread and swivel pad",
+     "status": "PASS",
+     "message": "screw/body 0.00 mm3, pad/body 0.00, pad/insert 0.00, screw/pad 0.00, handle parts/body 0.00, handle/core/screw 0.06  (target 0 (< 0.5 mm3 tessellation))",
+     "value": 0.0,
+     "limit": 0.0,
+     "unit": "mm3",
+     "kind": "max"
+    },
+    {
+     "id": "FIT pad at s = 36.0",
+     "group": "Fits, thread and swivel pad",
+     "status": "PASS",
+     "message": "screw/body 0.00 mm3, pad/body 0.00, pad/insert 0.00, screw/pad 0.00, handle parts/body 0.00, handle/core/screw 0.06  (target 0 (< 0.5 mm3 tessellation))",
+     "value": 0.0,
+     "limit": 0.0,
+     "unit": "mm3",
+     "kind": "max"
+    },
+    {
+     "id": "FIT pad at s = 48.0",
+     "group": "Fits, thread and swivel pad",
+     "status": "PASS",
+     "message": "screw/body 0.00 mm3, pad/body 0.00, pad/insert 0.00, screw/pad 0.00, handle parts/body 0.00, handle/core/screw 0.06  (target 0 (< 0.5 mm3 tessellation))",
+     "value": 0.0,
+     "limit": 0.0,
+     "unit": "mm3",
+     "kind": "max"
+    },
+    {
+     "id": "FIT thread phase sanity",
+     "group": "Fits, thread and swivel pad",
+     "status": "PASS",
+     "message": "screw turned 90 deg off-phase overlaps the body by 213 mm3  (target > 50 (in phase it is 0))"
+    },
+    {
+     "id": "FIT screw head r 7.0 vs internal minor r 7.45",
+     "group": "Fits, thread and swivel pad",
+     "status": "PASS",
+     "message": "clearance 0.45  (target >= 0.3)"
+    },
+    {
+     "id": "T9 swivel tilted +-8.0 deg about both axes",
+     "group": "Fits, thread and swivel pad",
+     "status": "PASS",
+     "message": "screw vs retainer + puck overlap 0.00 mm3 (axial play 1.15 under / 1.45 over the retainer)  (target 0)",
+     "value": 0.0,
+     "limit": 0.0,
+     "unit": "mm3",
+     "kind": "max"
+    },
+    {
+     "id": "T9 retained when loose",
+     "group": "Fits, thread and swivel pad",
+     "status": "PASS",
+     "message": "retainer hole Ø12.6 < head Ø14.0: overlap 0.70 per side  (target >= 0.6)"
+    },
+    {
+     "id": "T2",
+     "group": "Grip range",
+     "status": "PASS",
+     "message": "pad travel 0 .. 48.0 mm above the land (12.0 turns)  (target >= 47)",
+     "value": 48.0,
+     "limit": 47.0,
+     "unit": "mm",
+     "kind": "min"
+    },
+    {
+     "id": "T8",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "thread engagement open 34.0 / closed 34.0 mm of 34.0  (target = full)"
+    },
+    {
+     "id": "T13",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "handle underside over the highest body point within its r 42 sweep, jaw closed: 15.5 mm  (target >= 15 (gloves))",
+     "value": 15.5,
+     "limit": 15.0,
+     "unit": "mm",
+     "kind": "min"
+    },
+    {
+     "id": "T2 Ø15 tube",
+     "group": "Grip range",
+     "status": "PASS",
+     "message": "contact 4.3 mm up the 16.0 flank, pad at s 8.2, tube/PLA 0.00 mm3, tube/pad PLA 0.00  (target on the flank, 0 overlap)"
+    },
+    {
+     "id": "T2 Ø20 tube",
+     "group": "Grip range",
+     "status": "PASS",
+     "message": "contact 5.8 mm up the 16.0 flank, pad at s 13.5, tube/PLA 0.00 mm3, tube/pad PLA 0.00  (target on the flank, 0 overlap)"
+    },
+    {
+     "id": "T2 Ø25 tube",
+     "group": "Grip range",
+     "status": "PASS",
+     "message": "contact 7.2 mm up the 16.0 flank, pad at s 18.9, tube/PLA 0.00 mm3, tube/pad PLA 0.00  (target on the flank, 0 overlap)"
+    },
+    {
+     "id": "T2 Ø32 tube",
+     "group": "Grip range",
+     "status": "PASS",
+     "message": "contact 9.2 mm up the 16.0 flank, pad at s 26.5, tube/PLA 0.00 mm3, tube/pad PLA 0.00  (target on the flank, 0 overlap)"
+    },
+    {
+     "id": "T2 Ø40 tube",
+     "group": "Grip range",
+     "status": "PASS",
+     "message": "contact 11.5 mm up the 16.0 flank, pad at s 35.1, tube/PLA 0.00 mm3, tube/pad PLA 0.00  (target on the flank, 0 overlap)"
+    },
+    {
+     "id": "T2 Ø50 tube",
+     "group": "Grip range",
+     "status": "PASS",
+     "message": "contact 14.4 mm up the 16.0 flank, pad at s 45.9, tube/PLA 0.00 mm3, tube/pad PLA 0.00  (target on the flank, 0 overlap)"
+    },
+    {
+     "id": "T3 flat edge reaches x -29.0; pad edge at x -18.6",
+     "group": "Grip range",
+     "status": "PASS",
+     "message": "margin 10.4 mm  (target >= 3)",
+     "value": 10.4,
+     "limit": 3.0,
+     "unit": "mm",
+     "kind": "min"
+    },
+    {
+     "id": "T3 Ø50 tube to spine face",
+     "group": "Grip range",
+     "status": "PASS",
+     "message": "11.0 mm  (target >= 3)",
+     "value": 11.0,
+     "limit": 3.0,
+     "unit": "mm",
+     "kind": "min"
+    },
+    {
+     "id": "T2 flat filler in the V",
+     "group": "Grip range",
+     "status": "PASS",
+     "message": "overlap with body + insert 0.00 mm3; flat from x -22 to 22 at the land  (target 0)"
+    },
+    {
+     "id": "T5 flat stock with the filler",
+     "group": "Clamp force and holding",
+     "status": "PASS",
+     "message": "contact runs under the screw (x 0) whenever the edge is past the tick at x -19.1 (pad fully on): no cocking, no bending of thin sheet  (target filler for all flat stock (guide))"
+    },
+    {
+     "id": "T10 kit knob on the 3-prong",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "overlap with the body 0.00 mm3, radial gap to the spine 3.7 mm  (target 0 and >= 3)",
+     "value": 0.0,
+     "limit": 0.0,
+     "unit": "mm3",
+     "kind": "max"
+    },
+    {
+     "id": "T10 shoe_tilt on the 3-prong",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "free over 195 deg (-75 .. 115)  (target >= 120 deg)",
+     "value": 195.0,
+     "limit": 120.0,
+     "unit": "deg",
+     "kind": "min"
+    },
+    {
+     "id": "T10 shoe_pan on the 3-prong",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "free over 170 deg (-75 .. 90); its slide axis comes within 0 deg of the table edge normal (straight across / out)  (target >= 120 deg free, within 10 deg)"
+    },
+    {
+     "id": "T10 knuckle on the 3-prong",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "free over 180 deg (-70 .. 105)  (target >= 120 deg)",
+     "value": 180.0,
+     "limit": 120.0,
+     "unit": "deg",
+     "kind": "min"
+    },
+    {
+     "id": "T10",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "GoPro M5 x 20 reaches 4.20 mm into the nut  (target >= 4)",
+     "value": 4.2,
+     "limit": 4.0,
+     "unit": "mm",
+     "kind": "min"
+    },
+    {
+     "id": "FIT TPU strip",
+     "group": "Fits, thread and swivel pad",
+     "status": "PASS",
+     "message": "back length between the mouth folds 32.91 = PLA floor path 32.91 (the r 4 apex is wrapped by the 0.8 web; 75 deg front groove)  (target equal +-0.2)"
+    },
+    {
+     "id": "FIT TPU strip #2",
+     "group": "Fits, thread and swivel pad",
+     "status": "PASS",
+     "message": "ridge 28.8 long, pocket mouth 27.4: 0.70 mm per end to flex in and the same lip over the ridge to hold it (pocket ends are 45 deg \">\" faces: the top lip prints like the top of a diamond hole)  (target 0.5-0.8)"
+    },
+    {
+     "id": "FIT pocket end lips exist in the solid",
+     "group": "Fits, thread and swivel pad",
+     "status": "PASS",
+     "message": "24.4 mm3 at the bottom end  (target > 20)"
+    },
+    {
+     "id": "T4 clamp force at the click (PLA, mu 0.2 / 0.3 / 0.4)",
+     "group": "Clamp force and holding",
+     "status": "NEAR",
+     "message": "376 / 335 / 314 N vs F_need 341 N (3 x M0 on Ø15)  (target nominal >= F_need, worst >= 0.9 F_need)"
+    },
+    {
+     "id": "T13 #2",
+     "group": "Parts and printability",
+     "status": "NEAR",
+     "message": "finger strain at slip 1.16 % (PLA flexure rule 1.5 %, fatigue target 1.1 %)  (target <= 1.1)",
+     "value": 1.1,
+     "limit": 1.1,
+     "unit": "%",
+     "kind": "max"
+    },
+    {
+     "id": "T7 loosening drive (hooked faces, no slip)",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "finger compression at 5 N m 113 N vs buckling 788 N  (target >= 3 x)",
+     "value": 788.0,
+     "limit": 3.0,
+     "unit": "N",
+     "kind": "min"
+    },
+    {
+     "id": "T4 PETG build (fingers 4.4 wide, PETG friction 0.42 / 0.5)",
+     "group": "Clamp force and holding",
+     "status": "NEAR",
+     "message": "327 / 319 N  (target nominal >= F_need, worst >= 0.9 F_need)"
+    },
+    {
+     "id": "T5 tube Ø15 twist at the lowest click force 314 N",
+     "group": "Clamp force and holding",
+     "status": "NEAR",
+     "message": "2.8 x M0, after 30 % relaxation 1.9 x  (target >= 2.5 x (2 x relaxed))",
+     "value": 2.8,
+     "limit": 2.5,
+     "unit": "x M0",
+     "kind": "min"
+    },
+    {
+     "id": "T5 tube Ø25 twist at the lowest click force 314 N",
+     "group": "Clamp force and holding",
+     "status": "PASS",
+     "message": "4.6 x M0, after 30 % relaxation 3.2 x  (target >= 2.5 x (2 x relaxed))",
+     "value": 4.6,
+     "limit": 2.5,
+     "unit": "x M0",
+     "kind": "min"
+    },
+    {
+     "id": "T5 tube Ø50 twist at the lowest click force 314 N",
+     "group": "Clamp force and holding",
+     "status": "PASS",
+     "message": "9.2 x M0, after 30 % relaxation 6.4 x  (target >= 2.5 x (2 x relaxed))",
+     "value": 9.2,
+     "limit": 2.5,
+     "unit": "x M0",
+     "kind": "min"
+    },
+    {
+     "id": "T5 axial slip on a vertical tube",
+     "group": "Clamp force and holding",
+     "status": "PASS",
+     "message": "18 x (3 g x 0.5 kg)  (target >= 2.5)",
+     "value": 18.0,
+     "limit": 2.5,
+     "unit": "x",
+     "kind": "min"
+    },
+    {
+     "id": "T5 rocking about the screw-normal axis",
+     "group": "Clamp force and holding",
+     "status": "PASS",
+     "message": "4.5 x M0 (relaxed 3.2)  (target >= 2.5 (2 relaxed))"
+    },
+    {
+     "id": "T5 rocking about the screw axis",
+     "group": "Clamp force and holding",
+     "status": "PASS",
+     "message": "4.3 x M0 (relaxed 3.0)  (target >= 2.5 (2 relaxed))"
+    },
+    {
+     "id": "T5 flat edge, twist about the screw",
+     "group": "Clamp force and holding",
+     "status": "PASS",
+     "message": "5.2 x M0  (target >= 2.5)"
+    },
+    {
+     "id": "T8 self-locking",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "tan(lead) 0.079 < mu' 0.152 at mu 0.15  (target yes)"
+    },
+    {
+     "id": "T8 strip at F_abuse 1603 N (clutch bypassed)",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "4.28 MPa on 374 mm2 (270 deg engaged, 70 % tooth, flat -23 %, 60 % load sharing) -> 4.7 x interlayer shear  (target >= 3 (proof test on the coupon))",
+     "value": 4.7,
+     "limit": 3.0,
+     "unit": "x",
+     "kind": "min"
+    },
+    {
+     "id": "T8 buckling (K = 2, L 59)",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "4776 N = 3.0 x F_abuse  (target >= 2)",
+     "value": 3.0,
+     "limit": 2.0,
+     "unit": "x",
+     "kind": "min"
+    },
+    {
+     "id": "T6 neck compression at the highest click force 376 N",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "3.96 MPa (Ø11.0)  (target <= 5)",
+     "value": 3.96,
+     "limit": 5.0,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "T7 screw torsion at 3.0 N m (loosening is not limited)",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "5.6 MPa  (target <= 6.7)",
+     "value": 5.6,
+     "limit": 6.7,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "T7 screw torsion at 5.0 N m (loosening is not limited)",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "9.4 MPa  (target <= 20.0)",
+     "value": 9.4,
+     "limit": 20.0,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "T7",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "neck shoulder, dome re-seat friction at highest click force 376 N: net tension 5.0 MPa (Kt 1.6 with r 1.0 fillets)  (target <= 16.7)",
+     "value": 5.0,
+     "limit": 16.7,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "T7 #2",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "neck shoulder, dome re-seat friction at F_hard (clutch bypassed) 962 N: net tension 12.8 MPa (Kt 1.6 with r 1.0 fillets)  (target <= 25.0)",
+     "value": 12.8,
+     "limit": 25.0,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "T6",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "dome/seat mean pressure at 376 N on the Hertz contact (r 4.4, 0.15 clearance): 6.2 MPa (peak 1.5 x until it beds in: part of the 30 % relaxation)  (target <= 8 (beds in))",
+     "value": 6.2,
+     "limit": 8.0,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "T10 GoPro joint friction with the knob at 0.5 N m",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "4.5 x M0  (target >= 2.5)"
+    },
+    {
+     "id": "T6 GoPro blade compression from the M5 preload",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "3.3 MPa  (target <= 5)",
+     "value": 3.3,
+     "limit": 5.0,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "T7 #3",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "GoPro blades, 3 x M0 across the blades, acting alone (no friction lock): 19 MPa at the root; clamped stack 3.7  (target < 33 (PETG for drops))"
+    },
+    {
+     "id": "T10 cold-shoe lips, mic/light 200 g at 80 mm",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "1.8 MPa sustained  (target <= 5)",
+     "value": 1.8,
+     "limit": 5.0,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "T6 PLA body sustained at F_need 341 N",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "4.96 MPa (flat at (-35.3, 10.7))  (target <= 5.0)",
+     "value": 4.96,
+     "limit": 5.0,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "T6 PLA body at the click force over thread friction 0.2-0.4",
+     "group": "Stresses, creep and abuse",
+     "status": "NEAR",
+     "message": "5.46 / 4.86 / 4.56 MPa  (target <= 5.0 nominal, <= 5.5 worst)",
+     "value": 5.46,
+     "limit": 5.0,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "T7 PLA clutch bypassed, F_hard 962 N",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "14.0 MPa  (target <= 16.7)",
+     "value": 14.0,
+     "limit": 16.7,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "T7 PLA clutch bypassed, F_abuse 1603 N",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "23.3 MPa  (target < 33.3)"
+    },
+    {
+     "id": "T6 PETG body sustained at F_need 341 N",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "3.94 MPa (flat at (-34.1, 7.2))  (target <= 4.0)",
+     "value": 3.94,
+     "limit": 4.0,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "T6 PETG body at the click force over thread friction 0.35-0.5",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "3.92 / 3.78 / 3.68 MPa  (target <= 4.0 nominal, <= 4.4 worst)",
+     "value": 3.92,
+     "limit": 4.0,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "T7 PETG clutch bypassed, F_hard 962 N",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "11.1 MPa  (target <= 15.0)",
+     "value": 11.1,
+     "limit": 15.0,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "T7 PETG clutch bypassed, F_abuse 1603 N",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "18.5 MPa  (target < 30.0)"
+    }
+   ],
+   "summary": {
+    "checks": 98,
+    "pass": 93,
+    "near": 5,
+    "fail": 0
+   },
+   "source": "review_pack/round2/checks_site.json"
+  },
+  {
+   "round": 3,
+   "label": "Round 3",
+   "date": "2026-11-30",
+   "note": "straight clutch fingers with stop spokes, recessed cap, FE of the handle",
+   "verdicts": {
+    "functionality": "PASS",
+    "durability": "PASS WITH CHANGES",
+    "ergonomics": "PASS",
+    "aesthetics": "PASS WITH CHANGES"
+   },
+   "checks": [
+    {
+     "id": "KIT kit_lib standard drift vs the clamp snapshot",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "none  (target none)"
+    },
+    {
+     "id": "T1 PLA body",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 249.8 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PLA screw",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 21.2 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PLA handle",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 29.9 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PLA core",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 25.3 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PLA cap",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 5.6 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PLA puck",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 7.4 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PLA retainer",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 1.3 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PLA pad_cup",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 4.2 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PLA jaw_insert",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 3.4 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PLA flat_filler",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 3.9 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PLA shoe_tilt",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 4.7 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PLA shoe_pan",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 4.4 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PLA knuckle",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 11.5 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PETG body",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 332.0 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PETG screw",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 21.9 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PETG handle",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 30.9 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PETG core",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 25.3 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PETG cap",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 5.6 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PETG puck",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 7.4 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PETG retainer",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 1.3 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PETG pad_cup",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 4.2 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PETG jaw_insert",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 4.0 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PETG flat_filler",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 4.4 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PETG shoe_tilt",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 4.7 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PETG shoe_pan",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 4.4 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PETG knuckle",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 11.5 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 coupon nut c_int 0.15",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1  (target 1)"
+    },
+    {
+     "id": "T1 coupon nut c_int 0.25",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1  (target 1)"
+    },
+    {
+     "id": "T1 coupon nut c_int 0.35",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1  (target 1)"
+    },
+    {
+     "id": "T1 coupon_screw",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, z0 0.000  (target 1)"
+    },
+    {
+     "id": "T1 coupon_jaw",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, z0 0.000  (target 1)"
+    },
+    {
+     "id": "T1 coupon_prongs",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, z0 0.000  (target 1)"
+    },
+    {
+     "id": "T1 body with c_int 0.15",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1  (target 1)"
+    },
+    {
+     "id": "T1 body with c_int 0.25",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1  (target 1)"
+    },
+    {
+     "id": "T1 body with c_int 0.35",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1  (target 1)"
+    },
+    {
+     "id": "FIT pad at s =  0.0",
+     "group": "Fits, thread and swivel pad",
+     "status": "PASS",
+     "message": "screw/body 0.00 mm3, pad/body 0.00, pad/insert 0.00, screw/pad 0.00, handle parts/body 0.00, handle/core/screw 0.10  (target 0 (< 0.5 mm3 tessellation))",
+     "value": 0.0,
+     "limit": 0.0,
+     "unit": "mm3",
+     "kind": "max"
+    },
+    {
+     "id": "FIT pad at s = 12.0",
+     "group": "Fits, thread and swivel pad",
+     "status": "PASS",
+     "message": "screw/body 0.00 mm3, pad/body 0.00, pad/insert 0.00, screw/pad 0.00, handle parts/body 0.00, handle/core/screw 0.10  (target 0 (< 0.5 mm3 tessellation))",
+     "value": 0.0,
+     "limit": 0.0,
+     "unit": "mm3",
+     "kind": "max"
+    },
+    {
+     "id": "FIT pad at s = 24.0",
+     "group": "Fits, thread and swivel pad",
+     "status": "PASS",
+     "message": "screw/body 0.00 mm3, pad/body 0.00, pad/insert 0.00, screw/pad 0.00, handle parts/body 0.00, handle/core/screw 0.10  (target 0 (< 0.5 mm3 tessellation))",
+     "value": 0.0,
+     "limit": 0.0,
+     "unit": "mm3",
+     "kind": "max"
+    },
+    {
+     "id": "FIT pad at s = 36.0",
+     "group": "Fits, thread and swivel pad",
+     "status": "PASS",
+     "message": "screw/body 0.00 mm3, pad/body 0.00, pad/insert 0.00, screw/pad 0.00, handle parts/body 0.00, handle/core/screw 0.10  (target 0 (< 0.5 mm3 tessellation))",
+     "value": 0.0,
+     "limit": 0.0,
+     "unit": "mm3",
+     "kind": "max"
+    },
+    {
+     "id": "FIT pad at s = 48.0",
+     "group": "Fits, thread and swivel pad",
+     "status": "PASS",
+     "message": "screw/body 0.00 mm3, pad/body 0.00, pad/insert 0.00, screw/pad 0.00, handle parts/body 0.00, handle/core/screw 0.10  (target 0 (< 0.5 mm3 tessellation))",
+     "value": 0.0,
+     "limit": 0.0,
+     "unit": "mm3",
+     "kind": "max"
+    },
+    {
+     "id": "FIT thread phase sanity",
+     "group": "Fits, thread and swivel pad",
+     "status": "PASS",
+     "message": "screw turned 90 deg off-phase overlaps the body by 213 mm3  (target > 50 (in phase it is 0))"
+    },
+    {
+     "id": "FIT screw head r 7.0 vs internal minor r 7.45",
+     "group": "Fits, thread and swivel pad",
+     "status": "PASS",
+     "message": "clearance 0.45  (target >= 0.3)"
+    },
+    {
+     "id": "T9 swivel tilted +-8.0 deg about both axes",
+     "group": "Fits, thread and swivel pad",
+     "status": "PASS",
+     "message": "screw vs retainer + puck overlap 0.00 mm3 (axial play 1.15 under / 1.45 over the retainer)  (target 0)",
+     "value": 0.0,
+     "limit": 0.0,
+     "unit": "mm3",
+     "kind": "max"
+    },
+    {
+     "id": "T9 retained when loose",
+     "group": "Fits, thread and swivel pad",
+     "status": "PASS",
+     "message": "retainer hole Ø12.6 < head Ø14.0: overlap 0.70 per side  (target >= 0.6)"
+    },
+    {
+     "id": "T2",
+     "group": "Grip range",
+     "status": "PASS",
+     "message": "pad travel 0 .. 48.0 mm above the land (12.0 turns)  (target >= 47)",
+     "value": 48.0,
+     "limit": 47.0,
+     "unit": "mm",
+     "kind": "min"
+    },
+    {
+     "id": "T8",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "thread engagement open 34.0 / closed 34.0 mm of 34.0  (target = full)"
+    },
+    {
+     "id": "T13",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "handle underside over the highest body point within its r 52 sweep, jaw closed: 15.5 mm  (target >= 15 (gloves))",
+     "value": 15.5,
+     "limit": 15.0,
+     "unit": "mm",
+     "kind": "min"
+    },
+    {
+     "id": "T2 Ø15 tube",
+     "group": "Grip range",
+     "status": "PASS",
+     "message": "contact 4.3 mm up the 16.0 flank, pad at s 8.2, tube/PLA 0.00 mm3, tube/pad PLA 0.00  (target on the flank, 0 overlap)"
+    },
+    {
+     "id": "T2 Ø20 tube",
+     "group": "Grip range",
+     "status": "PASS",
+     "message": "contact 5.8 mm up the 16.0 flank, pad at s 13.5, tube/PLA 0.00 mm3, tube/pad PLA 0.00  (target on the flank, 0 overlap)"
+    },
+    {
+     "id": "T2 Ø25 tube",
+     "group": "Grip range",
+     "status": "PASS",
+     "message": "contact 7.2 mm up the 16.0 flank, pad at s 18.9, tube/PLA 0.00 mm3, tube/pad PLA 0.00  (target on the flank, 0 overlap)"
+    },
+    {
+     "id": "T2 Ø32 tube",
+     "group": "Grip range",
+     "status": "PASS",
+     "message": "contact 9.2 mm up the 16.0 flank, pad at s 26.5, tube/PLA 0.00 mm3, tube/pad PLA 0.00  (target on the flank, 0 overlap)"
+    },
+    {
+     "id": "T2 Ø40 tube",
+     "group": "Grip range",
+     "status": "PASS",
+     "message": "contact 11.5 mm up the 16.0 flank, pad at s 35.1, tube/PLA 0.00 mm3, tube/pad PLA 0.00  (target on the flank, 0 overlap)"
+    },
+    {
+     "id": "T2 Ø50 tube",
+     "group": "Grip range",
+     "status": "PASS",
+     "message": "contact 14.4 mm up the 16.0 flank, pad at s 45.9, tube/PLA 0.00 mm3, tube/pad PLA 0.00  (target on the flank, 0 overlap)"
+    },
+    {
+     "id": "T3 flat edge reaches x -29.0; pad edge at x -18.6",
+     "group": "Grip range",
+     "status": "PASS",
+     "message": "margin 10.4 mm  (target >= 3)",
+     "value": 10.4,
+     "limit": 3.0,
+     "unit": "mm",
+     "kind": "min"
+    },
+    {
+     "id": "T3 Ø50 tube to spine face",
+     "group": "Grip range",
+     "status": "PASS",
+     "message": "11.0 mm  (target >= 3)",
+     "value": 11.0,
+     "limit": 3.0,
+     "unit": "mm",
+     "kind": "min"
+    },
+    {
+     "id": "T2 flat filler",
+     "group": "Grip range",
+     "status": "PASS",
+     "message": "overlap with the insert 0.00 mm3; lips pinch the body faces by 0.2 mm (9.2 mm3 vs ~12 expected): it stays in with the jaw facing down  (target 0 / intended pinch only)"
+    },
+    {
+     "id": "T5 flat stock with the filler",
+     "group": "Clamp force and holding",
+     "status": "PASS",
+     "message": "contact runs under the screw (x 0) whenever the edge is past the tick at x -19.1 (pad fully on): no cocking, no bending of thin sheet  (target filler for all flat stock (guide))"
+    },
+    {
+     "id": "T10 kit knob on the 3-prong",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "overlap with the body 0.00 mm3, radial gap to the spine 3.7 mm  (target 0 and >= 3)",
+     "value": 0.0,
+     "limit": 0.0,
+     "unit": "mm3",
+     "kind": "max"
+    },
+    {
+     "id": "T10 knuckle",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "an accessory's knob on its 2-prong vs the knuckle's own knob and block, both orientations: overlap 0.00 mm3, moved 3 mm closer 0.00 mm3 (stem +5.0)  (target 0 and 0 (>= 3 mm gap))",
+     "value": 0.0,
+     "limit": 0.0,
+     "unit": "mm3",
+     "kind": "max"
+    },
+    {
+     "id": "T10 shoe_tilt on the 3-prong",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "free over 195 deg (-75 .. 115)  (target >= 120 deg)",
+     "value": 195.0,
+     "limit": 120.0,
+     "unit": "deg",
+     "kind": "min"
+    },
+    {
+     "id": "T10 shoe_pan on the 3-prong",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "free over 170 deg (-75 .. 90); its slide axis comes within 0 deg of the table edge normal (straight across / out)  (target >= 120 deg free, within 10 deg)"
+    },
+    {
+     "id": "T10 knuckle on the 3-prong",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "free over 180 deg (-70 .. 105)  (target >= 120 deg)",
+     "value": 180.0,
+     "limit": 120.0,
+     "unit": "deg",
+     "kind": "min"
+    },
+    {
+     "id": "T10",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "GoPro M5 x 20 reaches 4.20 mm into the nut  (target >= 4)",
+     "value": 4.2,
+     "limit": 4.0,
+     "unit": "mm",
+     "kind": "min"
+    },
+    {
+     "id": "FIT TPU strip",
+     "group": "Fits, thread and swivel pad",
+     "status": "PASS",
+     "message": "back length between the mouth folds 32.91 = PLA floor path 32.91 (the r 4 apex is wrapped by the 0.8 web; 75 deg front groove)  (target equal +-0.2)"
+    },
+    {
+     "id": "FIT TPU strip #2",
+     "group": "Fits, thread and swivel pad",
+     "status": "PASS",
+     "message": "ridge 28.8 long, pocket mouth 27.4: 0.70 mm per end to flex in and the same lip over the ridge to hold it (pocket ends are 45 deg \">\" faces: the top lip prints like the top of a diamond hole)  (target 0.5-0.8)"
+    },
+    {
+     "id": "FIT pocket end lips",
+     "group": "Fits, thread and swivel pad",
+     "status": "PASS",
+     "message": "the TPU zone is 91 % PLA at the bottom end wall and 0 % at mid-thickness (the pocket)  (target >= 90 % / <= 5 %)"
+    },
+    {
+     "id": "FIT",
+     "group": "Fits, thread and swivel pad",
+     "status": "PASS",
+     "message": "PLA within 0.3 mm under the TPU grip face (lands + flanks, all z): 0.00 mm3 (rims 0.4 mm down: the tube bears on TPU only)  (target 0)",
+     "value": 0.0,
+     "limit": 0.0,
+     "unit": "mm3",
+     "kind": "max"
+    },
+    {
+     "id": "T13 nothing fixed to the screw is grippable",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "cap r 24.8 sits 1.0 mm under the handle top inside the fingers (r 25.1); core flange r 30.0 vs hub bottom edge r 37.9  (target recessed >= 1 mm, >= 1 mm inside)"
+    },
+    {
+     "id": "T13 handle edges where the hand pushes",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "2 mm bed chamfer + r 2.5 top on the bar; body edges 0.8 (kit family rule, T13 restated)  (target >= 2 on the handle)"
+    },
+    {
+     "id": "T7 screw hex below the M5 nut slot",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "6.5 mm of full hex carries the drive (slot moved up from round 2); loosening proof at 3 N m on the coupon stub  (target >= 6)"
+    },
+    {
+     "id": "T4 clamp force at the click (PLA, mu 0.2 / 0.3 / 0.4)",
+     "group": "Clamp force and holding",
+     "status": "PASS",
+     "message": "372 / 339 / 341 N vs F_need 341 N (3 x M0 on Ø15)  (target nominal >= 0.98 F_need, worst >= 0.9 F_need)"
+    },
+    {
+     "id": "T13 #2",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "PLA clutch fingers at every click (FE, real outline, ring free): tension 13.2 MPa = 0.38 % strain; compression -19.5 MPa (0.56 %, root-fillet peak on the compressed side: not the fatigue driver in PLA, reported for the reviewer)  (target tension <= 16.7 and <= 0.5 % strain (fatigue))"
+    },
+    {
+     "id": "T7 PLA loosening at 3.0 N m (hooked faces, no slip)",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "21 N per finger, stop engages at 32 N; peak 9.0 MPa  (target <= 16.7)",
+     "value": 9.0,
+     "limit": 16.7,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "T13 #3",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "PETG clutch fingers at every click (FE, real outline, ring free): tension 8.5 MPa = 0.43 % strain; compression -13.7 MPa (0.69 %, root-fillet peak on the compressed side: not the fatigue driver in PLA, reported for the reviewer)  (target tension <= 15.0 and <= 0.8 % strain (fatigue))"
+    },
+    {
+     "id": "T7 PETG loosening at 3.0 N m (hooked faces, no slip)",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "21 N per finger, stop engages at 25 N; peak 6.6 MPa  (target <= 15.0)",
+     "value": 6.6,
+     "limit": 15.0,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "T4",
+     "group": "Clamp force and holding",
+     "status": "PASS",
+     "message": "PETG build (fingers 2.06 wide, PETG friction 0.35 / 0.42 / 0.5): 329 / 339 / 367 N  (target nominal >= 0.98 F_need, worst >= 0.9 F_need)"
+    },
+    {
+     "id": "T5 tube Ø15 twist at the lowest click force 339 N",
+     "group": "Clamp force and holding",
+     "status": "PASS",
+     "message": "3.0 x M0, after 30 % relaxation 2.1 x  (target >= 2.5 x (2 x relaxed))",
+     "value": 3.0,
+     "limit": 2.5,
+     "unit": "x M0",
+     "kind": "min"
+    },
+    {
+     "id": "T5 tube Ø25 twist at the lowest click force 339 N",
+     "group": "Clamp force and holding",
+     "status": "PASS",
+     "message": "5.0 x M0, after 30 % relaxation 3.5 x  (target >= 2.5 x (2 x relaxed))",
+     "value": 5.0,
+     "limit": 2.5,
+     "unit": "x M0",
+     "kind": "min"
+    },
+    {
+     "id": "T5 tube Ø50 twist at the lowest click force 339 N",
+     "group": "Clamp force and holding",
+     "status": "PASS",
+     "message": "9.9 x M0, after 30 % relaxation 7.0 x  (target >= 2.5 x (2 x relaxed))",
+     "value": 9.9,
+     "limit": 2.5,
+     "unit": "x M0",
+     "kind": "min"
+    },
+    {
+     "id": "T5 axial slip on a vertical tube",
+     "group": "Clamp force and holding",
+     "status": "PASS",
+     "message": "20 x (3 g x 0.5 kg)  (target >= 2.5)",
+     "value": 20.0,
+     "limit": 2.5,
+     "unit": "x",
+     "kind": "min"
+    },
+    {
+     "id": "T5 rocking about the screw-normal axis",
+     "group": "Clamp force and holding",
+     "status": "PASS",
+     "message": "4.9 x M0 (relaxed 3.4)  (target >= 2.5 (2 relaxed))"
+    },
+    {
+     "id": "T5 rocking about the screw axis",
+     "group": "Clamp force and holding",
+     "status": "PASS",
+     "message": "4.6 x M0 (relaxed 3.2)  (target >= 2.5 (2 relaxed))"
+    },
+    {
+     "id": "T5 flat edge, twist about the screw",
+     "group": "Clamp force and holding",
+     "status": "PASS",
+     "message": "5.6 x M0  (target >= 2.5)"
+    },
+    {
+     "id": "T8 self-locking",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "tan(lead) 0.079 < mu' 0.152 at mu 0.15  (target yes)"
+    },
+    {
+     "id": "T8 strip at F_abuse 1603 N (clutch bypassed)",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "4.28 MPa on 374 mm2 (270 deg engaged, 70 % tooth, flat -23 %, 60 % load sharing) -> 4.7 x interlayer shear  (target >= 3 (proof test on the coupon))",
+     "value": 4.7,
+     "limit": 3.0,
+     "unit": "x",
+     "kind": "min"
+    },
+    {
+     "id": "T8 buckling (K = 2, L 59)",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "4776 N = 3.0 x F_abuse  (target >= 2)",
+     "value": 3.0,
+     "limit": 2.0,
+     "unit": "x",
+     "kind": "min"
+    },
+    {
+     "id": "T6 neck compression at the highest click force 372 N",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "3.91 MPa (Ø11.0)  (target <= 5)",
+     "value": 3.91,
+     "limit": 5.0,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "T7 screw torsion at 3.0 N m (loosening is not limited)",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "5.6 MPa  (target <= 6.7)",
+     "value": 5.6,
+     "limit": 6.7,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "T7 screw torsion at 5.0 N m (loosening is not limited)",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "9.4 MPa  (target <= 20.0)",
+     "value": 9.4,
+     "limit": 20.0,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "T7",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "neck shoulder, dome re-seat friction at highest click force 372 N: net tension 5.0 MPa (Kt 1.6 with r 1.0 fillets)  (target <= 16.7)",
+     "value": 5.0,
+     "limit": 16.7,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "T7 #2",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "neck shoulder, dome re-seat friction at F_hard (clutch bypassed) 962 N: net tension 12.8 MPa (Kt 1.6 with r 1.0 fillets)  (target <= 25.0)",
+     "value": 12.8,
+     "limit": 25.0,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "T6",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "dome/seat mean pressure at 372 N on the Hertz contact (r 4.4, 0.15 clearance): 6.1 MPa (peak 1.5 x until it beds in: part of the 30 % relaxation)  (target <= 8 (beds in))",
+     "value": 6.1,
+     "limit": 8.0,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "T10 GoPro joint friction with the knob at 0.5 N m",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "4.5 x M0  (target >= 2.5)"
+    },
+    {
+     "id": "T6 GoPro blade compression from the M5 preload",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "3.3 MPa  (target <= 5)",
+     "value": 3.3,
+     "limit": 5.0,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "T7 #3",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "GoPro blades, 3 x M0 across the blades, acting alone (no friction lock): 19 MPa at the root; clamped stack 3.7  (target < 33 (PETG for drops))"
+    },
+    {
+     "id": "T10 cold-shoe lips, mic/light 200 g at 80 mm",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "1.8 MPa sustained  (target <= 5)",
+     "value": 1.8,
+     "limit": 5.0,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "T6 PLA body sustained at F_need 341 N",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "4.96 MPa (flat at (-35.3, 10.7))  (target <= 5.0)",
+     "value": 4.96,
+     "limit": 5.0,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "T6 PLA body at the click force over thread friction 0.2-0.4",
+     "group": "Stresses, creep and abuse",
+     "status": "NEAR",
+     "message": "5.40 / 4.93 / 4.95 MPa  (target <= 5.0 nominal, <= 5.5 worst)",
+     "value": 5.4,
+     "limit": 5.0,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "T7 PLA clutch bypassed, F_hard 962 N",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "14.0 MPa  (target <= 16.7)",
+     "value": 14.0,
+     "limit": 16.7,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "T7 PLA clutch bypassed, F_abuse 1603 N",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "23.3 MPa  (target < 33.3)"
+    },
+    {
+     "id": "T6 PETG body sustained at F_need 341 N",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "3.94 MPa (flat at (-34.1, 7.2))  (target <= 4.0)",
+     "value": 3.94,
+     "limit": 4.0,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "T6 PETG body at the click force over thread friction 0.35-0.5",
+     "group": "Stresses, creep and abuse",
+     "status": "NEAR",
+     "message": "3.80 / 3.91 / 4.23 MPa  (target <= 4.0 nominal, <= 4.4 worst)",
+     "value": 4.23,
+     "limit": 4.0,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "T7 PETG clutch bypassed, F_hard 962 N",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "11.1 MPa  (target <= 15.0)",
+     "value": 11.1,
+     "limit": 15.0,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "T7 PETG clutch bypassed, F_abuse 1603 N",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "18.5 MPa  (target < 30.0)"
+    }
+   ],
+   "summary": {
+    "checks": 105,
+    "pass": 103,
+    "near": 2,
+    "fail": 0
+   },
+   "source": "review_pack/round3/checks_site.json"
+  },
+  {
+   "round": 4,
+   "label": "Round 4",
+   "date": "2026-11-30",
+   "note": "six-lobe wheel handle, cap recess 2 mm, test plan for the click",
+   "verdicts": {
+    "functionality": "PASS",
+    "durability": "PASS",
+    "ergonomics": "PASS",
+    "aesthetics": "PASS"
+   },
+   "checks": [
+    {
+     "id": "KIT kit_lib standard drift vs the clamp snapshot",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "none  (target none)"
+    },
+    {
+     "id": "T1 PLA body",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 249.8 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PLA screw",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 21.0 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PLA handle",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 41.2 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PLA core",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 23.6 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PLA cap",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 5.6 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PLA puck",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 7.4 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PLA retainer",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 1.3 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PLA pad_cup",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 4.2 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PLA jaw_insert",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 3.4 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PLA flat_filler",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 3.9 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PLA shoe_tilt",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 4.7 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PLA shoe_pan",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 4.4 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PLA knuckle",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 11.5 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PETG body",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 332.0 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PETG screw",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 21.8 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PETG handle",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 41.3 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PETG core",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 23.6 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PETG cap",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 5.6 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PETG puck",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 7.4 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PETG retainer",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 1.3 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PETG pad_cup",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 4.2 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PETG jaw_insert",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 4.0 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PETG flat_filler",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 4.4 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PETG shoe_tilt",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 4.7 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PETG shoe_pan",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 4.4 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 PETG knuckle",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, watertight True, z0 0.000, 11.5 cm3  (target one body on z=0)"
+    },
+    {
+     "id": "T1 coupon nut c_int 0.15",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1  (target 1)"
+    },
+    {
+     "id": "T1 coupon nut c_int 0.25",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1  (target 1)"
+    },
+    {
+     "id": "T1 coupon nut c_int 0.35",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1  (target 1)"
+    },
+    {
+     "id": "T1 coupon_screw",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, z0 0.000  (target 1)"
+    },
+    {
+     "id": "T1 coupon_jaw",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, z0 0.000  (target 1)"
+    },
+    {
+     "id": "T1 coupon_prongs",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1, z0 0.000  (target 1)"
+    },
+    {
+     "id": "T1 body with c_int 0.15",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1  (target 1)"
+    },
+    {
+     "id": "T1 body with c_int 0.25",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1  (target 1)"
+    },
+    {
+     "id": "T1 body with c_int 0.35",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "bodies 1  (target 1)"
+    },
+    {
+     "id": "FIT pad at s =  0.0",
+     "group": "Fits, thread and swivel pad",
+     "status": "PASS",
+     "message": "screw/body 0.00 mm3, pad/body 0.00, pad/insert 0.00, screw/pad 0.00, handle parts/body 0.00, handle/core/screw 0.09  (target 0 (< 0.5 mm3 tessellation))",
+     "value": 0.0,
+     "limit": 0.0,
+     "unit": "mm3",
+     "kind": "max"
+    },
+    {
+     "id": "FIT pad at s = 12.0",
+     "group": "Fits, thread and swivel pad",
+     "status": "PASS",
+     "message": "screw/body 0.00 mm3, pad/body 0.00, pad/insert 0.00, screw/pad 0.00, handle parts/body 0.00, handle/core/screw 0.09  (target 0 (< 0.5 mm3 tessellation))",
+     "value": 0.0,
+     "limit": 0.0,
+     "unit": "mm3",
+     "kind": "max"
+    },
+    {
+     "id": "FIT pad at s = 24.0",
+     "group": "Fits, thread and swivel pad",
+     "status": "PASS",
+     "message": "screw/body 0.00 mm3, pad/body 0.00, pad/insert 0.00, screw/pad 0.00, handle parts/body 0.00, handle/core/screw 0.09  (target 0 (< 0.5 mm3 tessellation))",
+     "value": 0.0,
+     "limit": 0.0,
+     "unit": "mm3",
+     "kind": "max"
+    },
+    {
+     "id": "FIT pad at s = 36.0",
+     "group": "Fits, thread and swivel pad",
+     "status": "PASS",
+     "message": "screw/body 0.00 mm3, pad/body 0.00, pad/insert 0.00, screw/pad 0.00, handle parts/body 0.00, handle/core/screw 0.09  (target 0 (< 0.5 mm3 tessellation))",
+     "value": 0.0,
+     "limit": 0.0,
+     "unit": "mm3",
+     "kind": "max"
+    },
+    {
+     "id": "FIT pad at s = 48.0",
+     "group": "Fits, thread and swivel pad",
+     "status": "PASS",
+     "message": "screw/body 0.00 mm3, pad/body 0.00, pad/insert 0.00, screw/pad 0.00, handle parts/body 0.00, handle/core/screw 0.09  (target 0 (< 0.5 mm3 tessellation))",
+     "value": 0.0,
+     "limit": 0.0,
+     "unit": "mm3",
+     "kind": "max"
+    },
+    {
+     "id": "FIT thread phase sanity",
+     "group": "Fits, thread and swivel pad",
+     "status": "PASS",
+     "message": "screw turned 90 deg off-phase overlaps the body by 213 mm3  (target > 50 (in phase it is 0))"
+    },
+    {
+     "id": "FIT screw head r 7.0 vs internal minor r 7.45",
+     "group": "Fits, thread and swivel pad",
+     "status": "PASS",
+     "message": "clearance 0.45  (target >= 0.3)"
+    },
+    {
+     "id": "T9 swivel tilted +-8.0 deg about both axes",
+     "group": "Fits, thread and swivel pad",
+     "status": "PASS",
+     "message": "screw vs retainer + puck overlap 0.00 mm3 (axial play 1.15 under / 1.45 over the retainer)  (target 0)",
+     "value": 0.0,
+     "limit": 0.0,
+     "unit": "mm3",
+     "kind": "max"
+    },
+    {
+     "id": "T9 retained when loose",
+     "group": "Fits, thread and swivel pad",
+     "status": "PASS",
+     "message": "retainer hole Ø12.6 < head Ø14.0: overlap 0.70 per side  (target >= 0.6)"
+    },
+    {
+     "id": "T2",
+     "group": "Grip range",
+     "status": "PASS",
+     "message": "pad travel 0 .. 48.0 mm above the land (12.0 turns)  (target >= 47)",
+     "value": 48.0,
+     "limit": 47.0,
+     "unit": "mm",
+     "kind": "min"
+    },
+    {
+     "id": "T8",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "thread engagement open 34.0 / closed 34.0 mm of 34.0  (target = full)"
+    },
+    {
+     "id": "T13",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "handle underside over the highest body point within its r 45 sweep, jaw closed: 15.5 mm  (target >= 15 (gloves))",
+     "value": 15.5,
+     "limit": 15.0,
+     "unit": "mm",
+     "kind": "min"
+    },
+    {
+     "id": "T2 Ø15 tube",
+     "group": "Grip range",
+     "status": "PASS",
+     "message": "contact 4.3 mm up the 16.0 flank, pad at s 8.2, tube/PLA 0.00 mm3, tube/pad PLA 0.00  (target on the flank, 0 overlap)"
+    },
+    {
+     "id": "T2 Ø20 tube",
+     "group": "Grip range",
+     "status": "PASS",
+     "message": "contact 5.8 mm up the 16.0 flank, pad at s 13.5, tube/PLA 0.00 mm3, tube/pad PLA 0.00  (target on the flank, 0 overlap)"
+    },
+    {
+     "id": "T2 Ø25 tube",
+     "group": "Grip range",
+     "status": "PASS",
+     "message": "contact 7.2 mm up the 16.0 flank, pad at s 18.9, tube/PLA 0.00 mm3, tube/pad PLA 0.00  (target on the flank, 0 overlap)"
+    },
+    {
+     "id": "T2 Ø32 tube",
+     "group": "Grip range",
+     "status": "PASS",
+     "message": "contact 9.2 mm up the 16.0 flank, pad at s 26.5, tube/PLA 0.00 mm3, tube/pad PLA 0.00  (target on the flank, 0 overlap)"
+    },
+    {
+     "id": "T2 Ø40 tube",
+     "group": "Grip range",
+     "status": "PASS",
+     "message": "contact 11.5 mm up the 16.0 flank, pad at s 35.1, tube/PLA 0.00 mm3, tube/pad PLA 0.00  (target on the flank, 0 overlap)"
+    },
+    {
+     "id": "T2 Ø50 tube",
+     "group": "Grip range",
+     "status": "PASS",
+     "message": "contact 14.4 mm up the 16.0 flank, pad at s 45.9, tube/PLA 0.00 mm3, tube/pad PLA 0.00  (target on the flank, 0 overlap)"
+    },
+    {
+     "id": "T3 flat edge reaches x -29.0; pad edge at x -18.6",
+     "group": "Grip range",
+     "status": "PASS",
+     "message": "margin 10.4 mm  (target >= 3)",
+     "value": 10.4,
+     "limit": 3.0,
+     "unit": "mm",
+     "kind": "min"
+    },
+    {
+     "id": "T3 Ø50 tube to spine face",
+     "group": "Grip range",
+     "status": "PASS",
+     "message": "11.0 mm  (target >= 3)",
+     "value": 11.0,
+     "limit": 3.0,
+     "unit": "mm",
+     "kind": "min"
+    },
+    {
+     "id": "T2 flat filler",
+     "group": "Grip range",
+     "status": "PASS",
+     "message": "overlap with the insert 0.00 mm3; lips pinch the body faces by 0.2 mm (9.2 mm3 vs ~12 expected): it stays in with the jaw facing down  (target 0 / intended pinch only)"
+    },
+    {
+     "id": "T5 flat stock with the filler",
+     "group": "Clamp force and holding",
+     "status": "PASS",
+     "message": "contact runs under the screw (x 0) whenever the edge is past the tick at x -19.1 (pad fully on): no cocking, no bending of thin sheet  (target filler for all flat stock (guide))"
+    },
+    {
+     "id": "T10 kit knob on the 3-prong",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "overlap with the body 0.00 mm3, radial gap to the spine 3.7 mm  (target 0 and >= 3)",
+     "value": 0.0,
+     "limit": 0.0,
+     "unit": "mm3",
+     "kind": "max"
+    },
+    {
+     "id": "T10 knuckle",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "an accessory's knob on its 2-prong vs the knuckle's own knob and block, both orientations: overlap 0.00 mm3, moved 3 mm closer 0.00 mm3 (stem +5.0)  (target 0 and 0 (>= 3 mm gap))",
+     "value": 0.0,
+     "limit": 0.0,
+     "unit": "mm3",
+     "kind": "max"
+    },
+    {
+     "id": "T10 shoe_tilt on the 3-prong",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "free over 195 deg (-75 .. 115)  (target >= 120 deg)",
+     "value": 195.0,
+     "limit": 120.0,
+     "unit": "deg",
+     "kind": "min"
+    },
+    {
+     "id": "T10 shoe_pan on the 3-prong",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "free over 170 deg (-75 .. 90); its slide axis comes within 0 deg of the table edge normal (straight across / out)  (target >= 120 deg free, within 10 deg)"
+    },
+    {
+     "id": "T10 knuckle on the 3-prong",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "free over 180 deg (-70 .. 105)  (target >= 120 deg)",
+     "value": 180.0,
+     "limit": 120.0,
+     "unit": "deg",
+     "kind": "min"
+    },
+    {
+     "id": "T10",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "GoPro M5 x 20 reaches 4.20 mm into the nut  (target >= 4)",
+     "value": 4.2,
+     "limit": 4.0,
+     "unit": "mm",
+     "kind": "min"
+    },
+    {
+     "id": "FIT TPU strip",
+     "group": "Fits, thread and swivel pad",
+     "status": "PASS",
+     "message": "back length between the mouth folds 32.91 = PLA floor path 32.91 (the r 4 apex is wrapped by the 0.8 web; 75 deg front groove)  (target equal +-0.2)"
+    },
+    {
+     "id": "FIT TPU strip #2",
+     "group": "Fits, thread and swivel pad",
+     "status": "PASS",
+     "message": "ridge 28.8 long, pocket mouth 27.4: 0.70 mm per end to flex in and the same lip over the ridge to hold it (pocket ends are 45 deg \">\" faces: the top lip prints like the top of a diamond hole)  (target 0.5-0.8)"
+    },
+    {
+     "id": "FIT pocket end lips",
+     "group": "Fits, thread and swivel pad",
+     "status": "PASS",
+     "message": "the TPU zone is 91 % PLA at the bottom end wall and 0 % at mid-thickness (the pocket)  (target >= 90 % / <= 5 %)"
+    },
+    {
+     "id": "FIT",
+     "group": "Fits, thread and swivel pad",
+     "status": "PASS",
+     "message": "PLA within 0.3 mm under the TPU grip face (lands + flanks, all z): 0.00 mm3 (rims 0.4 mm down: the tube bears on TPU only)  (target 0)",
+     "value": 0.0,
+     "limit": 0.0,
+     "unit": "mm3",
+     "kind": "max"
+    },
+    {
+     "id": "T13 nothing fixed to the screw is grippable",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "cap r 24.8 sits 2.0 mm under the handle top inside the fingers (r 25.1); core flange r 30.0 vs hub bottom edge r 37.9  (target recessed >= 1 mm, >= 1 mm inside)"
+    },
+    {
+     "id": "T13 handle edges where the hand pushes",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "2 mm bed chamfer + r 2.5 top on the bar; body edges 0.8 (kit family rule, T13 restated)  (target >= 2 on the handle)"
+    },
+    {
+     "id": "T7 screw hex below the M5 nut slot",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "6.0 mm of full hex carries the drive (slot moved up from round 2); loosening proof at 3 N m on the coupon stub  (target >= 6)"
+    },
+    {
+     "id": "T4 clamp force at the click (PLA, mu 0.2 / 0.3 / 0.4)",
+     "group": "Clamp force and holding",
+     "status": "PASS",
+     "message": "375 / 342 / 343 N vs F_need 341 N (3 x M0 on Ø15)  (target nominal >= 0.98 F_need, worst >= 0.9 F_need)"
+    },
+    {
+     "id": "T13 #2",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "PLA clutch fingers at every click (FE, real outline, ring free): tension 13.6 MPa = 0.39 % strain; compression -20.2 MPa (0.58 %, root-fillet peak on the compressed side: not the fatigue driver in PLA, reported for the reviewer)  (target tension <= 16.7 and <= 0.5 % strain (fatigue))"
+    },
+    {
+     "id": "T7 PLA loosening at 3.0 N m (hooked faces, no slip)",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "21 N per finger, stop engages at 36 N; peak 9.3 MPa  (target <= 16.7)",
+     "value": 9.3,
+     "limit": 16.7,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "T13 #3",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "PETG clutch fingers at every click (FE, real outline, ring free): tension 8.9 MPa = 0.44 % strain; compression -14.2 MPa (0.71 %, root-fillet peak on the compressed side: not the fatigue driver in PLA, reported for the reviewer)  (target tension <= 15.0 and <= 0.8 % strain (fatigue))"
+    },
+    {
+     "id": "T7 PETG loosening at 3.0 N m (hooked faces, no slip)",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "21 N per finger, stop engages at 30 N; peak 6.7 MPa  (target <= 15.0)",
+     "value": 6.7,
+     "limit": 15.0,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "T4",
+     "group": "Clamp force and holding",
+     "status": "PASS",
+     "message": "PETG build (fingers 2.03 wide, PETG friction 0.35 / 0.42 / 0.5): 333 / 342 / 369 N  (target nominal >= 0.98 F_need, worst >= 0.9 F_need)"
+    },
+    {
+     "id": "T5 tube Ø15 twist at the lowest click force 342 N",
+     "group": "Clamp force and holding",
+     "status": "PASS",
+     "message": "3.0 x M0, after 30 % relaxation 2.1 x  (target >= 2.5 x (2 x relaxed))",
+     "value": 3.0,
+     "limit": 2.5,
+     "unit": "x M0",
+     "kind": "min"
+    },
+    {
+     "id": "T5 tube Ø25 twist at the lowest click force 342 N",
+     "group": "Clamp force and holding",
+     "status": "PASS",
+     "message": "5.0 x M0, after 30 % relaxation 3.5 x  (target >= 2.5 x (2 x relaxed))",
+     "value": 5.0,
+     "limit": 2.5,
+     "unit": "x M0",
+     "kind": "min"
+    },
+    {
+     "id": "T5 tube Ø50 twist at the lowest click force 342 N",
+     "group": "Clamp force and holding",
+     "status": "PASS",
+     "message": "10.0 x M0, after 30 % relaxation 7.0 x  (target >= 2.5 x (2 x relaxed))",
+     "value": 10.0,
+     "limit": 2.5,
+     "unit": "x M0",
+     "kind": "min"
+    },
+    {
+     "id": "T5 axial slip on a vertical tube",
+     "group": "Clamp force and holding",
+     "status": "PASS",
+     "message": "20 x (3 g x 0.5 kg)  (target >= 2.5)",
+     "value": 20.0,
+     "limit": 2.5,
+     "unit": "x",
+     "kind": "min"
+    },
+    {
+     "id": "T5 rocking about the screw-normal axis",
+     "group": "Clamp force and holding",
+     "status": "PASS",
+     "message": "5.0 x M0 (relaxed 3.5)  (target >= 2.5 (2 relaxed))"
+    },
+    {
+     "id": "T5 rocking about the screw axis",
+     "group": "Clamp force and holding",
+     "status": "PASS",
+     "message": "4.6 x M0 (relaxed 3.2)  (target >= 2.5 (2 relaxed))"
+    },
+    {
+     "id": "T5 flat edge, twist about the screw",
+     "group": "Clamp force and holding",
+     "status": "PASS",
+     "message": "5.6 x M0  (target >= 2.5)"
+    },
+    {
+     "id": "T8 self-locking",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "tan(lead) 0.079 < mu' 0.152 at mu 0.15  (target yes)"
+    },
+    {
+     "id": "T8 strip at F_abuse 1603 N (clutch bypassed)",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "4.28 MPa on 374 mm2 (270 deg engaged, 70 % tooth, flat -23 %, 60 % load sharing) -> 4.7 x interlayer shear  (target >= 3 (proof test on the coupon))",
+     "value": 4.7,
+     "limit": 3.0,
+     "unit": "x",
+     "kind": "min"
+    },
+    {
+     "id": "T8 buckling (K = 2, L 59)",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "4776 N = 3.0 x F_abuse  (target >= 2)",
+     "value": 3.0,
+     "limit": 2.0,
+     "unit": "x",
+     "kind": "min"
+    },
+    {
+     "id": "T6 neck compression at the highest click force 375 N",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "3.95 MPa (Ø11.0)  (target <= 5)",
+     "value": 3.95,
+     "limit": 5.0,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "T7 screw torsion at 3.0 N m (loosening is not limited)",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "5.6 MPa  (target <= 6.7)",
+     "value": 5.6,
+     "limit": 6.7,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "T7 screw torsion at 5.0 N m (loosening is not limited)",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "9.4 MPa  (target <= 20.0)",
+     "value": 9.4,
+     "limit": 20.0,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "T7",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "neck shoulder, dome re-seat friction at highest click force 375 N: net tension 5.0 MPa (Kt 1.6 with r 1.0 fillets)  (target <= 16.7)",
+     "value": 5.0,
+     "limit": 16.7,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "T7 #2",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "neck shoulder, dome re-seat friction at F_hard (clutch bypassed) 962 N: net tension 12.8 MPa (Kt 1.6 with r 1.0 fillets)  (target <= 25.0)",
+     "value": 12.8,
+     "limit": 25.0,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "T6",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "dome/seat mean pressure at 375 N on the Hertz contact (r 4.4, 0.15 clearance): 6.2 MPa (peak 1.5 x until it beds in: part of the 30 % relaxation)  (target <= 8 (beds in))",
+     "value": 6.2,
+     "limit": 8.0,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "T10 GoPro joint friction with the knob at 0.5 N m",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "4.5 x M0  (target >= 2.5)"
+    },
+    {
+     "id": "T6 GoPro blade compression from the M5 preload",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "3.3 MPa  (target <= 5)",
+     "value": 3.3,
+     "limit": 5.0,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "T7 #3",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "GoPro blades, 3 x M0 across the blades, acting alone (no friction lock): 19 MPa at the root; clamped stack 3.7  (target < 33 (PETG for drops))"
+    },
+    {
+     "id": "T10 cold-shoe lips, mic/light 200 g at 80 mm",
+     "group": "Parts and printability",
+     "status": "PASS",
+     "message": "1.8 MPa sustained  (target <= 5)",
+     "value": 1.8,
+     "limit": 5.0,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "T6 PLA body sustained at F_need 341 N",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "4.96 MPa (flat at (-35.3, 10.7))  (target <= 5.0)",
+     "value": 4.96,
+     "limit": 5.0,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "T6 PLA body at the click force over thread friction 0.2-0.4",
+     "group": "Stresses, creep and abuse",
+     "status": "NEAR",
+     "message": "5.45 / 4.97 / 4.99 MPa  (target <= 5.0 nominal, <= 5.5 worst)",
+     "value": 5.45,
+     "limit": 5.0,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "T7 PLA clutch bypassed, F_hard 962 N",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "14.0 MPa  (target <= 16.7)",
+     "value": 14.0,
+     "limit": 16.7,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "T7 PLA clutch bypassed, F_abuse 1603 N",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "23.3 MPa  (target < 33.3)"
+    },
+    {
+     "id": "T6 PETG body sustained at F_need 341 N",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "3.94 MPa (flat at (-34.1, 7.2))  (target <= 4.0)",
+     "value": 3.94,
+     "limit": 4.0,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "T6 PETG body at the click force over thread friction 0.35-0.5",
+     "group": "Stresses, creep and abuse",
+     "status": "NEAR",
+     "message": "3.84 / 3.95 / 4.26 MPa  (target <= 4.0 nominal, <= 4.4 worst)",
+     "value": 4.26,
+     "limit": 4.0,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "T7 PETG clutch bypassed, F_hard 962 N",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "11.1 MPa  (target <= 15.0)",
+     "value": 11.1,
+     "limit": 15.0,
+     "unit": "MPa",
+     "kind": "max"
+    },
+    {
+     "id": "T7 PETG clutch bypassed, F_abuse 1603 N",
+     "group": "Stresses, creep and abuse",
+     "status": "PASS",
+     "message": "18.5 MPa  (target < 30.0)"
+    }
+   ],
+   "summary": {
+    "checks": 105,
+    "pass": 103,
+    "near": 2,
+    "fail": 0
+   },
+   "source": "review_pack/round4/checks_site.json"
+  }
+ ],
+ "findings": [
+  {
+   "reviewer": "other",
+   "severity": "blocker",
+   "summary": "Swivel had zero axial play",
+   "fix": "axial play is now a parameter, `AX_LO` 1.15 under / `AX_HI` 1.45 over the retainer (head edge rises 0.97, thread start drops 1.25 at 8 deg, + margin); retainer 2.4 thick; puck 9.65 tall. verify T9 tilts the screw +-8 deg about both axes about the dome centre: 0 mm3 against retainer and puck.",
+   "status": "fixed",
+   "code": "B1",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-O1"
+  },
+  {
+   "reviewer": "other",
+   "severity": "blocker",
+   "summary": "Knob hit the spine",
+   "fix": "`PR_OFF` 9 -> 13. verify places the live kit `make_knob()` on the head: 0 mm3, 3.7 mm gap.",
+   "status": "fixed",
+   "code": "B2",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-O2"
+  },
+  {
+   "reviewer": "other",
+   "severity": "major",
+   "summary": "T-handle swept over the spine shoulder",
+   "fix": "the arm top is flat at the spine height now, and the handle underside sits `T_GAP` 15.5 mm above the highest body point under its r 42 sweep with the jaw closed (verify T13).",
+   "status": "fixed",
+   "code": "M1",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-O3"
+  },
+  {
+   "reviewer": "other",
+   "severity": "major",
+   "summary": "Pan module couldn't face straight across/out",
+   "fix": "with `PR_OFF` 13, shoe_pan is free from -75 to 90 deg and its slide axis reaches the table-edge normal (0 deg away); shoe_tilt -75..115, knuckle -70..105.",
+   "status": "fixed",
+   "code": "M2",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-O4"
+  },
+  {
+   "reviewer": "other",
+   "severity": "major",
+   "summary": "No tilt with the screw vertical",
+   "fix": "new **knuckle** (3-prong + 2-prong at 90 deg on one block, both lying in the print plane; one more M5 x 20 + nut + knob, owned).",
+   "status": "fixed",
+   "code": "M3",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-O5"
+  },
+  {
+   "reviewer": "other",
+   "severity": "major",
+   "summary": "Jaw insert fit only on the 10 h body, tight insertion",
+   "fix": "**jaw coupon** (full-thickness slice of the lower jaw) on the fit-test plate. The strip layout now comes from the real PLA floor path (32.9 mm between the mouth folds, the r 4 apex wrapped by the 0.8 mm web, 75 deg apex groove). Both pocket ends are now a '>' of two 45 deg faces, longest 0.8 mm below the surface: the lip over the strip's ridge holds it (0.7 mm), the strip flexes 0.7 mm per end to go in, the top lip prints like the top of a diamond hole. (A '<' end, tried first this round, left the top lip starting as a knife edge in mid-air: toolpath_review flagged it at z 29.64.) Fold-strip vs pocket checks in verify.",
+   "status": "fixed",
+   "code": "M4",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-O6"
+  },
+  {
+   "reviewer": "other",
+   "severity": "unrated",
+   "summary": "Own bug found while fixing M4: in round 1 the 2D outline removed the TPU zone through the whole thickness, so the pocket's end lips",
+   "fix": "**Own bug found while fixing M4:** in round 1 the 2D outline removed the TPU zone through the whole thickness, so the pocket's end lips (the strip's retention) did not exist. The solid is now extruded from `solid_outline()` and the pocket cut in 3D; verify checks the lips exist.",
+   "status": "fixed",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-O7"
+  },
+  {
+   "reviewer": "other",
+   "severity": "unrated",
+   "summary": "Minor thin flat stock / partial insertion",
+   "fix": "new TPU **flat filler** that drops into the V (lips over both body faces): flat from x -22 to 22, so a board is carried under the screw (see durability M1).",
+   "status": "fixed",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-O8"
+  },
+  {
+   "reviewer": "other",
+   "severity": "unrated",
+   "summary": "Minor tip floor dropped at x 21-22",
+   "fix": "the land floor is now flat to the tip; a pry notch at the tip end.",
+   "status": "fixed",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-O9"
+  },
+  {
+   "reviewer": "other",
+   "severity": "unrated",
+   "summary": "Minor swap wording, thread-coupon-first, prong test",
+   "fix": "the fit-test plate has a prong coupon (the spine's real flange with the 3-prong) for the modules, the knuckle and the kit's 2-prong plates. Swap = undo the knob fully (README).",
+   "status": "fixed",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-O10"
+  },
+  {
+   "reviewer": "other",
+   "severity": "major",
+   "summary": "Flat edge not pushed in",
+   "fix": "the flat filler (above) puts contact under the screw for any edge past the tick at x -19.1 (pad fully on); an engraved tick on the body's top face marks it. verify states the cocking cases without the filler (20 mm board to x -10: 26 deg vs 22 deg friction angle -> cocks) so the guide says \"flat stock: filler\".",
+   "status": "fixed",
+   "code": "M1",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-O11"
+  },
+  {
+   "reviewer": "other",
+   "severity": "major",
+   "summary": "Screw neck",
+   "fix": "Ø10 -> Ø11, r 1 fillets at both shoulders, retainer hole 12.6 (0.7 mm overlap still retains). Re-seat friction at the highest click force: 5.1 MPa net tension (limit 16.7); clutch bypassed at F_hard: within 1/2 strength. Tilt-stop case: only on faces tapered > 8 deg (filler squares flat stock, tubes self-centre).",
+   "status": "fixed",
+   "code": "M2",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-O12"
+  },
+  {
+   "reviewer": "other",
+   "severity": "major",
+   "summary": "Torque window",
+   "fix": "**torque-limiting handle** (below). T6 is now judged over the friction band at the click and is NEAR, as you asked; 7-day creep test at the click torque added to the test plan.",
+   "status": "fixed",
+   "code": "M3",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-O13"
+  },
+  {
+   "reviewer": "other",
+   "severity": "unrated",
+   "summary": "Minor dome pressure",
+   "fix": "Hertz contact used (r 4.4): 6-7 MPa mean at the click, beds in (part of the 30 % relaxation).",
+   "status": "fixed",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-O14"
+  },
+  {
+   "reviewer": "other",
+   "severity": "unrated",
+   "summary": "Minor thread strip",
+   "fix": "flat (-23 %) and 60 % load sharing included: 4.7 x at F_abuse; proof test on the coupon.",
+   "status": "fixed",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-O15"
+  },
+  {
+   "reviewer": "other",
+   "severity": "unrated",
+   "summary": "Minor tube damage, heat, grease",
+   "fix": "in the guide; test on a scrap thin-wall tube.",
+   "status": "fixed",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-O16"
+  },
+  {
+   "reviewer": "other",
+   "severity": "unrated",
+   "summary": "Minor GoPro blades",
+   "fix": "root bending checked (24 MPa if the blades act alone at 3 x M0, < 33; 3 MPa clamped).",
+   "status": "fixed",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-O17"
+  },
+  {
+   "reviewer": "other",
+   "severity": "unrated",
+   "summary": "Minor PETG thread friction",
+   "fix": "PETG build has its own finger width (4.4) for PETG friction 0.35-0.5.",
+   "status": "fixed",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-O18"
+  },
+  {
+   "reviewer": "other",
+   "severity": "blocker",
+   "summary": "No torque window",
+   "fix": "the T-handle is now a **clicking torque limiter**: 3 PLA flexure fingers with noses on a 9-tooth star (15 deg ramps for tightening, 5 deg hooked faces for loosening: loosening never slips). The ramp rubs PLA on PLA like the thread, so the clamp force at the click varies only 1.18 x over thread friction 0.2-0.4 (a fixed torque would vary 1.8 x). Strain at the click 1.15 % (PLA flexure rule 1.5 %).",
+   "status": "fixed",
+   "code": "B1",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-O19"
+  },
+  {
+   "reviewer": "other",
+   "severity": "major",
+   "summary": "T-bar over the shoulder",
+   "fix": "see functionality M1.",
+   "status": "fixed",
+   "code": "M2",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-O20"
+  },
+  {
+   "reviewer": "other",
+   "severity": "major",
+   "summary": "Knob",
+   "fix": "see functionality B2.",
+   "status": "fixed",
+   "code": "M3",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-O21"
+  },
+  {
+   "reviewer": "other",
+   "severity": "major",
+   "summary": "Sharp edges",
+   "fix": "handle bar 2 mm bed chamfer + r 2.5 top (prints flat now, symmetric section); body edges 0.8 (family rule).",
+   "status": "fixed",
+   "code": "M4",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-O22"
+  },
+  {
+   "reviewer": "other",
+   "severity": "unrated",
+   "summary": "Minor strip insertion",
+   "fix": "pry notch at the tip end, lead-in by the 45 deg mouth; guide steps.",
+   "status": "fixed",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-O23"
+  },
+  {
+   "reviewer": "other",
+   "severity": "unrated",
+   "summary": "Minor labels",
+   "fix": "not engraved (no flat face >= 6 mm on the modules); the modules differ in shape (receiver up vs standing) and the guide names them. Disagreement noted.",
+   "status": "fixed",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-O24"
+  },
+  {
+   "reviewer": "other",
+   "severity": "unrated",
+   "summary": "Minor one-handed fitting, weight",
+   "fix": "unchanged; weight now ~300 g (see Weight).",
+   "status": "fixed",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-O25"
+  },
+  {
+   "reviewer": "other",
+   "severity": "major",
+   "summary": "T-bar section lopsided",
+   "fix": "the handle is a separate flat print now: 2 mm chamfer + r 2.5, symmetric.",
+   "status": "fixed",
+   "code": "M1",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-O26"
+  },
+  {
+   "reviewer": "other",
+   "severity": "major",
+   "summary": "Modules orange + wafer",
+   "fix": "modules are structure grey; the wafer is replaced by a 4 mm hulled neck from the receiver end to the prong stack.",
+   "status": "fixed",
+   "code": "M2",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-O27"
+  },
+  {
+   "reviewer": "other",
+   "severity": "major",
+   "summary": "Insert end stands proud",
+   "fix": "the strip's inner end is bevelled 45 deg.",
+   "status": "fixed",
+   "code": "M3",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-O28"
+  },
+  {
+   "reviewer": "other",
+   "severity": "minor",
+   "summary": "Arm step",
+   "fix": "the arm top is one flat at the spine height (your \"decision\" option; costs ~16 g, adds thread length 24 -> 34 mm).",
+   "status": "fixed",
+   "code": "m1",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-O29"
+  },
+  {
+   "reviewer": "other",
+   "severity": "minor",
+   "summary": "Staggered fronts",
+   "fix": "`UA_TIP` 22 = lower tip.",
+   "status": "fixed",
+   "code": "m2",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-O30"
+  },
+  {
+   "reviewer": "other",
+   "severity": "minor",
+   "summary": "Prongs off-centre",
+   "fix": "`PR_Y` 32 = window centre.",
+   "status": "fixed",
+   "code": "m3",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-O31"
+  },
+  {
+   "reviewer": "other",
+   "severity": "minor",
+   "summary": "Pad busy",
+   "fix": "cup wall up to puck z 7.6 hides and traps the M3 nuts; puck r 0.8 top; retainer 0.4 top round.",
+   "status": "fixed",
+   "code": "m4",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-O32"
+  },
+  {
+   "reviewer": "other",
+   "severity": "minor",
+   "summary": "Chin vs bed chamfer",
+   "fix": "left (kit standard, print need).",
+   "status": "fixed",
+   "code": "m5",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-O33"
+  },
+  {
+   "reviewer": "other",
+   "severity": "unrated",
+   "summary": "BLOCKER clutch fatigue",
+   "fix": "new clutch, judged by `fe_handle.py` (2D FE of the real outline, ring free, held at the bar ends; checked against a plain cantilever: k within 6 %). Six **straight** fingers tangent to the star at their noses (a curved finger also bends under the ramp's tangential friction force: the FE showed 3.4 x the beam stress), 24 teeth 0.75 mm high on a root r 24, 35 deg ramps, fingers 1.69 mm x 16 x 24 long, r 1.5 fillets at every root. At every click: tension 13 MPa (limit 16.7), compression ~20, peak strain 0.38 % (target 0.5 %). PETG build (fingers 2.08): see verify.",
+   "status": "fixed",
+   "round": 2,
+   "fixed_in": "iteration 3",
+   "closed_round": 3,
+   "id": "R2-O34"
+  },
+  {
+   "reviewer": "other",
+   "severity": "unrated",
+   "summary": "MAJOR loosening bent the fingers",
+   "fix": "a rigid stop spoke sits 0.15 mm past each free end. FE at 3 N m loosening: 8 MPa in the fingers (the hooked faces pull the finger along its length; the stop engages only above ~32 N per finger).",
+   "status": "fixed",
+   "round": 2,
+   "fixed_in": "iteration 3",
+   "closed_round": 3,
+   "id": "R2-O35"
+  },
+  {
+   "reviewer": "other",
+   "severity": "unrated",
+   "summary": "Minor nut slot in the drive path",
+   "fix": "the slot moved up the hex (`NUT_SLOT` 5): 6.6 mm of full hex below it carries the drive; a 3 N m loosening proof on the coupon stub is in the test plan.",
+   "status": "fixed",
+   "round": 2,
+   "fixed_in": "iteration 3",
+   "closed_round": 3,
+   "id": "R2-O36"
+  },
+  {
+   "reviewer": "other",
+   "severity": "unrated",
+   "summary": "Click-cycle test added",
+   "fix": "2000 clicks on the coupon stub, click torque at 0 / 500 / 2000 within +-15 %, no whitening.",
+   "status": "fixed",
+   "round": 2,
+   "fixed_in": "iteration 3",
+   "closed_round": 3,
+   "id": "R2-O37"
+  },
+  {
+   "reviewer": "other",
+   "severity": "unrated",
+   "summary": "MAJOR PLA rims flush with the TPU face",
+   "fix": "the PLA now stays `RIM_DROP` 0.4 mm under the grip face everywhere, rims included; the strip's ridge moved to `D_RIDGE` 1.2 (0.8 mm lip over it, 0.7 mm flex to insert). verify: 0 mm3 of PLA within 0.3 mm under the face at any z. Test step: the strip stands proud of the rims on the jaw coupon.",
+   "status": "fixed",
+   "round": 2,
+   "fixed_in": "iteration 3",
+   "closed_round": 3,
+   "id": "R2-O38"
+  },
+  {
+   "reviewer": "other",
+   "severity": "unrated",
+   "summary": "Minor filler falls out jaw-down",
+   "fix": "its lips pinch the body faces by `FIL_GRIP` 0.2 mm (TPU), r 2 lip corners.",
+   "status": "fixed",
+   "round": 2,
+   "fixed_in": "iteration 3",
+   "closed_round": 3,
+   "id": "R2-O39"
+  },
+  {
+   "reviewer": "other",
+   "severity": "unrated",
+   "summary": "MAJOR cap/flange bypass the clutch",
+   "fix": "the cap (r 25) sits 1 mm under the handle top inside the finger ring; the core flange (r 30) is 8.5 mm inside the hub's bottom edge. Nothing fixed to the screw can be gripped.",
+   "status": "fixed",
+   "round": 2,
+   "fixed_in": "iteration 3",
+   "closed_round": 3,
+   "id": "R2-O40"
+  },
+  {
+   "reviewer": "other",
+   "severity": "unrated",
+   "summary": "MAJOR knuckle knob clash",
+   "fix": "the knuckle's 2-prong stem is 5 mm longer (`KN_EXT`); verify places a kit knob on an accessory in both orientations: 0 overlap, still 0 with it moved 3 mm closer.",
+   "status": "fixed",
+   "round": 2,
+   "fixed_in": "iteration 3",
+   "closed_round": 3,
+   "id": "R2-O41"
+  },
+  {
+   "reviewer": "other",
+   "severity": "unrated",
+   "summary": "Minor filler falls out",
+   "fix": "see functionality. minor guide wording: strip step, \"one click is enough\" updated below.",
+   "status": "fixed",
+   "round": 2,
+   "fixed_in": "iteration 3",
+   "closed_round": 3,
+   "id": "R2-O42"
+  },
+  {
+   "reviewer": "other",
+   "severity": "unrated",
+   "summary": "T13 edges restated",
+   "fix": ">= 2 mm where the hand pushes (handle), body edges follow the kit family's 0.8.",
+   "status": "fixed",
+   "round": 2,
+   "fixed_in": "iteration 3",
+   "closed_round": 3,
+   "id": "R2-O43"
+  },
+  {
+   "reviewer": "other",
+   "severity": "minor",
+   "summary": "Handle stack",
+   "fix": "the cap is now recessed in the hub (one orange puck from the side) and the grey flange is tucked under it. (Your fix put the cap at hub size; ergonomics needed it out of reach, so it went inside instead.)",
+   "status": "fixed",
+   "code": "m6",
+   "round": 2,
+   "fixed_in": "iteration 3",
+   "closed_round": 3,
+   "id": "R2-O44"
+  },
+  {
+   "reviewer": "other",
+   "severity": "minor",
+   "summary": "Tick",
+   "fix": "a 45 deg V-groove, 0.6 deep, 7 long, 5.5 mm below the land.",
+   "status": "fixed",
+   "code": "m7",
+   "round": 2,
+   "fixed_in": "iteration 3",
+   "closed_round": 3,
+   "id": "R2-O45"
+  },
+  {
+   "reviewer": "other",
+   "severity": "minor",
+   "summary": "Filler lips",
+   "fix": "r 2 corners.",
+   "status": "fixed",
+   "code": "m8",
+   "round": 2,
+   "fixed_in": "iteration 3",
+   "closed_round": 3,
+   "id": "R2-O46"
+  },
+  {
+   "reviewer": "other",
+   "severity": "unrated",
+   "summary": "Aesthetics H1",
+   "fix": "**Aesthetics H1** (handle read as a disc with lumps, 104 mm wide): the handle is now a 6-lobe scalloped wheel, OD 90 (`WHEEL_R` 45, scallops r 9 x 4 deep), one lobe on each stop spoke, so the outline repeats the six-fold pattern inside. Same 2 mm bed chamfer / r 2.5 top, lobe corners r 3. fe_handle re-run with the hand on the six lobe tips: click tension 13.6 MPa (0.39 %), loosening 9.3 MPa at 3 N m; fingers trimmed to 1.68 mm (PETG 2.03) to keep the click force band (see Key numbers).",
+   "status": "fixed",
+   "round": 3,
+   "fixed_in": "iteration 4",
+   "closed_round": 4,
+   "id": "R3-O47"
+  },
+  {
+   "reviewer": "other",
+   "severity": "unrated",
+   "summary": "Aesthetics h2",
+   "fix": "0.4 mm break on the top inner edge of the ring (the window edges under the palm); not on the finger flanks or stop gaps.",
+   "status": "fixed",
+   "round": 3,
+   "fixed_in": "iteration 4",
+   "closed_round": 4,
+   "id": "R3-O48"
+  },
+  {
+   "reviewer": "other",
+   "severity": "unrated",
+   "summary": "Ergonomics minor 2",
+   "fix": "cap recess 1 -> 2 mm (`CAP_RECESS`); noses now 10.7 tall, hex 12.7 with 6.1 mm under the nut slot (`NUT_SLOT` 4.5). Plus the jar-lid grip check in test step 2.",
+   "status": "fixed",
+   "round": 3,
+   "fixed_in": "iteration 4",
+   "closed_round": 4,
+   "id": "R3-O49"
+  },
+  {
+   "reviewer": "other",
+   "severity": "unrated",
+   "summary": "Ergonomics minor 1 (core flange reachable under the hub)",
+   "fix": "not changed. A counterbore would cut the bottom of the FE-checked fingers; the flange is 8.4 mm inside the wheel's bottom edge and adds at most ~0.1 N m. Measured in test step 2 (one-handed and push-down clicks).",
+   "status": "accepted",
+   "round": 3,
+   "fixed_in": "iteration 4",
+   "id": "R3-O50"
+  },
+  {
+   "reviewer": "other",
+   "severity": "unrated",
+   "summary": "Durability minor 1",
+   "fix": "**Durability minor 1** (0.15 mm stop gaps may tack-weld): guide and test step 2 add \"run a blade through the six gaps, flex each finger, confirm it clicks at the design torque\" before the cycle test.",
+   "status": "fixed",
+   "round": 3,
+   "fixed_in": "iteration 4",
+   "closed_round": 4,
+   "id": "R3-O51"
+  },
+  {
+   "reviewer": "other",
+   "severity": "unrated",
+   "summary": "Durability minor 2",
+   "fix": "**Durability minor 2** (push-down and one-handed side load add friction): test step 2 measures the click three ways; > 15 % apart -> move the bearing contact (documented trigger).",
+   "status": "fixed",
+   "round": 3,
+   "fixed_in": "iteration 4",
+   "closed_round": 4,
+   "id": "R3-O52"
+  },
+  {
+   "reviewer": "other",
+   "severity": "unrated",
+   "summary": "Durability minor 3 (ramp vs thread friction may differ)",
+   "fix": "the slip and 7-day tests run at the measured click.",
+   "status": "fixed",
+   "round": 3,
+   "fixed_in": "iteration 4",
+   "closed_round": 4,
+   "id": "R3-O53"
+  },
+  {
+   "reviewer": "other",
+   "severity": "unrated",
+   "summary": "Functionality / ergonomics notes",
+   "fix": "guide says the handle needs a Ø90 clear circle and to turn it before mounting tall accessories on the spine output.",
+   "status": "fixed",
+   "round": 3,
+   "fixed_in": "iteration 4",
+   "closed_round": 4,
+   "id": "R3-O54"
+  }
+ ],
+ "tests": [
+  {
+   "id": "T1",
+   "what": "Thread coupon: smooth without wobble",
+   "check": "T1 coupon nut c_int 0.25",
+   "predicted": "0.25 mm",
+   "method": "screw the three nut blocks onto the stub; stand on the chosen one (~800 N)",
+   "measured": null
+  },
+  {
+   "id": "T2",
+   "what": "Click torque at the lobe tip (r 45)",
+   "predicted": 1.5,
+   "limit": [
+    1.2,
+    2.0
+   ],
+   "kind": "range",
+   "unit": "N m",
+   "method": "luggage scale: scale only, one hand on one lobe, push down / jar-lid grip; within 15 %",
+   "measured": null
+  },
+  {
+   "id": "T3",
+   "what": "2000 clicks: click torque change",
+   "predicted": 0,
+   "limit": 15,
+   "kind": "max",
+   "unit": "%",
+   "method": "click torque at 0 / 500 / 2000 clicks, no whitening",
+   "measured": null
+  },
+  {
+   "id": "T4",
+   "what": "Clamp force at the click",
+   "check": "T4 clamp force at the click (PLA, mu 0.2 / 0.3 / 0.4)",
+   "predicted": 342,
+   "limit": [
+    307,
+    376
+   ],
+   "kind": "range",
+   "unit": "N",
+   "method": "kitchen scale under the jaw",
+   "measured": null
+  },
+  {
+   "id": "T5",
+   "what": "No slip, 1.5 kg at 150 mm on a Ø20 tube for 10 min",
+   "check": "T5 tube Ø15 twist at the lowest click force 342 N",
+   "predicted": "holds",
+   "method": "tube + weight on an arm; also a table edge with the filler",
+   "measured": null
+  },
+  {
+   "id": "T6",
+   "what": "7-day creep on a Ø20 steel tube: jaw-mark growth",
+   "predicted": 0,
+   "limit": 0.3,
+   "kind": "max",
+   "unit": "mm",
+   "method": "clamped at the click for 7 days; no whitening; still holds 1.5 kg at 150 mm",
+   "measured": null
+  },
+  {
+   "id": "T7",
+   "what": "GoPro joint holds 500 g at 150 mm",
+   "check": "T10 GoPro joint friction with the knob at 0.5 N m",
+   "predicted": "holds",
+   "method": "knob firm, arm horizontal",
+   "measured": null
+  }
+ ],
+ "built": "2026-12-02",
+ "mass": {
+  "axes": "x along the part, y front-back, z up (mm, assembled position)",
+  "parts": [
+   {
+    "name": "Body (C-frame)",
+    "kind": "printed",
+    "material": "PLA",
+    "grams": 234.96,
+    "com": [
+     -34.1,
+     31.7,
+     15.9
+    ],
+    "bounds": [
+     [
+      -92.5,
+      -34.0,
+      0.0
+     ],
+     [
+      22.0,
+      98.6,
+      32.0
+     ]
+    ],
+    "source": "249.83 cm3 x 1.24 g/cm3 x fill 0.76"
+   },
+   {
+    "name": "Jaw insert strip (TPU)",
+    "kind": "printed",
+    "material": "TPU 95A",
+    "grams": 3.28,
+    "com": [
+     0.0,
+     -4.0,
+     16.0
+    ],
+    "bounds": [
+     [
+      -22.0,
+      -10.3,
+      1.7
+     ],
+     [
+      22.0,
+      0.0,
+      30.3
+     ]
+    ],
+    "source": "3.39 cm3 x 1.21 g/cm3 x fill 0.80"
+   },
+   {
+    "name": "Pad cup (TPU)",
+    "kind": "printed",
+    "material": "TPU 95A",
+    "grams": 4.09,
+    "com": [
+     0.0,
+     23.0,
+     16.0
+    ],
+    "bounds": [
+     [
+      -18.6,
+      20.0,
+      -2.6
+     ],
+     [
+      18.6,
+      30.1,
+      34.6
+     ]
+    ],
+    "source": "4.23 cm3 x 1.21 g/cm3 x fill 0.80"
+   },
+   {
+    "name": "Pad puck",
+    "kind": "printed",
+    "material": "PLA",
+    "grams": 6.98,
+    "com": [
+     0.0,
+     27.3,
+     16.0
+    ],
+    "bounds": [
+     [
+      -17.0,
+      22.5,
+      -1.0
+     ],
+     [
+      17.0,
+      32.2,
+      33.0
+     ]
+    ],
+    "source": "7.42 cm3 x 1.24 g/cm3 x fill 0.76"
+   },
+   {
+    "name": "Pad retainer",
+    "kind": "printed",
+    "material": "PLA",
+    "grams": 1.25,
+    "com": [
+     0.0,
+     33.3,
+     18.6
+    ],
+    "bounds": [
+     [
+      -16.5,
+      32.2,
+      0.8
+     ],
+     [
+      16.5,
+      34.5,
+      32.5
+     ]
+    ],
+    "source": "1.32 cm3 x 1.24 g/cm3 x fill 0.76"
+   },
+   {
+    "name": "Screw 18 x 4 buttress",
+    "kind": "printed",
+    "material": "PLA",
+    "grams": 19.76,
+    "com": [
+     1.6,
+     86.4,
+     16.0
+    ],
+    "bounds": [
+     [
+      -6.8,
+      26.0,
+      6.0
+     ],
+     [
+      10.0,
+      146.8,
+      26.0
+     ]
+    ],
+    "source": "21.01 cm3 x 1.24 g/cm3 x fill 0.76"
+   },
+   {
+    "name": "Clutch core",
+    "kind": "printed",
+    "material": "PLA",
+    "grams": 22.2,
+    "com": [
+     0.0,
+     140.1,
+     16.0
+    ],
+    "bounds": [
+     [
+      -30.0,
+      134.1,
+      -14.0
+     ],
+     [
+      30.0,
+      147.1,
+      46.0
+     ]
+    ],
+    "source": "23.60 cm3 x 1.24 g/cm3 x fill 0.76"
+   },
+   {
+    "name": "Torque-limiting handle",
+    "kind": "printed",
+    "material": "PLA",
+    "grams": 38.76,
+    "com": [
+     0.0,
+     144.1,
+     16.0
+    ],
+    "bounds": [
+     [
+      -45.0,
+      136.1,
+      -28.2
+     ],
+     [
+      45.0,
+      152.1,
+      60.2
+     ]
+    ],
+    "source": "41.22 cm3 x 1.24 g/cm3 x fill 0.76"
+   },
+   {
+    "name": "Cap",
+    "kind": "printed",
+    "material": "PLA",
+    "grams": 5.26,
+    "com": [
+     -0.0,
+     148.5,
+     16.0
+    ],
+    "bounds": [
+     [
+      -24.7,
+      147.1,
+      -8.7
+     ],
+     [
+      24.7,
+      150.1,
+      40.7
+     ]
+    ],
+    "source": "5.59 cm3 x 1.24 g/cm3 x fill 0.76"
+   }
+  ],
+  "total_g": 336.5,
+  "printed_g": 336.5,
+  "com": [
+   -23.7,
+   56.3,
+   15.9
+  ],
+  "mounts": [],
+  "calibration": {
+   "PLA": {
+    "plate": "plate2_clamp.gcode",
+    "slicer_grams": 282.39,
+    "solid_cm3": 300.26,
+    "fill": 0.758
+   }
+  },
+  "views": [
+   [
+    "x",
+    "y",
+    "Front (screw vertical)"
+   ],
+   [
+    "z",
+    "y",
+    "Side"
+   ]
+  ]
+ }
+}
