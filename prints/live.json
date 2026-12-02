@@ -1,3 +1,11 @@
 {
- "prints": []
+ "prints": [
+  {
+   "slug": "rig-kit-superclamp",
+   "plate": 2,
+   "printer": "TNT",
+   "started": "2026-12-02T11:37:06+00:00",
+   "minutes": 671.8
+  }
+ ]
 }
