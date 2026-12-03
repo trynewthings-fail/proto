@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Room Lights</title>
-  <meta name="description" content="Play with the ceiling lights at the studio, from the studio WiFi: music sync, an effects library, 3D effects and a live 3D view.">
+  <meta name="description" content="Play with the ceiling lights at the studio, on the TNT network: music sync, an effects library, 3D effects and a live 3D view.">
   <meta name="theme-color" content="#000000">
   <link rel="icon" href="../logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,8 +13,8 @@
   <style>
     /*
       Room Lights lives on a PC in the studio (it drives the WLED strips in the
-      ceiling). For now it is only reachable on the studio WiFi: the Tailscale
-      Funnel address got too slow to use (Dec 2026). This page sends people to the
+      ceiling). It is only reachable on the TNT network (the studio WiFi): the
+      Tailscale Funnel address got too slow to use and was closed (Dec 2026). This page sends people to the
       PC's local address. An HTTPS page can't embed a plain-HTTP local site, so it's
       a button, not a frame. The Funnel version (frame + online check) is in git
       history: 443c2ba. Source: the LedControl project on that PC (server.py, web/).
@@ -59,13 +59,13 @@
         <path d="M245.489 210.484C254.507 222.628 258.111 235.224 253.541 238.617C248.972 242.009 237.957 234.914 228.94 222.77C219.924 210.626 216.319 198.029 220.888 194.636C225.459 191.244 236.472 198.34 245.489 210.484Z" fill="#1D1D1B"/>
         <path d="M116.73 215.645C111.127 215.645 105.489 215.231 99.8448 214.399C69.7648 209.951 43.2168 194.059 25.0908 169.646L31.9708 164.535C48.7338 187.111 73.2818 201.809 101.098 205.921C128.914 210.03 156.665 203.063 179.241 186.302C201.817 169.542 216.514 144.991 220.625 117.177C224.735 89.3608 217.769 61.6088 201.009 39.0348L207.889 33.9248C226.015 58.3388 233.55 88.3498 229.103 118.43C224.657 148.509 208.762 175.058 184.35 193.183C164.517 207.91 140.987 215.645 116.73 215.645Z" fill="#1D1D1B"/>
       </svg>
-      <p class="kicker">Room Lights</p>
-      <h1 id="title">On the studio WiFi</h1>
-      <p id="text">For now the ceiling lights can only be reached from the studio WiFi.</p>
+      <p class="kicker">Try New Things</p>
+      <h1 id="title">Room Lights</h1>
+      <p id="text">Play with the ceiling lights in the studio.</p>
       <div class="actions">
         <a class="open" id="open" href="http://192.168.50.79:8080/">Open Room Lights</a>
       </div>
-      <p class="hint" id="hint">Not opening? Check that your phone is on the studio WiFi, not mobile data. The address is <code>192.168.50.79:8080</code>.</p>
+      <p class="hint" id="hint">Doesn't open? You need to be on the TNT network. (The address is <code>192.168.50.79:8080</code>.)</p>
     </div>
   </main>
   <script>
@@ -73,10 +73,9 @@
     if ((navigator.language || "").toLowerCase().startsWith("sv")) {
       document.documentElement.lang = "sv";
       const $ = (id) => document.getElementById(id);
-      $("title").textContent = "På studions WiFi";
-      $("text").textContent = "Just nu går taklamporna bara att nå från studions WiFi.";
+      $("text").textContent = "Lek med taklamporna i studion.";
       $("open").textContent = "Öppna Room Lights";
-      $("hint").innerHTML = "Öppnas inte? Kolla att telefonen är på studions WiFi och inte mobildata. Adressen är <code>192.168.50.79:8080</code>.";
+      $("hint").innerHTML = "Öppnas den inte? Du behöver vara på TNT-nätverket. (Adressen är <code>192.168.50.79:8080</code>.)";
     }
   </script>
 </body>
