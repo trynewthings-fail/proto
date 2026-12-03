@@ -4,95 +4,79 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Room Lights</title>
-  <meta name="description" content="Play with the ceiling lights at the studio: music sync, presets, weather, northern lights and more.">
-  <meta name="theme-color" content="#10120b">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='27' fill='none' stroke='%23c6ff3d' stroke-width='5'/%3E%3Ccircle cx='23' cy='27' r='3.5' fill='%23c6ff3d'/%3E%3Ccircle cx='41' cy='27' r='3.5' fill='%23c6ff3d'/%3E%3Cpath d='M20 38c4 7 20 7 24 0' fill='none' stroke='%23c6ff3d' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta name="description" content="Play with the ceiling lights at the studio, on the TNT network: music sync, an effects library, 3D effects and a live 3D view.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="../logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400..900;1,400..900&amp;display=swap">
   <style>
     /*
       Room Lights lives on a PC in the studio (it drives the WLED strips in the
-      ceiling). That PC is on the internet through Tailscale Funnel at a fixed
-      address; this page checks the lights answer and shows their own control
-      site full-screen. Source: the LedControl project on that PC (server.py, web/).
+      ceiling). It is only reachable on the TNT network (the studio WiFi): the
+      Tailscale Funnel address got too slow to use and was closed (Dec 2026). This page sends people to the
+      PC's local address. An HTTPS page can't embed a plain-HTTP local site, so it's
+      a button, not a frame. The Funnel version (frame + online check) is in git
+      history: 443c2ba. Source: the LedControl project on that PC (server.py, web/).
+      Looks like the studio (trynewthings.fail): black, white, one lime, Alegreya,
+      square edges, the turning smiley.
     */
-    :root { --bg: #10120b; --ink: #f2f4ea; --muted: #a9ad9c; --lime: #c6ff3d; }
+    :root { --bg: #000; --ink: #fff; --dim: rgb(255 255 255 / 0.62); --lime: #cafe03;
+            --spring: cubic-bezier(0.34, 1.56, 0.64, 1); }
     html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink);
-                 font: 18px/1.5 Alegreya, Georgia, "Palatino Linotype", serif; }
-    iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: var(--bg); }
-    .msg { min-height: 100%; display: grid; place-items: center; text-align: center; padding: 24px 16px; box-sizing: border-box; }
-    .msg svg { width: 72px; height: 72px; }
-    .msg h1 { font-size: 1.6rem; margin: 16px 0 4px; }
-    .msg p { color: var(--muted); margin: 4px 0; max-width: 32ch; }
-    .msg a, .msg button { color: var(--lime); }
-    .msg button { margin-top: 16px; min-height: 44px; padding: 0 20px; border-radius: 999px; border: 2px solid var(--lime);
-                  background: transparent; font: inherit; cursor: pointer; }
-    .msg button:focus-visible, .msg a:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
-    .spin { animation: spin 6s linear infinite; transform-origin: center; }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    @media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
+                 font: 20px/1.45 "Alegreya", Georgia, serif; }
+    .msg { min-height: 100%; display: grid; place-items: center; padding: 24px 20px; box-sizing: border-box; }
+    .msg > div { max-width: 30rem; }
+    .smiley { width: 84px; height: 84px; display: block; animation: spin 10s linear infinite; }
+    .msg .kicker { margin: 28px 0 10px; color: var(--lime); font-style: normal; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; }
+    .msg h1 { margin: 0; font-size: clamp(2.2rem, 9vw, 3.4rem); font-weight: 800; letter-spacing: -0.02em; line-height: 0.98; }
+    .msg p { margin: 12px 0 0; color: var(--dim); font-style: italic; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 26px; }
+    .actions:empty { display: none; }
+    .msg .open {
+      display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border: 2px solid var(--lime);
+      color: var(--lime); font-weight: 700; text-decoration: none;
+      transition: background 0.15s, color 0.15s, transform 0.25s var(--spring);
+    }
+    .msg .open:hover { background: var(--lime); color: #000; }
+    .msg .open:active { transform: scale(0.97) rotate(-1deg); }
+    .msg .open:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+    .msg .hint { font-size: 0.85rem; margin-top: 18px; }
+    .msg code { font: inherit; font-style: normal; color: var(--ink); }
+    @keyframes spin { to { rotate: 360deg; } }
+    @media (prefers-reduced-motion: reduce) { .smiley { animation: none; } }
   </style>
 </head>
 <body>
-  <main class="msg" id="msg" aria-live="polite">
+  <main class="msg">
     <div>
-      <svg viewBox="0 0 64 64" aria-hidden="true"><g class="spin"><circle cx="32" cy="32" r="27" fill="none" stroke="#c6ff3d" stroke-width="5" stroke-dasharray="150 20"/></g>
-        <circle cx="23" cy="27" r="3.5" fill="#c6ff3d"/><circle cx="41" cy="27" r="3.5" fill="#c6ff3d"/>
-        <path d="M20 38c4 7 20 7 24 0" fill="none" stroke="#c6ff3d" stroke-width="5" stroke-linecap="round"/></svg>
-      <h1 id="title">Finding the lights…</h1>
-      <p id="text">Connecting to the ceiling at the studio.</p>
-      <p id="extra"></p>
+      <!-- the studio's smiley (smile one way, frown the other); it turns like on trynewthings.fail -->
+      <svg class="smiley" viewBox="0 0 321 322" aria-hidden="true">
+        <path d="M289.254 65.5384C236.472 -5.5506 136.056 -20.3936 64.9662 32.3864C-6.12378 85.1674 -20.9658 185.585 31.8152 256.674C84.5952 327.765 185.012 342.606 256.102 289.826C327.192 237.045 342.035 136.627 289.254 65.5384Z" fill="#CAFD03"/>
+        <path d="M118.232 134.602C127.249 146.746 130.853 159.342 126.284 162.736C121.715 166.128 110.7 159.033 101.683 146.889C92.6673 134.745 89.0613 122.149 93.6313 118.756C98.2013 115.364 109.215 122.458 118.232 134.602Z" fill="#1D1D1B"/>
+        <path d="M163.949 100.659C172.966 112.803 176.57 125.399 172.001 128.792C167.432 132.184 156.417 125.09 147.4 112.946C138.384 100.802 134.778 88.2063 139.348 84.8123C143.918 81.4203 154.932 88.5153 163.949 100.659Z" fill="#1D1D1B"/>
+        <path d="M199.771 244.427C208.789 256.571 212.393 269.167 207.823 272.56C203.254 275.952 192.239 268.857 183.222 256.713C174.206 244.569 170.601 231.973 175.17 228.58C179.741 225.188 190.754 232.283 199.771 244.427Z" fill="#1D1D1B"/>
+        <path d="M245.489 210.484C254.507 222.628 258.111 235.224 253.541 238.617C248.972 242.009 237.957 234.914 228.94 222.77C219.924 210.626 216.319 198.029 220.888 194.636C225.459 191.244 236.472 198.34 245.489 210.484Z" fill="#1D1D1B"/>
+        <path d="M116.73 215.645C111.127 215.645 105.489 215.231 99.8448 214.399C69.7648 209.951 43.2168 194.059 25.0908 169.646L31.9708 164.535C48.7338 187.111 73.2818 201.809 101.098 205.921C128.914 210.03 156.665 203.063 179.241 186.302C201.817 169.542 216.514 144.991 220.625 117.177C224.735 89.3608 217.769 61.6088 201.009 39.0348L207.889 33.9248C226.015 58.3388 233.55 88.3498 229.103 118.43C224.657 148.509 208.762 175.058 184.35 193.183C164.517 207.91 140.987 215.645 116.73 215.645Z" fill="#1D1D1B"/>
+      </svg>
+      <p class="kicker">Try New Things</p>
+      <h1 id="title">Room Lights</h1>
+      <p id="text">Play with the ceiling lights in the studio.</p>
+      <div class="actions">
+        <a class="open" id="open" href="http://192.168.50.79:8080/">Open Room Lights</a>
+      </div>
+      <p class="hint" id="hint">Doesn't open? You need to be on the TNT network. (The address is <code>192.168.50.79:8080</code>.)</p>
     </div>
   </main>
   <script>
-    // The studio PC, on the internet through Tailscale Funnel (a fixed address).
-    const LIGHTS = "https://lukas.tailf5b7ee.ts.net";
-    const sv = (navigator.language || "").toLowerCase().startsWith("sv");
-    const T = sv ? {
-      sleeping: "Ljuset sover just nu", sleeping_text: "Datorn i studion som styr taket svarar inte. Testa igen om en stund.",
-      retry: "Försök igen", open: "Försök öppna ändå",
-    } : {
-      sleeping: "The lights are asleep", sleeping_text: "The studio PC that runs the ceiling isn't answering. Try again in a bit.",
-      retry: "Try again", open: "Try opening it anyway",
-    };
-    const $ = (id) => document.getElementById(id);
-
-    async function answers() {
-      for (let attempt = 0; attempt < 2; attempt++) {
-        const ctl = new AbortController();
-        const timer = setTimeout(() => ctl.abort(), 12000);
-        try {
-          if ((await fetch(`${LIGHTS}/api/state`, { signal: ctl.signal, cache: "no-store" })).ok) return true;
-        } catch (e) { /* try again */ } finally { clearTimeout(timer); }
-      }
-      return false;
+    // The studio PC's address on the studio WiFi (from the router's DHCP; if it ever moves, change it here).
+    if ((navigator.language || "").toLowerCase().startsWith("sv")) {
+      document.documentElement.lang = "sv";
+      const $ = (id) => document.getElementById(id);
+      $("text").textContent = "Lek med taklamporna i studion.";
+      $("open").textContent = "Öppna Room Lights";
+      $("hint").innerHTML = "Öppnas den inte? Du behöver vara på TNT-nätverket. (Adressen är <code>192.168.50.79:8080</code>.)";
     }
-
-    function asleep() {
-      $("title").textContent = T.sleeping;
-      $("text").textContent = T.sleeping_text;
-      const b = document.createElement("button");
-      b.type = "button"; b.textContent = T.retry; b.onclick = () => location.reload();
-      const a = document.createElement("a");          // the check can fail on odd networks; let people try anyway
-      a.href = LIGHTS + "/"; a.textContent = T.open;
-      const p = document.createElement("p"); p.append(a);
-      $("extra").after(b, p);
-    }
-
-    // Start loading the lights straight away (hidden), and check they answer in parallel:
-    // that saves a whole round trip compared to checking first.
-    async function start() {
-      const frame = document.createElement("iframe");
-      frame.src = LIGHTS + "/";
-      frame.title = "Room Lights";
-      frame.allow = "clipboard-write";
-      frame.style.visibility = "hidden";
-      document.body.append(frame);
-      const loaded = new Promise((done) => frame.addEventListener("load", done, { once: true }));
-      if (!(await answers())) { frame.remove(); return asleep(); }
-      await loaded;
-      frame.style.visibility = "visible";
-      $("msg").remove();
-    }
-    start();
   </script>
 </body>
 </html>
