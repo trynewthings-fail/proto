@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Room Lights</title>
-  <meta name="description" content="Play with the ceiling lights at the studio: music sync, an effects library, 3D effects and a live 3D view.">
+  <meta name="description" content="Play with the ceiling lights at the studio, from the studio WiFi: music sync, an effects library, 3D effects and a live 3D view.">
   <meta name="theme-color" content="#000000">
   <link rel="icon" href="../logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,9 +13,11 @@
   <style>
     /*
       Room Lights lives on a PC in the studio (it drives the WLED strips in the
-      ceiling). That PC is on the internet through Tailscale Funnel at a fixed
-      address; this page checks the lights answer and shows their own control
-      site full-screen. Source: the LedControl project on that PC (server.py, web/).
+      ceiling). For now it is only reachable on the studio WiFi: the Tailscale
+      Funnel address got too slow to use (Dec 2026). This page sends people to the
+      PC's local address. An HTTPS page can't embed a plain-HTTP local site, so it's
+      a button, not a frame. The Funnel version (frame + online check) is in git
+      history: 443c2ba. Source: the LedControl project on that PC (server.py, web/).
       Looks like the studio (trynewthings.fail): black, white, one lime, Alegreya,
       square edges, the turning smiley.
     */
@@ -23,7 +25,6 @@
             --spring: cubic-bezier(0.34, 1.56, 0.64, 1); }
     html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink);
                  font: 20px/1.45 "Alegreya", Georgia, serif; }
-    iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: var(--bg); }
     .msg { min-height: 100%; display: grid; place-items: center; padding: 24px 20px; box-sizing: border-box; }
     .msg > div { max-width: 30rem; }
     .smiley { width: 84px; height: 84px; display: block; animation: spin 10s linear infinite; }
@@ -32,22 +33,22 @@
     .msg p { margin: 12px 0 0; color: var(--dim); font-style: italic; }
     .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 26px; }
     .actions:empty { display: none; }
-    .msg button {
-      min-height: 48px; padding: 0 22px; border-radius: 0; border: 2px solid var(--lime); background: transparent;
-      color: var(--lime); font: inherit; font-weight: 700; cursor: pointer;
+    .msg .open {
+      display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border: 2px solid var(--lime);
+      color: var(--lime); font-weight: 700; text-decoration: none;
       transition: background 0.15s, color 0.15s, transform 0.25s var(--spring);
     }
-    .msg button:hover { background: var(--lime); color: #000; }
-    .msg button:active { transform: scale(0.97) rotate(-1deg); }
-    .msg a { color: var(--lime); font-style: italic; text-underline-offset: 4px; text-decoration-thickness: 1px; }
-    .msg button:focus-visible, .msg a:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
-    .asleep .smiley { animation-duration: 40s; opacity: 0.6; }
+    .msg .open:hover { background: var(--lime); color: #000; }
+    .msg .open:active { transform: scale(0.97) rotate(-1deg); }
+    .msg .open:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+    .msg .hint { font-size: 0.85rem; margin-top: 18px; }
+    .msg code { font: inherit; font-style: normal; color: var(--ink); }
     @keyframes spin { to { rotate: 360deg; } }
     @media (prefers-reduced-motion: reduce) { .smiley { animation: none; } }
   </style>
 </head>
 <body>
-  <main class="msg" id="msg" aria-live="polite">
+  <main class="msg">
     <div>
       <!-- the studio's smiley (smile one way, frown the other); it turns like on trynewthings.fail -->
       <svg class="smiley" viewBox="0 0 321 322" aria-hidden="true">
@@ -58,66 +59,25 @@
         <path d="M245.489 210.484C254.507 222.628 258.111 235.224 253.541 238.617C248.972 242.009 237.957 234.914 228.94 222.77C219.924 210.626 216.319 198.029 220.888 194.636C225.459 191.244 236.472 198.34 245.489 210.484Z" fill="#1D1D1B"/>
         <path d="M116.73 215.645C111.127 215.645 105.489 215.231 99.8448 214.399C69.7648 209.951 43.2168 194.059 25.0908 169.646L31.9708 164.535C48.7338 187.111 73.2818 201.809 101.098 205.921C128.914 210.03 156.665 203.063 179.241 186.302C201.817 169.542 216.514 144.991 220.625 117.177C224.735 89.3608 217.769 61.6088 201.009 39.0348L207.889 33.9248C226.015 58.3388 233.55 88.3498 229.103 118.43C224.657 148.509 208.762 175.058 184.35 193.183C164.517 207.91 140.987 215.645 116.73 215.645Z" fill="#1D1D1B"/>
       </svg>
-      <p class="kicker" id="kicker">Room Lights</p>
-      <h1 id="title">Finding the lights…</h1>
-      <p id="text">Connecting to the ceiling at the studio.</p>
-      <div class="actions" id="actions"></div>
+      <p class="kicker">Room Lights</p>
+      <h1 id="title">On the studio WiFi</h1>
+      <p id="text">For now the ceiling lights can only be reached from the studio WiFi.</p>
+      <div class="actions">
+        <a class="open" id="open" href="http://192.168.50.79:8080/">Open Room Lights</a>
+      </div>
+      <p class="hint" id="hint">Not opening? Check that your phone is on the studio WiFi, not mobile data. The address is <code>192.168.50.79:8080</code>.</p>
     </div>
   </main>
   <script>
-    // The studio PC, on the internet through Tailscale Funnel (a fixed address).
-    const LIGHTS = "https://lukas.tailf5b7ee.ts.net";
-    const sv = (navigator.language || "").toLowerCase().startsWith("sv");
-    const T = sv ? {
-      finding: "Letar efter ljuset…", finding_text: "Ansluter till taket i studion.",
-      sleeping: "Ljuset sover just nu", sleeping_text: "Datorn i studion som styr taket svarar inte. Testa igen om en stund.",
-      retry: "Försök igen", open: "Försök öppna ändå",
-    } : {
-      finding: "Finding the lights…", finding_text: "Connecting to the ceiling at the studio.",
-      sleeping: "The lights are asleep", sleeping_text: "The studio PC that runs the ceiling isn't answering. Try again in a bit.",
-      retry: "Try again", open: "Try opening it anyway",
-    };
-    const $ = (id) => document.getElementById(id);
-    if (sv) { document.documentElement.lang = "sv"; $("title").textContent = T.finding; $("text").textContent = T.finding_text; }
-
-    async function answers() {
-      for (let attempt = 0; attempt < 2; attempt++) {
-        const ctl = new AbortController();
-        const timer = setTimeout(() => ctl.abort(), 12000);
-        try {
-          if ((await fetch(`${LIGHTS}/api/state`, { signal: ctl.signal, cache: "no-store" })).ok) return true;
-        } catch (e) { /* try again */ } finally { clearTimeout(timer); }
-      }
-      return false;
+    // The studio PC's address on the studio WiFi (from the router's DHCP; if it ever moves, change it here).
+    if ((navigator.language || "").toLowerCase().startsWith("sv")) {
+      document.documentElement.lang = "sv";
+      const $ = (id) => document.getElementById(id);
+      $("title").textContent = "På studions WiFi";
+      $("text").textContent = "Just nu går taklamporna bara att nå från studions WiFi.";
+      $("open").textContent = "Öppna Room Lights";
+      $("hint").innerHTML = "Öppnas inte? Kolla att telefonen är på studions WiFi och inte mobildata. Adressen är <code>192.168.50.79:8080</code>.";
     }
-
-    function asleep() {
-      $("msg").classList.add("asleep");
-      $("title").textContent = T.sleeping;
-      $("text").textContent = T.sleeping_text;
-      const b = document.createElement("button");
-      b.type = "button"; b.textContent = T.retry; b.onclick = () => location.reload();
-      const a = document.createElement("a");          // the check can fail on odd networks; let people try anyway
-      a.href = LIGHTS + "/"; a.textContent = T.open;
-      $("actions").append(b, a);
-    }
-
-    // Start loading the lights straight away (hidden), and check they answer in parallel:
-    // that saves a whole round trip compared to checking first.
-    async function start() {
-      const frame = document.createElement("iframe");
-      frame.src = LIGHTS + "/";
-      frame.title = "Room Lights";
-      frame.allow = "clipboard-write";
-      frame.style.visibility = "hidden";
-      document.body.append(frame);
-      const loaded = new Promise((done) => frame.addEventListener("load", done, { once: true }));
-      if (!(await answers())) { frame.remove(); return asleep(); }
-      await loaded;
-      frame.style.visibility = "visible";
-      $("msg").remove();
-    }
-    start();
   </script>
 </body>
 </html>
