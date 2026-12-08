@@ -122,6 +122,17 @@
       "plates": 3
     },
     {
+      "slug": "plotter-cutter-mod",
+      "title": "Vinyl cutter and pen plotter mount for the Centauri Carbon",
+      "summary": "Screws onto the left side of the printer's toolhead and holds a Roland-type drag knife or a pen. A numbered knob and one spring set the cutting force. For vinyl stickers and thick card.",
+      "status": "preview",
+      "date": "2026-12-08",
+      "material": "PLA",
+      "timelapse": false,
+      "engineering": true,
+      "plates": 2
+    },
+    {
       "slug": "projector-filter-lid",
       "title": "Projector air filter lid (outline gauge first)",
       "summary": "A printable replacement for a missing air-filter lid on an ultra-short-throw projector. It holds two pieces cut from a 142 mm foam pad for fresh-air vents instead of the original filter: slot vents over the foam, and a clamp ring plus a seam rib that press the foam's edges onto the filter seat. A test ring checks the fit first. Shape study: dimensions are estimated from a photo and must be measured before printing.",
