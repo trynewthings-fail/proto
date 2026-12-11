@@ -166,6 +166,17 @@
       "plates": 4
     },
     {
+      "slug": "seal-phone-case",
+      "title": "Seal phone case for iPhone 14: black TPU with a rust PLA back",
+      "summary": "A black TPU case for the standard iPhone 14 with a rust-orange PLA back panel and the logo as a round black seal set into it.",
+      "status": "printing",
+      "date": "2026-12-08",
+      "material": "Black TPU 95A case + mark (Gås), rust-orange PLA panel + 2 button keys",
+      "timelapse": false,
+      "engineering": false,
+      "plates": 2
+    },
+    {
       "slug": "smile-scale-lampshade",
       "title": "Smile-scale pendant shade (test tile first)",
       "summary": "A pendant shade for an E27 lampholder whose whole surface is the studio's logo continued as a pattern. Unlit it is a white body of overlapping scales; lit, every scale turns into a small tilted face, because the eyes and the smile are thicker wall on the inside only.",
