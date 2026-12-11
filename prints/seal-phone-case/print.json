@@ -1,10 +1,10 @@
 {
   "title": "Seal phone case for iPhone 14: black TPU with a rust PLA back",
-  "summary": "A black TPU case for the standard iPhone 14 with a rust-orange PLA back panel and the logo as a round black seal set into it.",
+  "summary": "A black TPU case for the standard iPhone 14 with a round window in the back: a rust-orange PLA panel inside shows through it as a rust disc, with the logo as a black TPU mark set in the middle.",
   "status": "printing",
   "date": "2026-12-08",
   "material": "Black TPU 95A case + mark (Gås), rust-orange PLA panel + 2 button keys",
-  "notes": "How it goes together: the rust PLA panel (68 x 143 x 3.8 mm) fills the pocket in the back of the black TPU case, so the back is rust with a black rim. The black TPU mark drops into the round opening in the panel from the phone side; a 45-degree flare holds it and the phone closes it in, so no glue. The two PLA keys click into the case's button openings. Plates: Gås, black TPU: case + mark, 2 h 33 min, 32 g (3 walls, Arachne), printed 2026-12-08. Gås, rust PLA: panel + keys, 0.12 mm layers with straight top lines on the disc, 41 min, 21 g, 4 walls, 15 % infill, printing 2026-12-11. Built from Apple's drawing of the standard iPhone 14; 60 checks (58 pass, 2 near). To check on the phone: mark flush in the panel, panel in the pocket, keys click, cable plugs in, camera clear.",
+  "notes": "How it goes together: the rust PLA panel (68 x 143 x 3.8 mm) lies inside the black TPU case, against its back, and shows through the round window as a rust disc. The black TPU mark drops into the round opening in the panel from the phone side; a 45-degree flare holds it and the phone closes it in, so no glue. The two PLA keys click into the case's button openings. Plates: Gås, black TPU: case + mark, 2 h 33 min, 32 g (3 walls, Arachne), printed 2026-12-08. Gås, rust PLA: panel + keys, 0.12 mm layers with straight top lines on the disc, 41 min, 21 g, 4 walls, 15 % infill, printing 2026-12-11. Built from Apple's drawing of the standard iPhone 14; 60 checks (58 pass, 2 near). To check on the phone: mark flush in the panel, panel in the pocket, keys click, cable plugs in, camera clear.",
   "view": {
     "rotate": [
       180,
