@@ -1,0 +1,1442 @@
+{
+ "version": 1,
+ "slug": "plotter-cutter-mod",
+ "note": "Hand calculations with stated assumptions (beams, cantilevers, friction and contact models, mesh overlap tests on the real geometry), written by the designer and challenged by four independent reviewers. Not FEA and not lab tests: the physical tests below are what settles them.",
+ "assumptions": [
+  "Toolhead and left XY joint: Elegoo's CAD meshes (cad_ref/toolhead_asm), moved to the nozzle frame.",
+  "Spring: k = G d^4 / (8 D^3 n), G 71.5 GPa (stainless), n = 8 active coils for the 30 mm springs (counted on the listing photo, +-1). Music wire would be 12 % stiffer. One spring; the sliding parts' weight adds to it.",
+  "Play: the carriage tilts inside its clearance; tip play = cl * (1 + 2 a / L), a = tip below the guide's lower end. A dragged tool trails by that play, like a slightly larger blade offset.",
+  "Cutting drag 3 N sideways at the tip (card, pessimistic); PLA, strength 50 along / 20 MPa across the layers.",
+  "Holder sizes from the listing photo; the fit test confirms them",
+  "Toolhead from Elegoo CAD, nominal"
+ ],
+ "reviewers": [
+  "functionality",
+  "durability",
+  "ergonomics",
+  "aesthetics"
+ ],
+ "rounds": [
+  {
+   "round": 1,
+   "label": "Round 1",
+   "date": "2026-12-08",
+   "note": "holder on its flange, one spring, plate through the X rods",
+   "verdicts": {
+    "functionality": "FAIL",
+    "durability": "PASS WITH CHANGES",
+    "ergonomics": "FAIL",
+    "aesthetics": "PASS WITH CHANGES"
+   },
+   "checks": [
+    {
+     "id": "one body: mount",
+     "group": "Parts",
+     "status": "PASS",
+     "message": "32.2 cm3"
+    },
+    {
+     "id": "one body: carriage",
+     "group": "Parts",
+     "status": "PASS",
+     "message": "7.9 cm3"
+    },
+    {
+     "id": "one body: lid",
+     "group": "Parts",
+     "status": "PASS",
+     "message": "7.5 cm3"
+    },
+    {
+     "id": "one body: knob",
+     "group": "Parts",
+     "status": "PASS",
+     "message": "8.1 cm3"
+    },
+    {
+     "id": "one body: pen 7.5",
+     "group": "Parts",
+     "status": "PASS",
+     "message": "5.1 cm3"
+    },
+    {
+     "id": "one body: pen 8.0",
+     "group": "Parts",
+     "status": "PASS",
+     "message": "4.9 cm3"
+    },
+    {
+     "id": "one body: pen 8.5",
+     "group": "Parts",
+     "status": "PASS",
+     "message": "4.6 cm3"
+    },
+    {
+     "id": "one body: fit_ring_1",
+     "group": "Parts",
+     "status": "PASS",
+     "message": "2.9 cm3"
+    },
+    {
+     "id": "one body: fit_ring_2",
+     "group": "Parts",
+     "status": "PASS",
+     "message": "2.8 cm3"
+    },
+    {
+     "id": "one body: fit_ring_3",
+     "group": "Parts",
+     "status": "PASS",
+     "message": "2.8 cm3"
+    },
+    {
+     "id": "rest: mount x carriage",
+     "group": "Fit and motion",
+     "status": "PASS",
+     "message": "overlap 0.000 mm3"
+    },
+    {
+     "id": "rest: mount x lid",
+     "group": "Fit and motion",
+     "status": "PASS",
+     "message": "overlap -0.000 mm3"
+    },
+    {
+     "id": "rest: mount x knob",
+     "group": "Fit and motion",
+     "status": "PASS",
+     "message": "overlap 0.000 mm3"
+    },
+    {
+     "id": "rest: carriage x lid",
+     "group": "Fit and motion",
+     "status": "PASS",
+     "message": "overlap 0.000 mm3"
+    },
+    {
+     "id": "rest: carriage x knob",
+     "group": "Fit and motion",
+     "status": "PASS",
+     "message": "overlap 0.000 mm3"
+    },
+    {
+     "id": "rest: lid x knob",
+     "group": "Fit and motion",
+     "status": "PASS",
+     "message": "overlap 0.000 mm3"
+    },
+    {
+     "id": "rest: holder x mount",
+     "group": "Fit and motion",
+     "status": "PASS",
+     "message": "overlap 0.000 mm3"
+    },
+    {
+     "id": "rest: holder x carriage",
+     "group": "Fit and motion",
+     "status": "PASS",
+     "message": "overlap -0.000 mm3"
+    },
+    {
+     "id": "rest: holder x lid",
+     "group": "Fit and motion",
+     "status": "PASS",
+     "message": "overlap 0.000 mm3"
+    },
+    {
+     "id": "rest: holder x knob",
+     "group": "Fit and motion",
+     "status": "PASS",
+     "message": "overlap 0.000 mm3"
+    },
+    {
+     "id": "travel 0-4.9 mm",
+     "group": "Fit and motion",
+     "status": "PASS",
+     "message": "carriage + holder up the full travel: 0.000 mm3; with the knob at 6.0 mm: 0.000"
+    },
+    {
+     "id": "holder in from the top",
+     "group": "Fit and motion",
+     "status": "PASS",
+     "message": "knob off, holder lifted 0-60 mm through carriage and lid: 0.000 mm3"
+    },
+    {
+     "id": "carriage in from the top",
+     "group": "Fit and motion",
+     "status": "PASS",
+     "message": "lid off, 0-50 mm: 0.000 mm3"
+    },
+    {
+     "id": "knob room",
+     "group": "Fit and motion",
+     "status": "PASS",
+     "message": "turn-down room above the lid from zero force"
+    },
+    {
+     "id": "knob off the lid at max",
+     "group": "Fit and motion",
+     "status": "PASS",
+     "message": "overlap 0.000 mm3"
+    },
+    {
+     "id": "thread engaged at zero force",
+     "group": "Fit and motion",
+     "status": "NEAR",
+     "message": "2 mm pitch: 2.5 turns or more"
+    },
+    {
+     "id": "clear of front_duct_shell",
+     "group": "On the toolhead",
+     "status": "PASS",
+     "message": "toolhead points inside the mount: 0; leftmost point near it X -27.17 (plate at -27.4)"
+    },
+    {
+     "id": "clear of outer_shell",
+     "group": "On the toolhead",
+     "status": "PASS",
+     "message": "toolhead points inside the mount: 0; leftmost point near it X -27.37 (plate at -27.4)"
+    },
+    {
+     "id": "clear of rear_shell",
+     "group": "On the toolhead",
+     "status": "PASS",
+     "message": "toolhead points inside the mount: 0; leftmost point near it X -27.40 (plate at -27.4)"
+    },
+    {
+     "id": "clear of front_insert",
+     "group": "On the toolhead",
+     "status": "PASS",
+     "message": "toolhead points inside the mount: 0; leftmost point near it X -24.88 (plate at -27.4)"
+    },
+    {
+     "id": "screwdriver to the z 28.3 screw",
+     "group": "On the toolhead",
+     "status": "PASS",
+     "message": "7 mm driver straight in from the left: 0.00 mm3"
+    },
+    {
+     "id": "screwdriver to the z 97.3 screw",
+     "group": "On the toolhead",
+     "status": "PASS",
+     "message": "7 mm driver straight in from the left: 0.00 mm3"
+    },
+    {
+     "id": "plate screws",
+     "group": "On the toolhead",
+     "status": "PASS",
+     "message": "M3 x 12 countersunk, flush: tip 6.0 mm into the toolhead (original M3 x 6: 6.0; free to about 7)"
+    },
+    {
+     "id": "reach X",
+     "group": "On the toolhead",
+     "status": "NEAR",
+     "message": "usable tip width on the bed (nozzle kept 3 mm off the left joint)"
+    },
+    {
+     "id": "vinyl force",
+     "group": "Force and stiffness",
+     "status": "PASS",
+     "message": "0.45 x 5 x 30 spring, 8 ticks"
+    },
+    {
+     "id": "card force",
+     "group": "Force and stiffness",
+     "status": "PASS",
+     "message": "0.6 x 6 x 30 spring, 2 turns"
+    },
+    {
+     "id": "tip play (each way)",
+     "group": "Force and stiffness",
+     "status": "NEAR",
+     "message": "clearance 0.15, guide 37.5 long, tip 11.8 below it"
+    },
+    {
+     "id": "guide friction under card drag",
+     "group": "Force and stiffness",
+     "status": "PASS",
+     "message": "3 N sideways, mu 0.25: must stay under half the downforce, or the tool sticks"
+    },
+    {
+     "id": "tube to plate joint",
+     "group": "Force and stiffness",
+     "status": "PASS",
+     "message": "3 N at the tip, 40 mm lever"
+    },
+    {
+     "id": "homing gap",
+     "group": "Force and stiffness",
+     "status": "PASS",
+     "message": "tip to sheet at Z homing, 0.8 mm mat + sheet; the tool can also give way 5 mm upward"
+    },
+    {
+     "id": "nozzle above the sheet while cutting",
+     "group": "Force and stiffness",
+     "status": "PASS",
+     "message": "press 0.5 mm"
+    },
+    {
+     "id": "lid insert wall, inside",
+     "group": "Inserts",
+     "status": "PASS",
+     "message": "to the guide bore"
+    },
+    {
+     "id": "lid insert wall, outside",
+     "group": "Inserts",
+     "status": "PASS",
+     "message": "to the outside"
+    },
+    {
+     "id": "lock insert wall",
+     "group": "Inserts",
+     "status": "PASS",
+     "message": "in the boss"
+    }
+   ],
+   "summary": {
+    "checks": 44,
+    "pass": 41,
+    "near": 3,
+    "fail": 0
+   },
+   "source": "review_pack/round1/verify_output.txt"
+  },
+  {
+   "round": 2,
+   "label": "Round 2",
+   "date": "2026-12-08",
+   "note": "C-shaped plate round the rods, M3 x 16 lock, numbered knob",
+   "verdicts": {
+    "functionality": "PASS WITH CHANGES",
+    "durability": "PASS",
+    "ergonomics": "PASS WITH CHANGES",
+    "aesthetics": "PASS"
+   },
+   "checks": [
+    {
+     "id": "one body: mount",
+     "group": "Parts",
+     "status": "PASS",
+     "message": "28.6 cm3"
+    },
+    {
+     "id": "one body: carriage",
+     "group": "Parts",
+     "status": "PASS",
+     "message": "7.9 cm3"
+    },
+    {
+     "id": "one body: lid",
+     "group": "Parts",
+     "status": "PASS",
+     "message": "7.5 cm3"
+    },
+    {
+     "id": "one body: knob",
+     "group": "Parts",
+     "status": "PASS",
+     "message": "8.0 cm3"
+    },
+    {
+     "id": "one body: pen 7.5",
+     "group": "Parts",
+     "status": "PASS",
+     "message": "8.0 cm3"
+    },
+    {
+     "id": "one body: pen 8.0",
+     "group": "Parts",
+     "status": "PASS",
+     "message": "7.6 cm3"
+    },
+    {
+     "id": "one body: pen 8.5",
+     "group": "Parts",
+     "status": "PASS",
+     "message": "7.2 cm3"
+    },
+    {
+     "id": "one body: puller",
+     "group": "Parts",
+     "status": "PASS",
+     "message": "6.4 cm3"
+    },
+    {
+     "id": "one body: nose_cap",
+     "group": "Parts",
+     "status": "PASS",
+     "message": "1.8 cm3"
+    },
+    {
+     "id": "one body: gauge",
+     "group": "Parts",
+     "status": "PASS",
+     "message": "5.2 cm3"
+    },
+    {
+     "id": "one body: template",
+     "group": "Parts",
+     "status": "PASS",
+     "message": "2.1 cm3"
+    },
+    {
+     "id": "one body: fit_ring_1",
+     "group": "Parts",
+     "status": "PASS",
+     "message": "2.9 cm3"
+    },
+    {
+     "id": "one body: fit_ring_2",
+     "group": "Parts",
+     "status": "PASS",
+     "message": "2.8 cm3"
+    },
+    {
+     "id": "one body: fit_ring_3",
+     "group": "Parts",
+     "status": "PASS",
+     "message": "2.8 cm3"
+    },
+    {
+     "id": "rest: mount x carriage",
+     "group": "Fit and motion",
+     "status": "PASS",
+     "message": "overlap 0.000 mm3"
+    },
+    {
+     "id": "rest: mount x lid",
+     "group": "Fit and motion",
+     "status": "PASS",
+     "message": "overlap -0.000 mm3"
+    },
+    {
+     "id": "rest: mount x knob",
+     "group": "Fit and motion",
+     "status": "PASS",
+     "message": "overlap 0.000 mm3"
+    },
+    {
+     "id": "rest: carriage x lid",
+     "group": "Fit and motion",
+     "status": "PASS",
+     "message": "overlap 0.000 mm3"
+    },
+    {
+     "id": "rest: carriage x knob",
+     "group": "Fit and motion",
+     "status": "PASS",
+     "message": "overlap 0.000 mm3"
+    },
+    {
+     "id": "rest: lid x knob",
+     "group": "Fit and motion",
+     "status": "PASS",
+     "message": "overlap 0.000 mm3"
+    },
+    {
+     "id": "rest: holder x mount",
+     "group": "Fit and motion",
+     "status": "PASS",
+     "message": "overlap 0.000 mm3"
+    },
+    {
+     "id": "rest: holder x carriage",
+     "group": "Fit and motion",
+     "status": "PASS",
+     "message": "overlap -0.000 mm3"
+    },
+    {
+     "id": "rest: holder x lid",
+     "group": "Fit and motion",
+     "status": "PASS",
+     "message": "overlap 0.000 mm3"
+    },
+    {
+     "id": "rest: holder x knob",
+     "group": "Fit and motion",
+     "status": "PASS",
+     "message": "overlap 0.000 mm3"
+    },
+    {
+     "id": "travel 0-4.9 mm",
+     "group": "Fit and motion",
+     "status": "PASS",
+     "message": "carriage + holder up the full travel: 0.000 mm3; with the knob at 6.0 mm: 0.000"
+    },
+    {
+     "id": "holder in from the top",
+     "group": "Fit and motion",
+     "status": "PASS",
+     "message": "knob off, holder lifted 0-60 mm through carriage and lid: 0.000 mm3"
+    },
+    {
+     "id": "carriage in from the top",
+     "group": "Fit and motion",
+     "status": "PASS",
+     "message": "lid off, 0-50 mm: 0.000 mm3"
+    },
+    {
+     "id": "knob room",
+     "group": "Fit and motion",
+     "status": "PASS",
+     "message": "turn-down room above the lid from zero force"
+    },
+    {
+     "id": "knob off the lid at max",
+     "group": "Fit and motion",
+     "status": "PASS",
+     "message": "overlap 0.000 mm3"
+    },
+    {
+     "id": "thread engaged at zero force",
+     "group": "Fit and motion",
+     "status": "NEAR",
+     "message": "2 mm pitch: 2.5 turns or more"
+    },
+    {
+     "id": "clear of front_duct_shell",
+     "group": "On the toolhead",
+     "status": "PASS",
+     "message": "its leftmost point beside the mount is X -27.17; the plate ends at -27.4"
+    },
+    {
+     "id": "clear of outer_shell",
+     "group": "On the toolhead",
+     "status": "PASS",
+     "message": "its leftmost point beside the mount is X -27.37; the plate ends at -27.4"
+    },
+    {
+     "id": "clear of rear_shell",
+     "group": "On the toolhead",
+     "status": "PASS",
+     "message": "its leftmost point beside the mount is X -27.40; the plate ends at -27.4"
+    },
+    {
+     "id": "X rods and belts",
+     "group": "On the toolhead",
+     "status": "PASS",
+     "message": "rods + 0.8 mm, belts + 1 mm all round, also while the mount goes on from 30 mm in front: 0.000 mm3"
+    },
+    {
+     "id": "screwdriver to the z 28.3 screw",
+     "group": "On the toolhead",
+     "status": "PASS",
+     "message": "7 mm driver straight in from the left: 0.00 mm3"
+    },
+    {
+     "id": "screwdriver to the z 97.3 screw",
+     "group": "On the toolhead",
+     "status": "PASS",
+     "message": "7 mm driver straight in from the left: 0.00 mm3"
+    },
+    {
+     "id": "plate screw depth",
+     "group": "On the toolhead",
+     "status": "PASS",
+     "message": "M3 x 12, head sunk 0.5 (original M3 x 6: 6.0; bottoms at about 7.1)"
+    },
+    {
+     "id": "upper ear under the countersink",
+     "group": "On the toolhead",
+     "status": "PASS",
+     "message": "the ear continues in front of and above the screw"
+    },
+    {
+     "id": "reach X",
+     "group": "On the toolhead",
+     "status": "NEAR",
+     "message": "usable tip width on the bed (nozzle kept 3 mm off the left joint)"
+    },
+    {
+     "id": "reach: knife holder",
+     "group": "Lock screw",
+     "status": "PASS",
+     "message": "travel left when it touches (countersunk M3 x 16, head counted)"
+    },
+    {
+     "id": "reach: pen 7.5",
+     "group": "Lock screw",
+     "status": "PASS",
+     "message": "travel left when it touches (countersunk M3 x 16, head counted)"
+    },
+    {
+     "id": "reach: pen 8.0",
+     "group": "Lock screw",
+     "status": "PASS",
+     "message": "travel left when it touches (countersunk M3 x 16, head counted)"
+    },
+    {
+     "id": "reach: pen 8.5",
+     "group": "Lock screw",
+     "status": "PASS",
+     "message": "travel left when it touches (countersunk M3 x 16, head counted)"
+    },
+    {
+     "id": "vinyl force",
+     "group": "Force and stiffness",
+     "status": "PASS",
+     "message": "0.45 x 5 x 30 spring, 8 ticks"
+    },
+    {
+     "id": "card force",
+     "group": "Force and stiffness",
+     "status": "PASS",
+     "message": "0.6 x 6 x 30 spring, 2 turns"
+    },
+    {
+     "id": "tip play (each way)",
+     "group": "Force and stiffness",
+     "status": "NEAR",
+     "message": "clearance 0.15, guide 37.5 long, tip 11.8 below it"
+    },
+    {
+     "id": "guide friction under card drag",
+     "group": "Force and stiffness",
+     "status": "PASS",
+     "message": "3 N sideways, mu 0.25: must stay under half the downforce, or the tool sticks"
+    },
+    {
+     "id": "tube to plate joint",
+     "group": "Force and stiffness",
+     "status": "PASS",
+     "message": "3 N at the tip, 40 mm lever"
+    },
+    {
+     "id": "spine, 30 N pull on the knob end",
+     "group": "Force and stiffness",
+     "status": "PASS",
+     "message": "both screws share it; not a handle"
+    },
+    {
+     "id": "homing gap",
+     "group": "Force and stiffness",
+     "status": "PASS",
+     "message": "blade tip (0.4 out) to sheet at Z homing, 0.8 mm mat + sheet; the tool can also give way 5 mm upward"
+    },
+    {
+     "id": "nozzle above the sheet while cutting",
+     "group": "Force and stiffness",
+     "status": "PASS",
+     "message": "press 0.5 mm"
+    },
+    {
+     "id": "lid insert wall, inside",
+     "group": "Inserts",
+     "status": "PASS",
+     "message": "to the guide bore"
+    },
+    {
+     "id": "lid insert wall, outside",
+     "group": "Inserts",
+     "status": "PASS",
+     "message": "to the outside"
+    },
+    {
+     "id": "lock insert wall",
+     "group": "Inserts",
+     "status": "PASS",
+     "message": "in the boss"
+    }
+   ],
+   "summary": {
+    "checks": 54,
+    "pass": 51,
+    "near": 3,
+    "fail": 0
+   },
+   "source": "review_pack/round2/verify_output.txt"
+  },
+  {
+   "round": 3,
+   "label": "Final",
+   "date": "2026-12-08",
+   "note": "round-2 changes made; no further round asked for",
+   "verdicts": {
+    "functionality": "PASS",
+    "durability": "PASS",
+    "ergonomics": "PASS",
+    "aesthetics": "PASS"
+   },
+   "checks": [
+    {
+     "id": "one body: mount",
+     "group": "Parts",
+     "status": "PASS",
+     "message": "28.6 cm3"
+    },
+    {
+     "id": "one body: carriage",
+     "group": "Parts",
+     "status": "PASS",
+     "message": "7.9 cm3"
+    },
+    {
+     "id": "one body: lid",
+     "group": "Parts",
+     "status": "PASS",
+     "message": "7.5 cm3"
+    },
+    {
+     "id": "one body: knob",
+     "group": "Parts",
+     "status": "PASS",
+     "message": "8.1 cm3"
+    },
+    {
+     "id": "one body: pen 7.5",
+     "group": "Parts",
+     "status": "PASS",
+     "message": "8.0 cm3"
+    },
+    {
+     "id": "one body: pen 8.0",
+     "group": "Parts",
+     "status": "PASS",
+     "message": "7.6 cm3"
+    },
+    {
+     "id": "one body: pen 8.5",
+     "group": "Parts",
+     "status": "PASS",
+     "message": "7.2 cm3"
+    },
+    {
+     "id": "one body: puller",
+     "group": "Parts",
+     "status": "PASS",
+     "message": "6.4 cm3"
+    },
+    {
+     "id": "one body: nose_cap",
+     "group": "Parts",
+     "status": "PASS",
+     "message": "0.8 cm3"
+    },
+    {
+     "id": "one body: gauge",
+     "group": "Parts",
+     "status": "PASS",
+     "message": "5.2 cm3"
+    },
+    {
+     "id": "one body: template",
+     "group": "Parts",
+     "status": "PASS",
+     "message": "2.1 cm3"
+    },
+    {
+     "id": "one body: fit_ring_1",
+     "group": "Parts",
+     "status": "PASS",
+     "message": "2.9 cm3"
+    },
+    {
+     "id": "one body: fit_ring_2",
+     "group": "Parts",
+     "status": "PASS",
+     "message": "2.8 cm3"
+    },
+    {
+     "id": "one body: fit_ring_3",
+     "group": "Parts",
+     "status": "PASS",
+     "message": "2.8 cm3"
+    },
+    {
+     "id": "rest: mount x carriage",
+     "group": "Fit and motion",
+     "status": "PASS",
+     "message": "overlap 0.000 mm3"
+    },
+    {
+     "id": "rest: mount x lid",
+     "group": "Fit and motion",
+     "status": "PASS",
+     "message": "overlap -0.000 mm3"
+    },
+    {
+     "id": "rest: mount x knob",
+     "group": "Fit and motion",
+     "status": "PASS",
+     "message": "overlap 0.000 mm3"
+    },
+    {
+     "id": "rest: carriage x lid",
+     "group": "Fit and motion",
+     "status": "PASS",
+     "message": "overlap 0.000 mm3"
+    },
+    {
+     "id": "rest: carriage x knob",
+     "group": "Fit and motion",
+     "status": "PASS",
+     "message": "overlap 0.000 mm3"
+    },
+    {
+     "id": "rest: lid x knob",
+     "group": "Fit and motion",
+     "status": "PASS",
+     "message": "overlap 0.000 mm3"
+    },
+    {
+     "id": "rest: holder x mount",
+     "group": "Fit and motion",
+     "status": "PASS",
+     "message": "overlap 0.000 mm3"
+    },
+    {
+     "id": "rest: holder x carriage",
+     "group": "Fit and motion",
+     "status": "PASS",
+     "message": "overlap -0.000 mm3"
+    },
+    {
+     "id": "rest: holder x lid",
+     "group": "Fit and motion",
+     "status": "PASS",
+     "message": "overlap 0.000 mm3"
+    },
+    {
+     "id": "rest: holder x knob",
+     "group": "Fit and motion",
+     "status": "PASS",
+     "message": "overlap 0.000 mm3"
+    },
+    {
+     "id": "travel 0-4.9 mm",
+     "group": "Fit and motion",
+     "status": "PASS",
+     "message": "carriage + holder up the full travel: 0.000 mm3; with the knob at 6.0 mm: 0.000"
+    },
+    {
+     "id": "holder in from the top",
+     "group": "Fit and motion",
+     "status": "PASS",
+     "message": "knob off, holder lifted 0-60 mm through carriage and lid: 0.000 mm3"
+    },
+    {
+     "id": "carriage in from the top",
+     "group": "Fit and motion",
+     "status": "PASS",
+     "message": "lid off, 0-50 mm: 0.000 mm3"
+    },
+    {
+     "id": "knob room",
+     "group": "Fit and motion",
+     "status": "PASS",
+     "message": "turn-down room above the lid from zero force",
+     "value": 6.7,
+     "limit": 6.0,
+     "unit": "mm",
+     "kind": "min"
+    },
+    {
+     "id": "knob off the lid at max",
+     "group": "Fit and motion",
+     "status": "PASS",
+     "message": "overlap 0.000 mm3"
+    },
+    {
+     "id": "thread engaged at zero force",
+     "group": "Fit and motion",
+     "status": "NEAR",
+     "message": "2 mm pitch: 2.5 turns or more",
+     "value": 5.4,
+     "limit": 5.0,
+     "unit": "mm",
+     "kind": "min"
+    },
+    {
+     "id": "nose cap forgotten on",
+     "group": "Fit and motion",
+     "status": "PASS",
+     "message": "cap goes up with the tool 0-4.5 mm: 0.000 mm3; homing needs 1.6 mm, cutting about 3.5"
+    },
+    {
+     "id": "clear of front_duct_shell",
+     "group": "On the toolhead",
+     "status": "PASS",
+     "message": "its leftmost point beside the mount is X -27.17; the plate ends at -27.4"
+    },
+    {
+     "id": "clear of outer_shell",
+     "group": "On the toolhead",
+     "status": "PASS",
+     "message": "its leftmost point beside the mount is X -27.37; the plate ends at -27.4"
+    },
+    {
+     "id": "clear of rear_shell",
+     "group": "On the toolhead",
+     "status": "PASS",
+     "message": "its leftmost point beside the mount is X -27.40; the plate ends at -27.4"
+    },
+    {
+     "id": "X rods and belts",
+     "group": "On the toolhead",
+     "status": "PASS",
+     "message": "rods + 0.8 mm, belts + 1 mm all round, also while the mount goes on from 30 mm in front: 0.000 mm3"
+    },
+    {
+     "id": "screwdriver to the z 28.3 screw",
+     "group": "On the toolhead",
+     "status": "PASS",
+     "message": "7 mm driver straight in from the left: 0.00 mm3"
+    },
+    {
+     "id": "screwdriver to the z 97.3 screw",
+     "group": "On the toolhead",
+     "status": "PASS",
+     "message": "7 mm driver straight in from the left: 0.00 mm3"
+    },
+    {
+     "id": "plate screw depth",
+     "group": "On the toolhead",
+     "status": "PASS",
+     "message": "M3 x 12, head sunk 0.3 (original M3 x 6: 6.0; bottoms at about 7.1)",
+     "value": 5.8,
+     "limit": [
+      5.5,
+      6.6
+     ],
+     "unit": "mm",
+     "kind": "range"
+    },
+    {
+     "id": "upper ear under the countersink",
+     "group": "On the toolhead",
+     "status": "PASS",
+     "message": "wall between the countersink and the 45 deg underside",
+     "value": 1.2487,
+     "limit": 1.0,
+     "unit": "mm",
+     "kind": "min"
+    },
+    {
+     "id": "reach X",
+     "group": "On the toolhead",
+     "status": "NEAR",
+     "message": "usable tip width on the bed (nozzle kept 3 mm off the left joint)",
+     "value": 210.9,
+     "limit": 200.0,
+     "unit": "mm",
+     "kind": "min"
+    },
+    {
+     "id": "reach: knife holder",
+     "group": "Lock screw",
+     "status": "PASS",
+     "message": "travel left when it touches (countersunk M3 x 16, head counted)",
+     "value": 3.45,
+     "limit": 1.0,
+     "unit": "mm",
+     "kind": "min"
+    },
+    {
+     "id": "reach: pen 7.5",
+     "group": "Lock screw",
+     "status": "PASS",
+     "message": "travel left when it touches (countersunk M3 x 16, head counted)",
+     "value": 1.3,
+     "limit": 1.0,
+     "unit": "mm",
+     "kind": "min"
+    },
+    {
+     "id": "reach: pen 8.0",
+     "group": "Lock screw",
+     "status": "PASS",
+     "message": "travel left when it touches (countersunk M3 x 16, head counted)",
+     "value": 1.55,
+     "limit": 1.0,
+     "unit": "mm",
+     "kind": "min"
+    },
+    {
+     "id": "reach: pen 8.5",
+     "group": "Lock screw",
+     "status": "PASS",
+     "message": "travel left when it touches (countersunk M3 x 16, head counted)",
+     "value": 1.8,
+     "limit": 1.0,
+     "unit": "mm",
+     "kind": "min"
+    },
+    {
+     "id": "vinyl force",
+     "group": "Force and stiffness",
+     "status": "PASS",
+     "message": "0.45 x 5 x 30 spring, 8 ticks",
+     "value": 102.8921,
+     "limit": [
+      80.0,
+      150.0
+     ],
+     "unit": "g",
+     "kind": "range",
+     "model": "k = G d^4 / 8 D^3 n"
+    },
+    {
+     "id": "card force",
+     "group": "Force and stiffness",
+     "status": "PASS",
+     "message": "0.6 x 6 x 30 spring, 2 turns",
+     "value": 398.4921,
+     "limit": [
+      250.0,
+      450.0
+     ],
+     "unit": "g",
+     "kind": "range"
+    },
+    {
+     "id": "tip play (each way)",
+     "group": "Force and stiffness",
+     "status": "NEAR",
+     "message": "clearance 0.15, guide 37.5 long, tip 11.8 below it",
+     "value": 0.2444,
+     "limit": 0.25,
+     "unit": "mm",
+     "kind": "max",
+     "model": "rigid carriage tilting in its clearance"
+    },
+    {
+     "id": "guide friction under card drag",
+     "group": "Force and stiffness",
+     "status": "PASS",
+     "message": "3 N sideways, mu 0.25: must stay under half the downforce, or the tool sticks",
+     "value": 1.222,
+     "limit": 1.9546,
+     "unit": "N",
+     "kind": "max"
+    },
+    {
+     "id": "tube to plate joint",
+     "group": "Force and stiffness",
+     "status": "PASS",
+     "message": "3 N at the tip, 40 mm lever",
+     "value": 0.4444,
+     "limit": 6.0,
+     "unit": "MPa",
+     "kind": "max",
+     "model": "6 x 45 mm neck in bending, across the layers limit 1/3 x 18"
+    },
+    {
+     "id": "spine, 30 N pull on the knob end",
+     "group": "Force and stiffness",
+     "status": "PASS",
+     "message": "both screws share it; not a handle",
+     "value": 7.4309,
+     "limit": 13.3333,
+     "unit": "MPa",
+     "kind": "max",
+     "model": "8.6 x 6.5 mm spine in bending across the layers"
+    },
+    {
+     "id": "homing gap",
+     "group": "Force and stiffness",
+     "status": "PASS",
+     "message": "blade tip (0.4 out) to sheet at Z homing, 0.8 mm mat + sheet; the tool can also give way 5 mm upward",
+     "value": 1.0,
+     "limit": 0.5,
+     "unit": "mm",
+     "kind": "min"
+    },
+    {
+     "id": "nozzle above the sheet while cutting",
+     "group": "Force and stiffness",
+     "status": "PASS",
+     "message": "press 0.5 mm",
+     "value": 1.8,
+     "limit": 1.0,
+     "unit": "mm",
+     "kind": "min"
+    },
+    {
+     "id": "lid insert wall, inside",
+     "group": "Inserts",
+     "status": "PASS",
+     "message": "to the guide bore",
+     "value": 2.6892,
+     "limit": 1.6,
+     "unit": "mm",
+     "kind": "min"
+    },
+    {
+     "id": "lid insert wall, outside",
+     "group": "Inserts",
+     "status": "PASS",
+     "message": "to the outside",
+     "value": 2.3,
+     "limit": 1.6,
+     "unit": "mm",
+     "kind": "min"
+    },
+    {
+     "id": "lock insert wall",
+     "group": "Inserts",
+     "status": "PASS",
+     "message": "in the boss",
+     "value": 2.5,
+     "limit": 1.6,
+     "unit": "mm",
+     "kind": "min"
+    }
+   ],
+   "summary": {
+    "checks": 55,
+    "pass": 52,
+    "near": 3,
+    "fail": 0
+   },
+   "source": "review_pack/checks.json"
+  }
+ ],
+ "findings": [
+  {
+   "reviewer": "functionality",
+   "severity": "blocker",
+   "summary": "Plate ran through the X rods and belts",
+   "fix": "the plate is now a C in front of them (spine Y 11.9-20.5), one ear under the lower rod, one over the upper (45 deg underside). It goes on from the front. Verify tests rods + 0.8 mm and belts + 1 mm, also along the way on. A 2 mm template of the outline is on the fit plate.",
+   "status": "fixed",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-F1"
+  },
+  {
+   "reviewer": "functionality",
+   "severity": "blocker",
+   "summary": "Lock screw too short",
+   "fix": "M3 x 16 countersunk; verify checks the reach for the knife and three pens, head counted.",
+   "status": "fixed",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-F2"
+  },
+  {
+   "reviewer": "functionality",
+   "severity": "major",
+   "summary": "V1 offsets in the software",
+   "fix": "all profiles now X -44.1, Y +2.45, nozzle X 36-255, Y 1-250; knife30 added; pen marks use the pen's own z_touch.",
+   "status": "fixed",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-F3"
+  },
+  {
+   "reviewer": "functionality",
+   "severity": "major",
+   "summary": "Holder can't be gripped",
+   "fix": "printed puller. Pen length limit stated below.",
+   "status": "fixed",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-F4"
+  },
+  {
+   "reviewer": "functionality",
+   "severity": "minor",
+   "summary": "Seam",
+   "fix": "groove in the carriage's back for the print seam.",
+   "status": "fixed",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-F5"
+  },
+  {
+   "reviewer": "durability",
+   "severity": "blocker",
+   "summary": "Auto-leveling with the blade on",
+   "fix": "printer.py names every plotcut file CUT_* at upload and never levels a CUT_* job.",
+   "status": "fixed",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-D6"
+  },
+  {
+   "reviewer": "durability",
+   "severity": "minor",
+   "summary": "Plate screw depth",
+   "fix": "plate 6.5 thick, tip ~6.0 mm in. Lid insert holes 8 deep, lid head recess 6.2.",
+   "status": "fixed",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-D7"
+  },
+  {
+   "reviewer": "durability",
+   "severity": "minor",
+   "summary": "Verify",
+   "fix": "shell check replaced by the shell's leftmost point; PLA strengths.",
+   "status": "fixed",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-D8"
+  },
+  {
+   "reviewer": "ergonomics",
+   "severity": "major",
+   "summary": "Exposed blade",
+   "fix": "push-on nose cap. MAJOR wrong screw put back: two parking holes in the mount for whichever pair is not in use. Captive M3 x 12 not changed: a hole tight enough to hold them would jack the plate off the toolhead.",
+   "status": "accepted",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "id": "R1-E9"
+  },
+  {
+   "reviewer": "ergonomics",
+   "severity": "major",
+   "summary": "Mount left on",
+   "fix": "REMOVE BEFORE PRINTING engraved on the left face.",
+   "status": "fixed",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-E10"
+  },
+  {
+   "reviewer": "ergonomics",
+   "severity": "major",
+   "summary": "Force not repeatable",
+   "fix": "zero is now the knob screwed down onto the lid; numbers on top, grooves down the side, index line down the lid's front; count turns out.",
+   "status": "fixed",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-E11"
+  },
+  {
+   "reviewer": "ergonomics",
+   "severity": "minor",
+   "summary": "Pen gauge, longer pen sleeve with a notch on the slot side, spigot that centres the spring, edge breaks",
+   "fix": "minor pen gauge, longer pen sleeve with a notch on the slot side, spigot that centres the spring, edge breaks.",
+   "status": "fixed",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-E12"
+  },
+  {
+   "reviewer": "aesthetics",
+   "severity": "major",
+   "summary": "Plate looked tacked on",
+   "fix": "one spine with rounded outline and 0.6 mm edge break. MAJOR knob marks: see above, aligned at the bottom stop.",
+   "status": "fixed",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "closed_round": 2,
+   "id": "R1-A13"
+  },
+  {
+   "reviewer": "aesthetics",
+   "severity": "minor",
+   "summary": "Boss 1 mm proud with edge breaks, slot edges and knob rim broken",
+   "fix": "minor boss 1 mm proud with edge breaks, slot edges and knob rim broken. Lid notch not changed: the new spine really passes there now.",
+   "status": "accepted",
+   "round": 1,
+   "fixed_in": "iteration 2",
+   "id": "R1-A14"
+  },
+  {
+   "reviewer": "functionality",
+   "severity": "major",
+   "summary": "Nose cap left on jammed at homing",
+   "fix": "14 mm wide and 3 mm under the tip, so it goes up into the floor hole; verify row added.",
+   "status": "fixed",
+   "round": 2,
+   "fixed_in": "iteration 3",
+   "closed_round": 3,
+   "id": "R2-F15"
+  },
+  {
+   "reviewer": "durability",
+   "severity": "minor",
+   "summary": "Upper ear",
+   "fix": "45 deg underside continued to Y 28, countersinks 6.2; mount printed with 6 walls.",
+   "status": "fixed",
+   "round": 2,
+   "fixed_in": "iteration 3",
+   "closed_round": 3,
+   "id": "R2-D16"
+  },
+  {
+   "reviewer": "ergonomics",
+   "severity": "major",
+   "summary": "Use card order",
+   "fix": "load on the bench. MAJOR driver: ball-end or long key, tilted. Blade change and exposure added.",
+   "status": "fixed",
+   "round": 2,
+   "fixed_in": "iteration 3",
+   "closed_round": 3,
+   "id": "R2-E17"
+  },
+  {
+   "reviewer": "aesthetics",
+   "severity": "minor",
+   "summary": "Knob digits",
+   "fix": "stencil webs. Parking holes not changed.",
+   "status": "accepted",
+   "round": 2,
+   "fixed_in": "iteration 3",
+   "id": "R2-A18"
+  }
+ ],
+ "tests": [
+  {
+   "id": "T1",
+   "what": "Template clears rods and belts",
+   "predicted": "clear",
+   "method": "2 mm template on the toolhead, full X travel by hand",
+   "measured": null
+  },
+  {
+   "id": "T2",
+   "what": "Cutting force, 0.45 spring, 2.5 turns out",
+   "predicted": 110,
+   "limit": [
+    80,
+    150
+   ],
+   "kind": "range",
+   "unit": "g",
+   "method": "kitchen scale",
+   "measured": null
+  }
+ ],
+ "built": "2026-12-08",
+ "mass": {
+  "axes": "x along the part, y front-back, z up (mm, assembled position)",
+  "parts": [
+   {
+    "name": "Mount",
+    "kind": "printed",
+    "material": "PLA",
+    "grams": 31.23,
+    "com": [
+     -41.4,
+     6.4,
+     34.1
+    ],
+    "bounds": [
+     [
+      -59.6,
+      -13.1,
+      7.0
+     ],
+     [
+      -27.4,
+      28.0,
+      102.5
+     ]
+    ],
+    "source": "28.64 cm3 x 1.24 g/cm3 x fill 0.88"
+   },
+   {
+    "name": "Carriage",
+    "kind": "printed",
+    "material": "PLA",
+    "grams": 8.65,
+    "com": [
+     -44.1,
+     1.4,
+     25.0
+    ],
+    "bounds": [
+     [
+      -55.1,
+      -14.1,
+      9.5
+     ],
+     [
+      -33.1,
+      13.3,
+      47.0
+     ]
+    ],
+    "source": "7.93 cm3 x 1.24 g/cm3 x fill 0.88"
+   },
+   {
+    "name": "Lid",
+    "kind": "printed",
+    "material": "PLA",
+    "grams": 8.22,
+    "com": [
+     -44.8,
+     1.7,
+     58.8
+    ],
+    "bounds": [
+     [
+      -59.6,
+      -13.1,
+      52.0
+     ],
+     [
+      -28.6,
+      18.0,
+      66.0
+     ]
+    ],
+    "source": "7.54 cm3 x 1.24 g/cm3 x fill 0.88"
+   },
+   {
+    "name": "Force knob",
+    "kind": "printed",
+    "material": "PLA",
+    "grams": 8.78,
+    "com": [
+     -44.1,
+     2.5,
+     71.1
+    ],
+    "bounds": [
+     [
+      -57.1,
+      -10.4,
+      58.4
+     ],
+     [
+      -31.1,
+      15.3,
+      80.7
+     ]
+    ],
+    "source": "8.05 cm3 x 1.24 g/cm3 x fill 0.88"
+   }
+  ],
+  "total_g": 56.9,
+  "printed_g": 56.9,
+  "com": [
+   -42.7,
+   4.3,
+   42.0
+  ],
+  "mounts": [],
+  "calibration": {
+   "PLA": {
+    "plate": "plate_main.gcode",
+    "slicer_grams": 70.16,
+    "solid_cm3": 64.33,
+    "fill": 0.879
+   }
+  },
+  "views": [
+   [
+    "x",
+    "z"
+   ],
+   [
+    "y",
+    "z"
+   ]
+  ]
+ }
+}

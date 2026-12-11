@@ -1,0 +1,355 @@
+{
+  "title": "Seal phone case for iPhone 14: black TPU with a rust PLA back",
+  "summary": "A black TPU case for the standard iPhone 14 with a rust-orange PLA back panel and the logo as a round black seal set into it.",
+  "status": "printing",
+  "date": "2026-12-08",
+  "material": "Black TPU 95A case + mark (Gås), rust-orange PLA panel + 2 button keys",
+  "notes": "How it goes together: the rust PLA panel (68 x 143 x 3.8 mm) fills the pocket in the back of the black TPU case, so the back is rust with a black rim. The black TPU mark drops into the round opening in the panel from the phone side; a 45-degree flare holds it and the phone closes it in, so no glue. The two PLA keys click into the case's button openings. Plates: Gås, black TPU: case + mark, 2 h 33 min, 32 g (3 walls, Arachne), printed 2026-12-08. Gås, rust PLA: panel + keys, 0.12 mm layers with straight top lines on the disc, 41 min, 21 g, 4 walls, 15 % infill, printing 2026-12-11. Built from Apple's drawing of the standard iPhone 14; 60 checks (58 pass, 2 near). To check on the phone: mark flush in the panel, panel in the pocket, keys click, cable plugs in, camera clear.",
+  "view": {
+    "rotate": [
+      180,
+      0,
+      0
+    ]
+  },
+  "parts": [
+    {
+      "name": "Case (black TPU)",
+      "file": "part1.stl",
+      "color": "#2c2e33",
+      "explode": [
+        0,
+        0,
+        0
+      ],
+      "material": "TPU 95A"
+    },
+    {
+      "name": "Back panel (rust PLA)",
+      "file": "part2.stl",
+      "color": "#b5532a",
+      "explode": [
+        0,
+        0,
+        -12
+      ],
+      "material": "PLA"
+    },
+    {
+      "name": "Seal mark (black TPU)",
+      "file": "part3.stl",
+      "color": "#2c2e33",
+      "explode": [
+        0,
+        0,
+        -24
+      ],
+      "material": "TPU 95A"
+    },
+    {
+      "name": "Key 1 (rust PLA)",
+      "file": "part4.stl",
+      "color": "#b5532a",
+      "explode": [
+        10,
+        0,
+        0
+      ],
+      "material": "PLA"
+    },
+    {
+      "name": "Key 2 (rust PLA)",
+      "file": "part5.stl",
+      "color": "#b5532a",
+      "explode": [
+        10,
+        0,
+        0
+      ],
+      "material": "PLA"
+    }
+  ],
+  "plates": [
+    {
+      "name": "Gås, black TPU",
+      "contents": "case + mark",
+      "minutes": 153.3,
+      "grams": 32.06,
+      "toolpath": 0
+    },
+    {
+      "name": "Gås, rust PLA",
+      "contents": "back panel + 2 keys",
+      "minutes": 41.1,
+      "grams": 21.2,
+      "toolpath": 1
+    }
+  ],
+  "toolpaths": [
+    {
+      "name": "Gås, black TPU",
+      "file": "toolpath1.bin.gz",
+      "layers": 78,
+      "points": 84035,
+      "minutes": 153.3,
+      "grams": 32.06,
+      "filament_m": 10.86,
+      "layer_minutes": [
+        0.0,
+        9.0,
+        16.0,
+        24.0,
+        31.0,
+        38.0,
+        46.0,
+        53.0,
+        60.0,
+        66.0,
+        73.0,
+        81.0,
+        82.0,
+        84.0,
+        85.0,
+        87.0,
+        88.0,
+        90.0,
+        92.0,
+        94.0,
+        96.0,
+        98.0,
+        101.0,
+        103.0,
+        105.0,
+        106.0,
+        107.0,
+        108.0,
+        109.0,
+        110.0,
+        111.0,
+        111.0,
+        112.0,
+        113.0,
+        114.0,
+        115.0,
+        116.0,
+        117.0,
+        117.0,
+        118.0,
+        119.0,
+        120.0,
+        121.0,
+        121.0,
+        122.0,
+        123.0,
+        124.0,
+        125.0,
+        125.0,
+        126.0,
+        127.0,
+        128.0,
+        128.0,
+        129.0,
+        130.0,
+        131.0,
+        132.0,
+        132.0,
+        133.0,
+        134.0,
+        135.0,
+        136.0,
+        136.0,
+        137.0,
+        138.0,
+        139.0,
+        140.0,
+        141.0,
+        141.0,
+        142.0,
+        143.0,
+        144.0,
+        145.0,
+        146.0,
+        148.0,
+        149.0,
+        150.0,
+        151.0
+      ],
+      "features": [
+        {
+          "name": "Custom",
+          "grams": 0.12,
+          "share": 0.0039
+        },
+        {
+          "name": "Inner wall",
+          "grams": 8.42,
+          "share": 0.2663
+        },
+        {
+          "name": "Outer wall",
+          "grams": 5.1,
+          "share": 0.1614
+        },
+        {
+          "name": "Bottom surface",
+          "grams": 1.7,
+          "share": 0.0537
+        },
+        {
+          "name": "Gap infill",
+          "grams": 0.01,
+          "share": 0.0002
+        },
+        {
+          "name": "Internal solid infill",
+          "grams": 13.93,
+          "share": 0.4407
+        },
+        {
+          "name": "Sparse infill",
+          "grams": 0.62,
+          "share": 0.0197
+        },
+        {
+          "name": "Top surface",
+          "grams": 1.58,
+          "share": 0.0501
+        },
+        {
+          "name": "Internal Bridge",
+          "grams": 0.08,
+          "share": 0.0025
+        },
+        {
+          "name": "Overhang wall",
+          "grams": 0.04,
+          "share": 0.0012
+        },
+        {
+          "name": "Bridge",
+          "grams": 0.01,
+          "share": 0.0002
+        }
+      ],
+      "settings": {
+        "Filament": "TPU",
+        "Layer height": "0.16 mm",
+        "First layer": "0.2 mm",
+        "Walls": "3",
+        "Top layers": "6",
+        "Bottom layers": "6",
+        "Infill": "15%",
+        "Infill pattern": "rectilinear",
+        "Supports": "no",
+        "Brim": "none",
+        "Nozzle": "225 °C",
+        "Bed": "35 °C",
+        "Outer wall speed": "160 mm/s"
+      }
+    },
+    {
+      "name": "Gås, rust PLA",
+      "file": "toolpath2.bin.gz",
+      "layers": 31,
+      "points": 51837,
+      "minutes": 41.1,
+      "grams": 21.2,
+      "filament_m": 6.9,
+      "layer_minutes": [
+        0.0,
+        5.0,
+        7.0,
+        9.0,
+        11.0,
+        13.0,
+        15.0,
+        15.0,
+        16.0,
+        20.0,
+        22.0,
+        24.0,
+        26.0,
+        27.0,
+        29.0,
+        31.0,
+        33.0,
+        35.0,
+        36.0,
+        36.0,
+        36.0,
+        37.0,
+        37.0,
+        38.0,
+        38.0,
+        38.0,
+        39.0,
+        39.0,
+        40.0,
+        40.0,
+        41.0
+      ],
+      "features": [
+        {
+          "name": "Custom",
+          "grams": 0.13,
+          "share": 0.0061
+        },
+        {
+          "name": "Inner wall",
+          "grams": 2.72,
+          "share": 0.131
+        },
+        {
+          "name": "Outer wall",
+          "grams": 0.93,
+          "share": 0.0448
+        },
+        {
+          "name": "Bottom surface",
+          "grams": 1.21,
+          "share": 0.0585
+        },
+        {
+          "name": "Gap infill",
+          "grams": 0.03,
+          "share": 0.0014
+        },
+        {
+          "name": "Internal solid infill",
+          "grams": 11.86,
+          "share": 0.572
+        },
+        {
+          "name": "Top surface",
+          "grams": 1.08,
+          "share": 0.0521
+        },
+        {
+          "name": "Sparse infill",
+          "grams": 0.54,
+          "share": 0.0262
+        },
+        {
+          "name": "Internal Bridge",
+          "grams": 2.24,
+          "share": 0.1079
+        }
+      ],
+      "settings": {
+        "Filament": "PLA",
+        "Layer height": "0.12 mm",
+        "First layer": "0.16 mm",
+        "Walls": "4",
+        "Top layers": "6",
+        "Bottom layers": "6",
+        "Infill": "15%",
+        "Infill pattern": "rectilinear",
+        "Supports": "no",
+        "Brim": "none",
+        "Nozzle": "210 °C",
+        "Bed": "60 °C",
+        "Outer wall speed": "160 mm/s"
+      }
+    }
+  ]
+}
